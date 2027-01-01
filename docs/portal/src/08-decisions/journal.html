@@ -72,17 +72,6 @@
 </dl>
 </article>
 
-<article class="decision" id="dec-006">
-<h2>DEC-006 · Organisation de l'équipe : sous-agents isolés, propriété des fichiers, contrats écrits</h2>
-<p class="decision-meta">2027-01-01 · Livraison 0 · Réversibilité : élevée</p>
-<dl>
-<dt>Contexte</dt><dd>Le mandat demande d'utiliser Claude Code Agent Teams. La fonctionnalité n'est pas disponible dans cette installation (aucun outil de création d'équipe).</dd>
-<dt>Décision</dt><dd>Utiliser la délégation native : cinq sous-agents spécialisés lancés en parallèle, chacun dans son propre <a class="term" data-term="worktree">worktree Git</a>, avec un propriétaire unique par fichier et un document de contrats (<code>CONTRACTS.md</code>) qui fixe identifiants, formats et API avant toute écriture de code. Le Team Lead intègre.</dd>
-<dt>Raisons</dt><dd>Le parallélisme ne paie que si les interfaces sont fixées avant ; sinon on paie en intégration ce qu'on a gagné en vitesse. Fixer les identifiants (entrepôts, transporteurs, statuts) permet au moteur et au contenu d'être écrits simultanément sans se contredire.</dd>
-<dt>Révision si</dt><dd>Agent Teams devient disponible (messagerie directe entre agents) ; ou si l'intégration coûte plus que le travail parallèle n'a rapporté.</dd>
-</dl>
-</article>
-
 <article class="decision" id="dec-007">
 <h2>DEC-007 · Outils installés au niveau utilisateur, rien au niveau système</h2>
 <p class="decision-meta">2027-01-01 · Livraison 0 · Réversibilité : élevée</p>
