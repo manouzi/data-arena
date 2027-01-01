@@ -26,7 +26,7 @@ Puis ouvrir http://127.0.0.1:8790/. Le premier démarrage génère l'entreprise,
 
 ## Comment c'est fait
 
-J'ai écrit le cahier des charges et dirigé le travail.
+J'ai écrit le cahier des charges et dirigé le travail. Une équipe d'agents Claude a conçu, codé, testé et rédigé l'essentiel, en une nuit de janvier 2027.
 
 Ce dépôt contient le code sans son historique ni ses documents de travail. Quelques commentaires citent encore des documents internes (`CONTRACTS.md`, `CONTRATS.md`, mandat) qui n'y figurent pas.
 
