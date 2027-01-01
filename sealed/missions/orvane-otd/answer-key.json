@@ -1,0 +1,1119 @@
+{
+  "_about": {
+    "title": "Grille d'évaluation de la mission orvane-otd",
+    "owner": "agent2",
+    "sealed": true,
+    "logic_md": "Cette grille est lue par le moteur d'évaluation (Agent 3). Elle ne contient **aucune valeur numérique de vérité** : toutes les valeurs attendues sont lues dans `data/<profil>/truth.json` via des chemins `truth_path`. Les tolérances sont ici.\n\nPrincipes :\n1. **Plusieurs approches valides.** Une cause est reconnue si la catégorie déclarée fait partie des catégories acceptées **et** si le périmètre déclaré fait partie des périmètres acceptés. Chaque catégorie et chaque périmètre a un facteur de crédit (1 = pleinement juste, < 1 = partiellement juste). La date et l'impact modulent le crédit, ils ne l'annulent pas : un joueur qui trouve la bonne cause au bon endroit mais chiffre mal apprend quelque chose de différent de celui qui ne la trouve pas.\n2. **L'impact est jugé selon la définition du joueur** quand c'est possible (voir `kpi.definitions` et `impact_reference`) ; les tolérances sont larges (la décomposition dépend de l'ordre et de la méthode : contrefactuel, Shapley, écart de segments).\n3. **Écarter à juste titre rapporte.** Les fausses pistes correctement écartées sont créditées ; une fausse piste présentée comme cause est pénalisée légèrement.\n4. **Les décisions sont jugées par le simulateur** (contrefactuel juin–août 2026, mêmes tirages aléatoires), pas par une liste de bonnes réponses. Les combinaisons de référence servent d'étalon et d'explication.\n5. **Le mémo n'est pas noté automatiquement** : auto-évaluation guidée (`self`) sur des critères observables, avec un bon et un mauvais exemple.\n6. Chaque élément indique `evaluation: auto|self` et les compétences (CONTRACTS §8) dont il apporte une preuve. Aucune compétence n'est créditée sans preuve.",
+    "truth_path_convention_md": "Chemins dans truth.json, notation pointée. `causes[id=X]` désigne l'élément de la liste `causes` dont `id` vaut X ; même convention pour `red_herrings` et `anomalies`. Exemple : `causes[id=cutoff_capacity].contribution_pts.2026-05`. Les valeurs d'OTD sont supposées en **pourcentage (0–100)** ; si truth.json les fournit en fraction (0–1), le moteur multiplie par 100 avant comparaison (règle : toute valeur ≤ 1,0 est une fraction). Les réponses du joueur sont normalisées de la même façon.",
+    "marker_convention_md": "Dans les textes markdown (corrigé, exemples de mémo), les marqueurs `{{truth.<chemin>}}` sont remplacés à l'affichage. Raccourci : `truth.causes.<id>` = `causes[id=<id>]`, idem pour `red_herrings` et `anomalies`. Filtres : `|abs` (valeur absolue), `|pct` (fraction → pourcentage). Les nombres sont arrondis à une décimale, virgule décimale française.",
+    "reference_month": "2026-05",
+    "score_scale": "Chaque bloc produit un score entre 0 et 1 ; le score global est la moyenne pondérée des blocs (`blocks`). Les indices utilisés sont rapportés à côté, et les indices de niveau 3 réduisent le crédit de la cause concernée (`hints_penalty`).",
+    "calibration_md": "Grille recalée le 2027-01-01 sur la vérité générée (profil demo, graine 20260603). Les valeurs restent lues dans truth.json ; seules les tolérances, les combinaisons de référence et les retours pédagogiques tiennent compte de ce que le moteur produit réellement (notamment l'interaction entre les causes de capacité et de mix, et l'absence d'effet de la règle de priorité)."
+  },
+  "blocks": {
+    "kpi": 0.2,
+    "causes": 0.4,
+    "rejected": 0.08,
+    "decisions": 0.22,
+    "memo_self": 0.1
+  },
+  "hints_penalty": {
+    "tier_1": 0.0,
+    "tier_2": 0.0,
+    "tier_3_on_cause": 0.35,
+    "note": "Un indice de niveau 3 portant sur une cause multiplie le crédit de cette cause par (1 − 0,35). Les niveaux 1 et 2 ne coûtent rien en points mais sont affichés dans l'évaluation et le rapport portfolio."
+  },
+  "kpi": {
+    "evaluation": "auto",
+    "skills": [
+      "kpi",
+      "sql",
+      "data_quality"
+    ],
+    "definitions": [
+      {
+        "id": "official",
+        "label": "Définition officielle (dernier DELIVERED, mois de livraison, non livrées exclues)",
+        "truth_path": "kpi.definitions.official.monthly",
+        "accepted_as_corrected": false
+      },
+      {
+        "id": "first_delivered_by_delivery_month",
+        "label": "Premier DELIVERED (ou dédoublonné par source_event_id), mois de livraison, non livrées exclues",
+        "truth_path": "kpi.definitions.first_delivered_by_delivery_month.monthly",
+        "accepted_as_corrected": true,
+        "credit": 0.8,
+        "comment": "Corrige l'artefact de mesure mais garde la censure des commandes non livrées et le rattachement au mois de livraison."
+      },
+      {
+        "id": "first_delivered_by_promise_month_incl_open",
+        "label": "Premier DELIVERED, mois de la date promise, commandes non livrées à date promise dépassée comptées en retard (recommandée)",
+        "truth_path": "kpi.definitions.first_delivered_by_promise_month_incl_open.monthly",
+        "accepted_as_corrected": true,
+        "credit": 1.0,
+        "comment": "Définition recommandée : mesure ce que vit le client, sans censure ni artefact."
+      }
+    ],
+    "optional_definitions_if_present_in_truth": [
+      {
+        "id": "first_delivered_by_promise_month",
+        "label": "Premier DELIVERED, mois de la date promise, non livrées exclues",
+        "credit": 0.8
+      },
+      {
+        "id": "dedup_source_event_by_delivery_month",
+        "label": "Dernier DELIVERED après dédoublonnage par source_event_id",
+        "credit": 0.8,
+        "comment": "Équivalent de first_delivered si les doublons partagent source_event_id."
+      }
+    ],
+    "items": [
+      {
+        "id": "kpi_official_check",
+        "evaluation": "auto",
+        "skills": [
+          "sql",
+          "kpi"
+        ],
+        "weight": 0.35,
+        "player_field": "kpi.official_value_check",
+        "truth_path": "kpi.definitions.official.monthly.2026-05",
+        "tolerance_abs_pts": 0.3,
+        "partial": {
+          "tolerance_abs_pts": 1.0,
+          "credit": 0.5
+        },
+        "feedback_ok": "Vous avez reconstitué la valeur officielle à partir des tables sources : vous savez ce que le tableau de bord calcule.",
+        "feedback_ko": "La valeur recalculée s'écarte du tableau de bord. Relisez la définition de bi.v_otd_orders : date de livraison retenue, mois de rattachement, exclusions."
+      },
+      {
+        "id": "kpi_corrected_value",
+        "evaluation": "auto",
+        "skills": [
+          "kpi",
+          "data_quality"
+        ],
+        "weight": 0.45,
+        "player_field": "kpi.corrected_value",
+        "rule": "Comparer la valeur corrigée à chaque définition acceptée (accepted_as_corrected). Retenir la plus proche. Crédit = credit de la définition si |écart| ≤ 0,6 pt ; moitié si ≤ 1,5 pt. Si la valeur corrigée est à moins de 0,3 pt de la valeur officielle, crédit nul (aucune correction).",
+        "tolerance_abs_pts": 0.6,
+        "partial": {
+          "tolerance_abs_pts": 1.5,
+          "credit_factor": 0.5
+        },
+        "feedback_ok": "Votre définition corrigée correspond à une définition de référence ({matched_definition}).",
+        "feedback_ko": "Votre valeur corrigée ne correspond à aucune définition de référence. Vérifiez la date de livraison retenue quand plusieurs événements existent, et le sort des commandes non livrées."
+      },
+      {
+        "id": "kpi_definition_explicit",
+        "evaluation": "auto",
+        "skills": [
+          "kpi"
+        ],
+        "weight": 0.2,
+        "player_field": "kpi.definition_md",
+        "rule": "Présence de mentions explicites (mots-clés, insensible à la casse et aux accents) pour au moins 3 des 4 dimensions : date de livraison (premier|dernier|min|max|dédoublon), rattachement (mois de la promesse|mois de livraison|rattach), commandes non livrées (non livré|en cours|ouvert|censur), annulations (annul).",
+        "dimensions": {
+          "date_livraison": [
+            "premier",
+            "dernier",
+            "min(",
+            "max(",
+            "dedoublon",
+            "dédoublon",
+            "source_event_id"
+          ],
+          "rattachement": [
+            "mois de la date promise",
+            "mois de promesse",
+            "mois de livraison",
+            "rattach"
+          ],
+          "non_livrees": [
+            "non livr",
+            "pas encore livr",
+            "en cours",
+            "ouvert",
+            "censur"
+          ],
+          "annulations": [
+            "annul"
+          ]
+        },
+        "min_dimensions": 3,
+        "feedback_ok": "Votre définition est explicite sur les choix qui changent le chiffre.",
+        "feedback_ko": "Une définition d'indicateur doit dire quelle date de livraison elle retient, à quel mois elle rattache une commande, et ce qu'elle fait des commandes non livrées et annulées."
+      }
+    ],
+    "teaching_note_md": "La grille accepte toute définition cohérente : l'important est qu'elle soit explicitée et que la valeur corresponde à ce qui est déclaré. Les impacts des causes sont ensuite comparés dans la définition que le joueur a retenue (voir causes.impact_reference)."
+  },
+  "causes": {
+    "evaluation": "auto",
+    "matching_md": "Algorithme d'appariement :\n1. Pour chaque couple (cause déclarée, cause vraie), calculer `match = category_credit × scope_credit`. Une catégorie absente de `categories` ou un périmètre absent de `scopes` donne 0.\n2. **Règle de périmètre** : un périmètre déclaré est comparé aux entrées de `scopes` ; les champs `null` ou absents côté joueur sont des jokers **seulement** si l'entrée de grille ne les exige pas. Un champ renseigné par le joueur et absent de l'entrée de grille est toléré s'il figure dans `scope_extra_allowed` ; sinon l'entrée ne correspond pas. On retient l'entrée de plus fort crédit.\n3. Affecter les couples par ordre décroissant de `match` (glouton) : chaque cause vraie et chaque cause déclarée est utilisée au plus une fois ; seuil minimal `match ≥ 0,3`.\n4. Crédit d'une cause appariée = `weight × match × (0,6 + 0,2 × date_ok + 0,2 × impact_ok)`, multiplié par la pénalité d'indice éventuelle. `date_ok` et `impact_ok` valent 1, 0,5 (partiel) ou 0.\n5. Les causes déclarées non appariées sont comparées aux fausses pistes (`red_herrings`) : si elles correspondent à l'une d'elles, pénalité `declared_as_cause_penalty`. Sinon elles sont signalées « non étayée par la vérité de la simulation » sans pénalité.\n6. Score du bloc = somme des crédits / somme des poids, borné à [0, 1].",
+    "impact_reference_md": "L'impact déclaré (`impact_pts`, on compare les valeurs absolues) est jugé contre **deux conventions de décomposition**, car l'attribution entre causes qui interagissent dépend de la méthode :\n- `shapley` : `causes[id=X].contribution_pts_by_definition.<def_id>.<mois>` si la définition du joueur est appariée, sinon `causes[id=X].contribution_pts.<mois>` (Shapley sur l'OTD réel) ;\n- `sequential` : `causes[id=X].contribution_pts_sequential.<mois>` (retrait successif dans l'ordre `attribution.sequential_order`).\nRègle : soit `lo = min(|shapley|, |sequential|)`, `hi = max(...)`, `tol = max(tolerance_abs_pts, tolerance_rel × hi)`. `impact_ok = 1` si la valeur déclarée est dans `[lo − tol, hi + tol]` ; `0,5` si elle est dans `[lo − 2·tol, hi + 2·tol]` ; `0` sinon. Si le joueur déclare sa méthode (mots-clés « Shapley », « séquentiel », « contrefactuel », « composition », « double différence » dans `evidence_md`), le retour affiche la valeur de référence de la convention la plus proche. Quand `contribution_pts_sequential` est absent (cause de mesure), seule la valeur Shapley ou par définition est utilisée.\n**Cause de mesure** : impact comparé à `causes[id=tracking_duplicates].contribution_pts_by_definition.official.<mois>` ; `kpi.official_minus_true_pts.<mois>` (écart officiel − réel, qui inclut aussi l'effet de la censure) est accepté comme seconde référence.\n**Cause fusionnée** : voir `joint_alternatives`.",
+    "list": [
+      {
+        "id": "cutoff_capacity",
+        "truth_id": "cutoff_capacity",
+        "weight": 0.35,
+        "skills": [
+          "root_cause",
+          "systems",
+          "investigation",
+          "sql"
+        ],
+        "summary_md": "Heure limite EXPRESS repoussée à 17 h sans capacité supplémentaire : les commandes EXPRESS reçues l'après-midi à Ferlac ratent de plus en plus l'enlèvement de 19 h (surcharge du soir, heures supplémentaires, absentéisme croissant). Le STANDARD de Ferlac, reporté au lendemain, reste à l'heure grâce à sa marge de J+2. L'effet n'existe presque qu'en présence du volume EXPRESS : forte interaction avec la cause de mix.",
+        "categories": [
+          {
+            "id": "capacite_preparation",
+            "credit": 1.0
+          },
+          {
+            "id": "promesse_commerciale",
+            "credit": 0.8,
+            "comment": "Déclencheur réel ; le mécanisme est la capacité du soir face au départ de 19 h."
+          },
+          {
+            "id": "absenteisme_rh",
+            "credit": 0.7,
+            "comment": "Boucle de renforcement réelle, mais conséquence de la surcharge avant d'en être une cause."
+          },
+          {
+            "id": "regles_ordonnancement",
+            "credit": 0.4,
+            "comment": "La règle existe, mais elle ne limite rien ici : changer l'ordre ne crée ni capacité ni temps avant 19 h."
+          },
+          {
+            "id": "volume_saisonnalite",
+            "credit": 0.3,
+            "comment": "Le volume total n'a presque pas changé : c'est sa répartition horaire qui a changé."
+          }
+        ],
+        "scopes": [
+          {
+            "scope": {
+              "warehouse": "WH-NOR"
+            },
+            "credit": 1.0
+          },
+          {
+            "scope": {
+              "warehouse": "WH-NOR",
+              "service_level": "EXPRESS"
+            },
+            "credit": 1.0,
+            "comment": "Le plus précis : ce sont les EXPRESS de l'après-midi qui ratent le départ."
+          },
+          {
+            "scope": {
+              "warehouse": "WH-NOR",
+              "segment": "B2B-KEY"
+            },
+            "credit": 1.0
+          },
+          {
+            "scope": {
+              "warehouse": "WH-NOR",
+              "region": "REG-PLN"
+            },
+            "credit": 0.9
+          },
+          {
+            "scope": {
+              "warehouse": "WH-NOR",
+              "service_level": "STANDARD"
+            },
+            "credit": 0.5,
+            "comment": "Partiellement juste : le STANDARD de Ferlac est bien reporté au lendemain, mais il reste à l'heure."
+          },
+          {
+            "scope": {
+              "region": "REG-PLN"
+            },
+            "credit": 0.5
+          },
+          {
+            "scope": {
+              "segment": "B2B-KEY"
+            },
+            "credit": 0.4
+          }
+        ],
+        "scope_extra_allowed": [
+          "segment",
+          "service_level",
+          "region"
+        ],
+        "start_month": {
+          "truth_path": "causes[id=cutoff_capacity].start",
+          "expected": "2026-02",
+          "accepted": [
+            "2026-02",
+            "2026-03"
+          ],
+          "partial": [
+            "2026-01",
+            "2026-04"
+          ]
+        },
+        "impact": {
+          "truth_path": "causes[id=cutoff_capacity].contribution_pts.2026-05",
+          "truth_path_sequential": "causes[id=cutoff_capacity].contribution_pts_sequential.2026-05",
+          "tolerance_rel": 0.25,
+          "tolerance_abs_pts": 1.0
+        },
+        "evidence_expected_md": "OTD par entrepôt × niveau de service × mois (l'EXPRESS de Ferlac s'effondre, le STANDARD tient) ; part des commandes reçues entre 14 h et 17 h et ponctualité de cette tranche ; part des commandes de l'après-midi parties le jour même ; effectifs présents / planifiés, heures supplémentaires et absences de l'équipe du soir de Ferlac.",
+        "bonus_insights": [
+          {
+            "id": "pickup_deadline",
+            "credit": 0.05,
+            "detect_md": "Le joueur relie la cause au départ de 19 h ou à l'heure limite de 17 h.",
+            "keywords_any_1": [
+              "19 h",
+              "19h",
+              "enlèvement",
+              "départ du soir",
+              "17 h",
+              "17h"
+            ]
+          },
+          {
+            "id": "reinforcing_loop",
+            "credit": 0.05,
+            "detect_md": "Les preuves mentionnent la boucle surcharge → heures supplémentaires → absentéisme.",
+            "keywords_any_2": [
+              "heures sup",
+              "absent",
+              "fatigue",
+              "boucle"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "express_mix",
+        "truth_id": "express_mix",
+        "weight": 0.2,
+        "skills": [
+          "kpi",
+          "root_cause",
+          "business"
+        ],
+        "summary_md": "Effet de composition : la part d'EXPRESS passe de 0 à près de 30 % des commandes (environ trois quarts des commandes des grands comptes) ; une promesse J+1 est structurellement plus difficile à tenir (EXPRESS hors Ferlac ≈ 65–78 %). La moyenne baisse même là où l'exécution ne change pas.",
+        "categories": [
+          {
+            "id": "mix_demande",
+            "credit": 1.0
+          },
+          {
+            "id": "promesse_commerciale",
+            "credit": 1.0
+          },
+          {
+            "id": "capacite_preparation",
+            "credit": 0.3,
+            "comment": "Confusion avec la cause de capacité : si la cause de capacité est aussi déclarée séparément, ce crédit ne s'applique pas."
+          }
+        ],
+        "scopes": [
+          {
+            "scope": {
+              "segment": "B2B-KEY",
+              "service_level": "EXPRESS"
+            },
+            "credit": 1.0
+          },
+          {
+            "scope": {
+              "service_level": "EXPRESS"
+            },
+            "credit": 1.0
+          },
+          {
+            "scope": {
+              "segment": "B2B-KEY"
+            },
+            "credit": 0.6
+          },
+          {
+            "scope": {},
+            "credit": 0.5,
+            "comment": "Périmètre global : acceptable pour un effet de mix s'il est décrit comme tel."
+          }
+        ],
+        "scope_extra_allowed": [],
+        "start_month": {
+          "truth_path": "causes[id=express_mix].start",
+          "expected": "2026-02",
+          "accepted": [
+            "2026-02",
+            "2026-03"
+          ],
+          "partial": [
+            "2026-04"
+          ]
+        },
+        "impact": {
+          "truth_path": "causes[id=express_mix].contribution_pts.2026-05",
+          "truth_path_sequential": "causes[id=express_mix].contribution_pts_sequential.2026-05",
+          "tolerance_rel": 0.25,
+          "tolerance_abs_pts": 1.0
+        },
+        "evidence_expected_md": "Part d'EXPRESS par mois ; OTD par niveau de service hors Ferlac ; décomposition composition / performance (R10) ou contrefactuel ; méthode de décomposition explicitée.",
+        "bonus_insights": [
+          {
+            "id": "simpson",
+            "credit": 0.05,
+            "detect_md": "Mention explicite d'un effet de composition, de mix ou du paradoxe de Simpson.",
+            "keywords_any_1": [
+              "composition",
+              "mix",
+              "simpson",
+              "pondér"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "carrier_switch_htr",
+        "truth_id": "carrier_switch_htr",
+        "weight": 0.2,
+        "skills": [
+          "root_cause",
+          "systems",
+          "business",
+          "sql"
+        ],
+        "summary_md": "Bascule de la part Celer des Hautes-Terres vers Brume (100 % Brume depuis le 2 mars) : le délai médian de Brume est proche de l'engagement moyen contractuel, mais sa queue de distribution et ses échecs de livraison sont bien plus élevés que ceux de Celer. Optimisation locale du coût par colis, pénalités en hausse.",
+        "categories": [
+          {
+            "id": "transporteur",
+            "credit": 1.0
+          },
+          {
+            "id": "geographie_acces",
+            "credit": 0.5,
+            "comment": "La géographie n'a pas changé ; c'est le transporteur qui a changé."
+          }
+        ],
+        "scopes": [
+          {
+            "scope": {
+              "carrier": "CAR-BRUME",
+              "region": "REG-HTR"
+            },
+            "credit": 1.0
+          },
+          {
+            "scope": {
+              "region": "REG-HTR"
+            },
+            "credit": 0.7
+          },
+          {
+            "scope": {
+              "carrier": "CAR-BRUME"
+            },
+            "credit": 0.5,
+            "comment": "Brume n'est pas dégradé ailleurs : le périmètre doit être la région."
+          }
+        ],
+        "scope_extra_allowed": [
+          "warehouse",
+          "segment",
+          "service_level"
+        ],
+        "start_month": {
+          "truth_path": "causes[id=carrier_switch_htr].start",
+          "expected": "2026-03",
+          "accepted": [
+            "2026-03"
+          ],
+          "partial": [
+            "2026-02",
+            "2026-04"
+          ]
+        },
+        "impact": {
+          "truth_path": "causes[id=carrier_switch_htr].contribution_pts.2026-05",
+          "truth_path_sequential": "causes[id=carrier_switch_htr].contribution_pts_sequential.2026-05",
+          "tolerance_rel": 0.4,
+          "tolerance_abs_pts": 0.8
+        },
+        "evidence_expected_md": "Répartition des transporteurs vers REG-HTR par mois (Celer ≈ 60 % avant mars, 0 après) ; délai p50 / p90 et taux de DELIVERY_FAILED par transporteur × région ; OTD vers REG-HTR, y compris pour WH-SUD et WH-EST ; clause contractuelle (délai moyen, première présentation).",
+        "bonus_insights": [
+          {
+            "id": "dispersion",
+            "credit": 0.05,
+            "detect_md": "Les preuves parlent de dispersion, de centile ou de queue de distribution.",
+            "keywords_any_1": [
+              "p90",
+              "centile",
+              "percentile",
+              "dispersion",
+              "queue",
+              "écart-type",
+              "variance"
+            ]
+          },
+          {
+            "id": "hidden_cost",
+            "credit": 0.03,
+            "detect_md": "Mention des pénalités comme coût caché de l'économie.",
+            "keywords_all": [
+              "pénalit"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "tracking_duplicates",
+        "truth_id": "tracking_duplicates",
+        "weight": 0.25,
+        "skills": [
+          "data_quality",
+          "kpi",
+          "investigation",
+          "sql"
+        ],
+        "summary_md": "Depuis la migration du connecteur Courlis (7 avril), des événements DELIVERED sont réémis plus tard ; la vue officielle retient le dernier : des colis livrés à temps paraissent en retard. Artefact de mesure, sans effet sur le service réel.",
+        "categories": [
+          {
+            "id": "mesure_donnees",
+            "credit": 1.0
+          },
+          {
+            "id": "incident_si",
+            "credit": 1.0
+          },
+          {
+            "id": "transporteur",
+            "credit": 0.15,
+            "comment": "Interprétation fausse : Courlis livre normalement, c'est la mesure qui se dégrade. Crédit minime pour la localisation."
+          }
+        ],
+        "scopes": [
+          {
+            "scope": {
+              "carrier": "CAR-COURLIS"
+            },
+            "credit": 1.0
+          },
+          {
+            "scope": {
+              "carrier": "CAR-COURLIS",
+              "segment": "B2C"
+            },
+            "credit": 1.0
+          },
+          {
+            "scope": {
+              "carrier": "CAR-COURLIS",
+              "region": "REG-LIT"
+            },
+            "credit": 0.9
+          },
+          {
+            "scope": {
+              "carrier": "CAR-COURLIS",
+              "region": "REG-BAS"
+            },
+            "credit": 0.9
+          },
+          {
+            "scope": {},
+            "credit": 0.6,
+            "comment": "Problème de calcul de l'indicateur identifié sans localiser le flux en cause."
+          },
+          {
+            "scope": {
+              "region": "REG-LIT"
+            },
+            "credit": 0.3
+          },
+          {
+            "scope": {
+              "segment": "B2C"
+            },
+            "credit": 0.3
+          }
+        ],
+        "scope_extra_allowed": [
+          "region",
+          "segment",
+          "warehouse"
+        ],
+        "start_month": {
+          "truth_path": "causes[id=tracking_duplicates].start",
+          "expected": "2026-04",
+          "accepted": [
+            "2026-04"
+          ],
+          "partial": [
+            "2026-05",
+            "2026-03"
+          ]
+        },
+        "impact": {
+          "truth_path": "causes[id=tracking_duplicates].contribution_pts_by_definition.official.2026-05",
+          "truth_path_alt": "kpi.official_minus_true_pts.2026-05",
+          "tolerance_rel": 0.3,
+          "tolerance_abs_pts": 0.8,
+          "reference_definition": "official",
+          "comment": "Impact sur l'indicateur officiel. Un joueur qui déclare 0 en précisant « sur l'OTD réel » reçoit impact_ok = 1 si sa définition corrigée est appariée."
+        },
+        "evidence_expected_md": "Nombre d'événements DELIVERED par expédition, par transporteur et par mois ; même source_event_id avec ingested_at différents ; écart entre OTD calculé sur MIN et sur MAX, concentré sur Courlis depuis avril ; ligne du 7 avril du journal des changements.",
+        "bonus_insights": [
+          {
+            "id": "measured_gap",
+            "credit": 0.05,
+            "detect_md": "Le joueur chiffre l'écart entre indicateur officiel et corrigé.",
+            "keywords_any_1": [
+              "officiel",
+              "artefact",
+              "mesure"
+            ]
+          }
+        ]
+      }
+    ],
+    "declared_as_cause_penalty": 0.05,
+    "max_penalty": 0.2,
+    "joint_alternatives": [
+      {
+        "id": "express_at_ferlac_joint",
+        "covers": [
+          "cutoff_capacity",
+          "express_mix"
+        ],
+        "detect": {
+          "categories_any": [
+            "capacite_preparation",
+            "mix_demande",
+            "promesse_commerciale"
+          ],
+          "scope_must_include": {
+            "warehouse": "WH-NOR",
+            "service_level": "EXPRESS"
+          }
+        },
+        "impact_truth_path_sum": [
+          "causes[id=cutoff_capacity].contribution_pts.2026-05",
+          "causes[id=express_mix].contribution_pts.2026-05"
+        ],
+        "tolerance_rel": 0.25,
+        "tolerance_abs_pts": 1.5,
+        "credit": {
+          "cutoff_capacity": 1.0,
+          "express_mix": 0.6
+        },
+        "rule_md": "Un joueur qui présente l'effet de l'offre EXPRESS et la saturation du soir comme **une seule cause** (« l'offre J+1 telle qu'elle est servie par Ferlac ») avec un impact proche de la somme des deux contributions a compris l'interaction : il reçoit le crédit plein de la cause de capacité et 60 % de celui de la cause de mix (il n'a pas isolé l'effet de composition pur). Cette alternative n'est appliquée que si aucune des deux causes n'est déclarée séparément."
+      }
+    ]
+  },
+  "rejected": {
+    "evaluation": "auto",
+    "skills": [
+      "investigation",
+      "root_cause"
+    ],
+    "rule_md": "Une piste écartée est créditée si sa catégorie figure dans `categories` et son périmètre dans `scopes` (même règle de jokers que pour les causes), et si `reason_md` contient au moins 15 mots. Score du bloc = somme des crédits obtenus / 1,0, borné à 1 : écarter trois ou quatre fausses pistes avec une raison suffit pour le maximum. Écarter une vraie cause (catégorie et périmètre appariés à une cause vraie avec match ≥ 0,5) retire 0,15 par cause.",
+    "rejecting_true_cause_penalty": 0.15,
+    "red_herrings": [
+      {
+        "id": "rh_wh_sud_manager",
+        "label": "Nouveau responsable de Saint-Aubrac",
+        "truth_id": "rh_wh_sud_manager",
+        "categories": [
+          "management_site",
+          "capacite_preparation"
+        ],
+        "scopes": [
+          {
+            "warehouse": "WH-SUD"
+          }
+        ],
+        "credit_if_rejected": 0.25,
+        "skills": [
+          "investigation",
+          "root_cause"
+        ],
+        "why_md": "Hors Hautes-Terres, la ponctualité STANDARD de Saint-Aubrac est stable avant et après le 9 mars. La baisse de l'OTD global du site vient de ses envois vers les Hautes-Terres (changement de transporteur) et de la part croissante d'EXPRESS, pas de son organisation.",
+        "nuance_md": "Un joueur qui écarte le responsable de Saint-Aubrac mais attribue la baisse du site aux Hautes-Terres a parfaitement raison : c'est le transporteur, pas le site."
+      },
+      {
+        "id": "rh_storm_littoral",
+        "label": "Tempête sur le Littoral (9–13 février)",
+        "truth_id": "rh_storm_littoral",
+        "categories": [
+          "evenement_externe",
+          "geographie_acces",
+          "transporteur"
+        ],
+        "scopes": [
+          {
+            "region": "REG-LIT"
+          },
+          {}
+        ],
+        "credit_if_rejected": 0.2,
+        "skills": [
+          "investigation",
+          "kpi"
+        ],
+        "why_md": "Creux net sur une à deux semaines, rattrapé ensuite : un événement transitoire n'explique pas une tendance de quatre mois."
+      },
+      {
+        "id": "rh_wms_est_upgrade",
+        "label": "Montée de version du WMS à Morvel (16–18 mars)",
+        "truth_id": "rh_wms_est_upgrade",
+        "categories": [
+          "incident_si",
+          "capacite_preparation"
+        ],
+        "scopes": [
+          {
+            "warehouse": "WH-EST"
+          }
+        ],
+        "credit_if_rejected": 0.2,
+        "skills": [
+          "investigation"
+        ],
+        "why_md": "Deux jours dégradés puis rattrapage ; l'OTD de WH-EST revient à son niveau antérieur."
+      },
+      {
+        "id": "rh_returns_small_appliances",
+        "label": "Hausse des retours en petit électroménager",
+        "truth_id": "rh_returns_small_appliances",
+        "categories": [
+          "retours_qualite"
+        ],
+        "scopes": [
+          {}
+        ],
+        "credit_if_rejected": 0.15,
+        "skills": [
+          "investigation",
+          "business"
+        ],
+        "why_md": "Les retours interviennent après la livraison et concernent la qualité du produit : aucun lien mécanique avec la ponctualité."
+      },
+      {
+        "id": "rh_stockouts_jan",
+        "label": "Ruptures de stock de janvier 2026",
+        "truth_id": "rh_stockouts_jan",
+        "categories": [
+          "stock_approvisionnement"
+        ],
+        "scopes": [
+          {}
+        ],
+        "credit_if_rejected": 0.1,
+        "skills": [
+          "investigation"
+        ],
+        "why_md": "Limitées à deux références et terminées mi-janvier, avant la baisse."
+      },
+      {
+        "id": "rh_peak_2025",
+        "label": "Pic de fin d'année 2025",
+        "truth_id": "rh_peak_2025",
+        "categories": [
+          "volume_saisonnalite"
+        ],
+        "scopes": [
+          {}
+        ],
+        "credit_if_rejected": 0.1,
+        "skills": [
+          "kpi",
+          "investigation"
+        ],
+        "why_md": "Creux saisonnier suivi d'un retour à la normale en janvier : il sert de point de comparaison, pas d'explication."
+      },
+      {
+        "id": "rh_courlis_performance",
+        "label": "Dégradation réelle de Courlis Express",
+        "truth_id": null,
+        "categories": [
+          "transporteur"
+        ],
+        "scopes": [
+          {
+            "carrier": "CAR-COURLIS"
+          }
+        ],
+        "credit_if_rejected": 0.0,
+        "skills": [
+          "data_quality"
+        ],
+        "why_md": "Fausse piste induite par l'artefact de mesure. Elle n'est pas créditée comme rejet (on ne peut pas l'écarter sans avoir compris la cause de mesure, déjà créditée), mais la déclarer comme cause opérationnelle est pénalisé.",
+        "declared_as_cause_penalty_override": 0.08
+      }
+    ]
+  },
+  "decisions": {
+    "evaluation": "auto",
+    "skills": [
+      "decision",
+      "systems",
+      "business"
+    ],
+    "method_md": "Les décisions sélectionnées sont converties en leviers (`sealed/scenarios/orvane-otd.*`, Agent 1) et rejouées par `logistics.simulate(..., start=\"2026-06-01\", end=\"2026-08-31\", overrides=…)` avec les mêmes tirages que la référence « ne rien faire » (D0). On compare, en moyenne sur juin–août :\n- `otd_true` (définition recommandée) — le critère principal ;\n- `otd_official` — pour montrer l'effet de D6 sur le chiffre présenté ;\n- `cost_total` et `cost_by_component` (dont marge perdue), `penalties`, `overtime_hours`, `absenteeism_rate`, `revenue`.\nSi le moteur fournit des distributions sur plusieurs graines, on utilise la médiane et on affiche la bande p10–p90.",
+    "budget": {
+      "envelope_eur_month": 45000,
+      "cost_basis": "Coût budgétaire mensuel médian juin–août sur 20 graines (`metrics.budget_cost_eur_month.median`), calculé par le simulateur : coûts directs + marge perdue, coûts ponctuels lissés sur 3 mois. Les économies de pénalités et d'heures supplémentaires sont affichées à part et ne sont pas déduites (règle de la DAF, message m09). Attention : les coûts ne s'additionnent pas exactement (interactions).",
+      "fallback_static_costs_eur_month": {
+        "D1": 14200,
+        "D2": 9600,
+        "D3": 11400,
+        "D4": 20400,
+        "D5": 0,
+        "D6": 333,
+        "D7": 4000,
+        "D8": 66500,
+        "D9": 44200,
+        "D10": 19500
+      },
+      "over_budget_rule": "Si le coût médian dépasse l'enveloppe de plus de 2 %, le score du bloc est plafonné à 0,3. Si la médiane tient mais que le p90 dépasse l'enveloppe, un avertissement « risque de dépassement » est affiché, sans pénalité."
+    },
+    "scoring": {
+      "components": [
+        {
+          "id": "otd_gain",
+          "weight": 0.55,
+          "rule": "gain = médiane de delta.otd_true (apparié, 20 graines) juin–août. Score = clamp(gain / gain_best_reference, 0, 1), où gain_best_reference est le plus grand gain médian parmi les combinaisons de référence dont le coût médian tient dans l'enveloppe et qui ne suspendent pas l'offre (`counts_as_best_reference: true`). Valeur indicative en demo : ≈ +8,5 pts."
+        },
+        {
+          "id": "efficiency",
+          "weight": 0.15,
+          "rule": "Score = clamp(1 − (coût / 45000) × 0,5, 0, 1) si gain ≥ 60 % du meilleur gain, sinon 0. Récompense les solutions qui obtiennent l'essentiel de l'effet sans consommer toute l'enveloppe."
+        },
+        {
+          "id": "measurement_fixed",
+          "weight": 0.1,
+          "rule": "1 si D6 est sélectionnée (le comité ne pilotera pas sur un indicateur faussé), sinon 0."
+        },
+        {
+          "id": "causal_coverage",
+          "weight": 0.2,
+          "rule": "Part des décisions sélectionnées qui traitent une cause que le joueur a déclarée et qui est appariée à une cause vraie (table `decision_to_cause`). Une décision sans lien avec une cause déclarée compte 0."
+        }
+      ],
+      "side_effects_reported": [
+        "otd_standard_wh_nor",
+        "otd_express",
+        "penalties",
+        "overtime_hours",
+        "absenteeism_rate",
+        "revenue",
+        "backlog_eod WH-EST"
+      ]
+    },
+    "decision_to_cause": {
+      "D1": [
+        "cutoff_capacity"
+      ],
+      "D2": [
+        "cutoff_capacity",
+        "express_mix"
+      ],
+      "D3": [
+        "cutoff_capacity"
+      ],
+      "D4": [
+        "carrier_switch_htr"
+      ],
+      "D5": [],
+      "D6": [
+        "tracking_duplicates"
+      ],
+      "D7": [
+        "carrier_switch_htr"
+      ],
+      "D8": [],
+      "D9": [
+        "cutoff_capacity",
+        "express_mix"
+      ],
+      "D10": [
+        "cutoff_capacity"
+      ]
+    },
+    "reference_combinations": [
+      {
+        "id": "R1",
+        "decisions": [
+          "D2",
+          "D4",
+          "D6"
+        ],
+        "demo_gain_true_pts": 8.06,
+        "demo_budget_eur_month": 31200,
+        "demo_budget_p90": 39400,
+        "counts_as_best_reference": true,
+        "rationale_md": "Traite les trois causes réelles à la source : heure limite EXPRESS ramenée à 15 h (moins de commandes tardives, promesse tenable), retour à Celer sur les Hautes-Terres, correction de la mesure. Meilleur rapport gain / coût, marge budgétaire conservée."
+      },
+      {
+        "id": "R2",
+        "decisions": [
+          "D2",
+          "D3",
+          "D4",
+          "D6"
+        ],
+        "demo_gain_true_pts": 8.46,
+        "demo_budget_eur_month": 42400,
+        "demo_budget_p90": 50800,
+        "counts_as_best_reference": true,
+        "rationale_md": "R1 plus un départ à 21 h à Ferlac : gain le plus élevé sous l'enveloppe, mais proche du plafond et avec un risque de dépassement (p90 au-dessus de 45 000 €). Le départ supplémentaire ajoute peu une fois l'heure limite avancée."
+      },
+      {
+        "id": "R3",
+        "decisions": [
+          "D2",
+          "D4",
+          "D6",
+          "D7"
+        ],
+        "demo_gain_true_pts": 8.16,
+        "demo_budget_eur_month": 35200,
+        "demo_budget_p90": 43400,
+        "counts_as_best_reference": true,
+        "rationale_md": "R1 plus la renégociation Brume : presque rien de plus sur l'été (effet après deux mois), mais prépare la suite si l'on veut revenir un jour à Brume."
+      },
+      {
+        "id": "R4",
+        "decisions": [
+          "D3",
+          "D4",
+          "D6"
+        ],
+        "demo_gain_true_pts": 5.0,
+        "demo_budget_eur_month": 32100,
+        "demo_budget_p90": 39500,
+        "counts_as_best_reference": false,
+        "rationale_md": "Sans toucher à l'offre commerciale : départ à 21 h et retour à Celer. Solution honorable (≈ 60 % du meilleur gain) pour un coût comparable à R1 ; montre que l'heure limite, gratuite en coûts directs, pèse plus que le départ supplémentaire."
+      },
+      {
+        "id": "R5",
+        "decisions": [
+          "D2",
+          "D3",
+          "D6"
+        ],
+        "demo_gain_true_pts": 5.22,
+        "demo_budget_eur_month": 21400,
+        "demo_budget_p90": 25000,
+        "counts_as_best_reference": false,
+        "rationale_md": "Agit seulement sur Ferlac et la mesure : les Hautes-Terres restent dégradées et les pénalités de la région continuent."
+      }
+    ],
+    "traps": [
+      {
+        "id": "D5",
+        "label": "Changer la règle de priorité",
+        "lesson_md": "Aucun effet mesurable. Toute commande EXPRESS est promise plus tôt qu'une commande STANDARD reçue le même jour : « date promise la plus proche » produit exactement le même ordre que « EXPRESS d'abord ». Et la contrainte est le départ de 19 h pour les commandes reçues l'après-midi : réordonner une file ne crée ni capacité ni temps. Un levier gratuit n'est un vrai levier que s'il agit sur ce qui limite.",
+        "feedback_if_selected": "Le simulateur ne montre aucune différence avec ou sans D5 : comparez l'ordre de traitement que produisent les deux règles sur une journée type à Ferlac.",
+        "score_note": "Aucune pénalité : son coût est nul. Elle ne compte pas dans la couverture causale."
+      },
+      {
+        "id": "D8",
+        "label": "Intérimaires dans les quatre entrepôts",
+        "lesson_md": "Ajouter des ressources là où n'est pas le goulot : ≈ 66 000 € par mois (hors enveloppe à lui seul) pour moins d'un point. Le matin et les autres sites n'étaient pas limitants.",
+        "feedback_if_selected": "Gain faible pour un coût qui dépasse l'enveloppe : comparez l'utilisation et les heures supplémentaires par entrepôt et par équipe.",
+        "score_note": "Le contrefactuel et la règle de budget suffisent."
+      },
+      {
+        "id": "D10",
+        "label": "Transfert de grands comptes vers Morvel",
+        "lesson_md": "Déplacer le problème, et l'aggraver : l'équipe du soir de Morvel est trois fois plus petite que celle de Ferlac. La saturation migre, la file d'attente de Morvel explose (backlog multiplié par près de cinquante en médiane), et la ponctualité globale perd plus de dix points. La distribution des résultats est très étalée : selon les tirages, l'effet va de légèrement négatif à catastrophique. Une décision dont l'issue dépend autant du hasard est un risque en soi.",
+        "feedback_if_selected": "Regardez `backlog_eod_wh_est` et la bande p10–p90 du contrefactuel.",
+        "score_note": "Le contrefactuel le montre ; le retour pédagogique est affiché."
+      },
+      {
+        "id": "D9",
+        "label": "Suspension de l'offre EXPRESS",
+        "lesson_md": "Le plus gros gain isolé (≈ +9 pts), mais il consomme presque toute l'enveloppe en marge perdue (≈ 44 000 €, p90 au-delà de 45 000 €) et comporte un risque commercial non chiffré : deux contrats signés grâce à l'offre. Avancer l'heure limite (D2) obtient la moitié de l'effet pour un cinquième du coût, et garde l'offre.",
+        "feedback_if_selected": "Le gain d'OTD est réel ; comparez son coût et son risque à ceux d'une heure limite avancée combinée au retour de Celer.",
+        "score_note": "Exclue du calcul de gain_best_reference ; aucune pénalité supplémentaire."
+      },
+      {
+        "id": "D6_only",
+        "label": "Ne corriger que la mesure",
+        "lesson_md": "Réparer le thermomètre sans soigner : l'indicateur officiel remonte de près de trois points, le service réel ne change pas.",
+        "feedback_if_selected": "`otd_official` progresse, `otd_true` non : le comité verrait une amélioration qui n'existe pas pour les clients.",
+        "score_note": "Détecté si la sélection ne contient que D6."
+      }
+    ],
+    "justification": {
+      "evaluation": "self",
+      "skills": [
+        "decision",
+        "communication"
+      ],
+      "prompt_md": "Votre justification relie-t-elle chaque décision à une cause, un effet attendu, un délai d'effet et un compromis ?"
+    },
+    "decision_to_cause_note": "D5 ne compte pour aucune cause : dans ce monde la règle de priorité n'est pas ce qui limite (voir traps.D5). D10 est reliée à la cause de capacité mais produit un effet négatif.",
+    "single_effects_demo_md": "Effets isolés médians (demo, juin–août, OTD réel) : D9 ≈ +9,2 ; D2 ≈ +4,8 ; D4 ≈ +3,3 ; D3 ≈ +1,7 ; D1 ≈ +0,9 ; D8 ≈ +0,9 ; D7 ≈ +0,3 ; D5 ≈ 0 ; D6 : 0 sur le réel, ≈ +2,8 sur l'officiel ; D10 ≈ −13 (distribution très étalée, p90 ≈ −1,3). Ces valeurs sont lues dans `truth.decisions.singles` ; elles ne servent qu'au retour pédagogique.",
+    "reference_note_md": "Valeurs `demo_*` mesurées le 2027-01-01 par `logistics.evaluate_decisions` (20 graines, profil demo) : elles documentent la grille ; le moteur d'évaluation recalcule toujours le contrefactuel de la combinaison du joueur. Combinaisons hors budget mesurées : D1+D2+D4+D6 ≈ +8,3 pour ≈ 46 100 € ; D1+D3+D4+D5+D6 ≈ +5,8 pour ≈ 47 200 € ; D6+D8 ≈ +0,9 pour ≈ 66 800 €."
+  },
+  "memo": {
+    "evaluation": "self",
+    "skills": [
+      "communication",
+      "decision",
+      "systems"
+    ],
+    "auto_checks": [
+      {
+        "id": "length",
+        "rule": "≤ 300 mots (découpage sur les espaces). Au-delà : avertissement, pas de pénalité automatique sur le bloc self.",
+        "evaluation": "auto",
+        "skills": [
+          "communication"
+        ]
+      }
+    ],
+    "scale": {
+      "0": "absent ou faux",
+      "1": "présent mais incomplet ou vague",
+      "2": "présent, précis, vérifiable"
+    },
+    "criteria": [
+      {
+        "id": "constat_chiffre",
+        "label": "Le constat distingue l'indicateur officiel et le service réel, chiffres à l'appui",
+        "observable_md": "Le mémo donne la valeur officielle, la valeur corrigée et explique l'écart en une phrase."
+      },
+      {
+        "id": "causes_hierarchisees",
+        "label": "Les causes sont hiérarchisées et chiffrées",
+        "observable_md": "Trois ou quatre causes au plus, chacune avec un périmètre et un poids en points, de la plus lourde à la plus légère."
+      },
+      {
+        "id": "mecanismes_pas_personnes",
+        "label": "Le mémo décrit des mécanismes et des incitations, pas des coupables",
+        "observable_md": "Aucune phrase ne met en cause une personne ; les causes sont formulées comme des décisions, des règles ou des indicateurs qui ont produit un effet."
+      },
+      {
+        "id": "decisions_chiffrees",
+        "label": "Les décisions sont chiffrées et reliées aux causes",
+        "observable_md": "Chaque décision a un coût mensuel, un effet attendu et un délai d'effet ; le total tient dans l'enveloppe."
+      },
+      {
+        "id": "incertitudes",
+        "label": "Les incertitudes et limites sont dites",
+        "observable_md": "Au moins une phrase sur ce qui n'est pas certain (part des effets qui se recouvrent, délai d'effet, hypothèses) et comment on le vérifiera."
+      },
+      {
+        "id": "suite_mesurable",
+        "label": "La suite est mesurable",
+        "observable_md": "Le mémo dit quel indicateur suivre, à quelle fréquence et qui en est responsable ; il indique ce que chaque direction change dès lundi."
+      },
+      {
+        "id": "lisible_direction",
+        "label": "Lisible en deux minutes par un directeur",
+        "observable_md": "Phrases courtes, pas de jargon technique non expliqué, conclusion en tête."
+      }
+    ],
+    "example_good_md": "**Objet : ponctualité — diagnostic et décisions (comité du 15 juin)**\n\nLe tableau de bord affiche {{truth.kpi.definitions.official.monthly.2026-05}} % en mai. Une partie de la baisse est un artefact de mesure : corrigé, le service réel est de {{truth.kpi.definitions.first_delivered_by_promise_month_incl_open.monthly.2026-05}} %. La baisse réelle reste sérieuse : une dizaine de points.\n\nTrois causes réelles et une de mesure :\n1. **L'offre J+1 telle qu'elle est servie** (≈ {{truth.causes.express_mix.contribution_pts.2026-05|abs}} + {{truth.causes.cutoff_capacity.contribution_pts.2026-05|abs}} pts) : la promesse est plus dure à tenir, et à Ferlac les commandes reçues entre 14 h et 17 h ratent de plus en plus le départ de 19 h ; l'équipe du soir, non renforcée, s'épuise. Les deux effets sont liés : la répartition exacte dépend de la méthode.\n2. **Hautes-Terres** (≈ {{truth.causes.carrier_switch_htr.contribution_pts.2026-05|abs}} pt) : le transporteur unique depuis mars respecte sa moyenne contractuelle, pas la régularité ; les pénalités effacent une partie de l'économie.\n3. **Mesure** (≈ {{truth.causes.tracking_duplicates.contribution_pts.2026-05|abs}} pts sur le chiffre officiel) : doublons de suivi d'un transporteur depuis avril.\nSaint-Aubrac, la tempête et la mise à jour de Morvel ont été vérifiés : pas d'effet durable.\n\nDécisions (≈ 31 000 €/mois) : heure limite J+1 ramenée à 15 h (≈ 10 000 € de marge), retour à Celer sur les Hautes-Terres (≈ 20 000 €), correction de l'indicateur (1 000 € une fois). Gain simulé : environ huit points sur l'été. Je déconseille l'intérim généralisé et le transfert de clients vers Morvel.\n\nIncertitudes : l'effet commercial d'une heure limite à 15 h ; la récupération de l'équipe du soir prendra plusieurs semaines.\nSuivi : ponctualité corrigée par entrepôt, équipe et niveau de service, chaque semaine (BI) ; revue au comité de juillet.",
+    "example_good_comment_md": "Constat chiffré et distinction officiel/réel ; causes hiérarchisées avec l'interaction assumée ; mécanismes sans coupable ; décisions chiffrées sous budget ; incertitudes ; suivi. Environ 280 mots.",
+    "example_bad_md": "Après une analyse approfondie des données, il apparaît que la baisse de l'OTD est multifactorielle. Les transporteurs ont connu des difficultés (tempête, Courlis en forte dégradation depuis avril), le site de Saint-Aubrac semble désorganisé depuis l'arrivée de son nouveau responsable, et les équipes manquent de bras sur tous les sites. Le commercial a par ailleurs lancé une offre sans consulter les opérations.\n\nNous recommandons de renforcer les effectifs avec des intérimaires sur les quatre sites, de mettre Courlis sous surveillance, de suspendre l'offre express le temps de stabiliser la situation et de réaliser un audit de Saint-Aubrac. Ces mesures devraient permettre un retour rapide au-dessus de 90 %.",
+    "example_bad_comment_md": "Aucun chiffre vérifiable ; fausses pistes présentées comme causes (Courlis, Saint-Aubrac) ; mise en cause de personnes ; décisions hors budget (intérim partout + suspension ≈ 110 000 €/mois) ; promesse de résultat sans incertitude ni suivi."
+  },
+  "milestones": {
+    "evaluation": "auto",
+    "note_md": "Réponses de POST /api/runs/{run_id}/milestones/{mid}/check. Les messages ne révèlent jamais quelle cause est juste ; ils donnent des comptes et des ordres de grandeur.",
+    "list": [
+      {
+        "id": "M1",
+        "uses": "kpi.items[id=kpi_official_check]",
+        "ok_if": "kpi_official_check ≥ 1 (tolérance stricte)",
+        "message_ok_md": "Votre valeur officielle correspond au tableau de bord. Vous savez reproduire le chiffre : vous pouvez maintenant le questionner.",
+        "message_ko_md": "Votre valeur ne correspond pas encore au tableau de bord (écart de {gap} pt). Reproduisez exactement la vue bi.v_otd_orders avant de la corriger.",
+        "message_partial_md": "Vous êtes proche (écart de {gap} pt). Vérifiez les exclusions et le mois de rattachement."
+      },
+      {
+        "id": "M2",
+        "uses": "causes.list[*].scopes",
+        "ok_if": "au moins 2 causes déclarées dont le périmètre correspond (scope_credit ≥ 0,5) à une cause vraie, indépendamment de la catégorie",
+        "message_ok_md": "{n_scopes_ok} des périmètres déclarés correspondent à des zones où l'indicateur se dégrade réellement.",
+        "message_ko_md": "{n_scopes_ok} périmètre(s) déclaré(s) sur {n_declared} correspondent à une zone de dégradation réelle. Segmentez davantage : entrepôt, transporteur × région, segment × niveau de service, heure de création."
+      },
+      {
+        "id": "M3",
+        "uses": "causes (algorithme complet, sans pénalité d'indice)",
+        "ok_if": "au moins 3 causes appariées avec match ≥ 0,5",
+        "message_ok_md": "{n_matched} causes sont reconnues. {n_impact_ok} ont un impact dans le bon ordre de grandeur.",
+        "message_ko_md": "{n_matched} cause(s) reconnue(s) sur celles que vous avez déclarées. La somme de vos impacts explique {share_explained} % de la baisse de l'indicateur officiel entre janvier et mai."
+      },
+      {
+        "id": "M4",
+        "uses": "decisions.budget (coûts statiques) + justification",
+        "ok_if": "coût statique ≤ 45 000 € et justification_md ≥ 40 mots",
+        "message_ok_md": "Votre combinaison coûte environ {cost} € par mois (estimation statique) : elle tient dans l'enveloppe. Le résultat simulé sera révélé après soumission.",
+        "message_ko_md": "Votre combinaison coûte environ {cost} € par mois (estimation statique) pour une enveloppe de 45 000 €, ou la justification est trop courte."
+      },
+      {
+        "id": "M5",
+        "uses": "memo.auto_checks + rubriques",
+        "ok_if": "≤ 300 mots et au moins 4 rubriques détectées parmi : chiffre (présence de %), causes (cause|parce|en raison), décisions (décid|recommand), coût (€), incertitude (incertain|hypoth|à confirmer|ne sait)",
+        "message_ok_md": "Votre mémo fait {n_words} mots et contient les rubriques attendues. Le fond reste à votre jugement (auto-évaluation après soumission).",
+        "message_ko_md": "Votre mémo fait {n_words} mots ; rubriques manquantes : {missing}."
+      }
+    ]
+  },
+  "skills_evidence": {
+    "business": [
+      "causes[carrier_switch_htr]",
+      "causes[express_mix]",
+      "decisions"
+    ],
+    "sql": [
+      "kpi.kpi_official_check",
+      "causes (requêtes associées)"
+    ],
+    "data_quality": [
+      "kpi.kpi_corrected_value",
+      "causes[tracking_duplicates]"
+    ],
+    "kpi": [
+      "kpi.*",
+      "causes[express_mix]"
+    ],
+    "investigation": [
+      "causes",
+      "rejected"
+    ],
+    "root_cause": [
+      "causes",
+      "rejected"
+    ],
+    "systems": [
+      "causes[cutoff_capacity].bonus_insights",
+      "decisions"
+    ],
+    "decision": [
+      "decisions"
+    ],
+    "communication": [
+      "memo (self)",
+      "decisions.justification (self)"
+    ],
+    "modeling": [],
+    "note": "`modeling` n'est pas évalué par cette mission : aucune preuve ne permet de le créditer."
+  },
+  "truth_keys_expected": [
+    "kpi.definitions.<def_id>.monthly.<YYYY-MM>",
+    "kpi.official_minus_true_pts.<YYYY-MM>",
+    "causes[id=…].{scope,start,contribution_pts,contribution_pts_sequential,contribution_pts_by_definition}",
+    "attribution.{sequential_order,coalitions_otd_true}",
+    "red_herrings[id=…]",
+    "anomalies[id=tracking_duplicates].count",
+    "counterfactual_baseline.metrics",
+    "decisions.singles.<Dn>.delta",
+    "decisions.reference_combinations"
+  ]
+}

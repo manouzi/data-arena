@@ -1,0 +1,49 @@
+<!--meta {"title":"La grande carte du produit","space":"02-carte","order":10,"summary":"Data Arena vu comme un système : ses composants, ce qui circule entre eux, où se trouvent les stocks, et ce qui se passerait si l'on modifiait chacun d'eux.","owner":"lead","updated":"2027-01-01","tags":["architecture","pensée systémique","composants","C4"],"levels":true} -->
+
+<section data-level="directeur">
+<p class="lede">Data Arena tient en une phrase : <strong>un moteur causal fabrique une entreprise, une API la rend explorable sans rien laisser fuir, et une interface transforme cette exploration en apprentissage.</strong> Tout le reste sert l'une de ces trois fonctions.</p>
+<ul>
+<li><strong>Le composant le plus critique</strong> est le moteur de simulation : s'il reproduit une fausse dynamique, les missions <em>et</em> le laboratoire enseignent faux en même temps.</li>
+<li><strong>Le point de passage le plus sensible</strong> est l'API : c'est elle, et elle seule, qui décide quand la vérité scellée devient visible.</li>
+<li><strong>Le stock le plus précieux</strong> est la progression (un fichier SQLite sauvegardé à chaque démarrage).</li>
+</ul>
+</section>
+
+<section data-level="apprenant">
+<h2>Explorer la carte</h2>
+<p>Cliquez un composant pour voir son rôle, ce qu'il reçoit, ce qu'il produit, ce dont il dépend et ce qui se passerait si on le modifiait. Le niveau 0 montre la vue d'ensemble ; le niveau 1 ouvre l'intérieur de l'API et les composants de support.</p>
+<div data-system-map data-src-var="DA_SYSTEM_MAP" data-level="0" data-max-level="1" data-title="Data Arena"></div>
+<script src="../assets/system-map-data.js"></script>
+<script src="../assets/widgets/system-map.js"></script>
+
+<h2>Lire un système : stocks, flux, frontières</h2>
+<p>Une carte de composants ne dit pas tout. Trois questions aident à la lire comme un système plutôt que comme un organigramme :</p>
+<ol>
+<li><strong>Où sont les <a class="term" data-term="stock">stocks</a> ?</strong> Ce qui s'accumule : la base du joueur, la progression, le contenu, la vérité scellée. Les stocks donnent l'inertie : changer le moteur ne change pas les données déjà générées tant qu'on ne régénère pas ; changer une grille ne change pas les évaluations passées.</li>
+<li><strong>Quels flux traversent une frontière de confiance ?</strong> Deux seulement comptent vraiment : le SQL du joueur vers la base (d'où le bac à sable) et la vérité scellée vers le joueur (d'où la règle « après soumission seulement »).</li>
+<li><strong>Où est la boucle principale ?</strong> Elle n'est pas technique : <em>retour rapide sur le raisonnement → sentiment de progresser → envie de revenir → plus de pratique → meilleur jugement</em>. C'est une <a class="term" data-term="boucle de renforcement">boucle de renforcement</a> : elle peut tourner dans les deux sens. Si le retour se fait attendre, la même boucle fait décrocher.</li>
+</ol>
+
+<div class="callout-exercice">
+<p><strong>Exercice avant de lire la suite</strong> — Selon vous, quel composant pourrait-on supprimer en dégradant le moins l'apprentissage ? Lequel, au contraire, ne peut pas être remplacé par autre chose ? Notez votre réponse, puis comparez avec la section architecte.</p>
+</div>
+</section>
+
+<section data-level="architecte">
+<h2>Dépendances et réversibilité</h2>
+<table>
+<thead><tr><th>Composant</th><th>Remplaçable par</th><th>Coût d'un changement</th><th>Ce qui casse s'il disparaît</th></tr></thead>
+<tbody>
+<tr><td>Moteur causal</td><td>rien d'équivalent (un générateur statistique perdrait le contrefactuel)</td><td>élevé : toute la vérité est recalculée</td><td>missions, évaluation des décisions, laboratoire</td></tr>
+<tr><td>DuckDB</td><td>PostgreSQL, SQLite (plus lent)</td><td>faible : SQL proche, tables régénérables</td><td>l'explorateur SQL</td></tr>
+<tr><td>SQLite (progression)</td><td>tout stockage transactionnel</td><td>moyen : migration des données</td><td>l'historique et la progression</td></tr>
+<tr><td>API FastAPI</td><td>autre cadre HTTP</td><td>moyen : routes et tests à réécrire</td><td>l'interface entière (point de passage unique)</td></tr>
+<tr><td>Interface Preact</td><td>React (même API), autre cadre</td><td>moyen</td><td>l'usage, pas la logique</td></tr>
+<tr><td>Portail</td><td>n'importe quel générateur statique</td><td>faible : les sources sont du HTML</td><td>la compréhension du produit</td></tr>
+</tbody>
+</table>
+<p>La réponse à l'exercice : le portail ou le design system se remplacent sans toucher à la logique ; le moteur causal, lui, est le seul composant sans substitut, parce que c'est lui qui rend possibles à la fois une vérité connue et le rejeu des décisions. C'est aussi la <strong>dépendance durable</strong> du projet : un choix difficile à défaire, à traiter avec le plus de tests de propriétés (loi de Little, saturation, reproductibilité).</p>
+
+<h2>Modèle C4, niveau conteneurs</h2>
+<p>Le <a class="term" data-term="C4">modèle C4</a> décrit un logiciel à quatre échelles (contexte, conteneurs, composants, code). Au niveau conteneurs, Data Arena compte un seul processus serveur (l'API, qui sert aussi l'interface et le portail), deux fichiers de données (DuckDB, SQLite) et des fichiers statiques. Aucun service à administrer, rien d'exposé hors de <code>127.0.0.1</code> : c'est ce qui permet de relancer le projet après des mois avec une seule commande.</p>
+</section>

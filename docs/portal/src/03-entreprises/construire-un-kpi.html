@@ -1,0 +1,116 @@
+<!--meta {"title":"Construire un KPI : ce que mesure vraiment un taux de livraison à temps","space":"03-entreprises","order":20,"summary":"Numérateur, dénominateur, rattachement temporel, censure, effet de composition, et indicateurs qui produisent des comportements contre-productifs.","owner":"agent2","updated":"2027-01-01","tags":["KPI","indicateur","OTD","définition","paradoxe de Simpson","loi de Goodhart"],"levels":true} -->
+
+<section data-level="directeur">
+  <h2>En deux minutes</h2>
+  <p>Un <dfn data-term="KPI">indicateur clé</dfn> ressemble à un fait. C'est en réalité le résultat d'une <strong>série de choix</strong> : quoi compter, sur quelle population, à quelle date, et que faire des cas incomplets. Deux équipes honnêtes qui calculent « le taux de livraison à temps » avec des choix différents obtiennent des chiffres différents, parfois de plusieurs points.</p>
+  <p>Trois questions suffisent pour juger un indicateur présenté en comité :</p>
+  <ol>
+    <li><strong>Qui est au dénominateur, et qui en est absent ?</strong> Les cas exclus ne sont jamais neutres.</li>
+    <li><strong>À quel mois rattache-t-on un événement ?</strong> Cela décide si un retard apparaît ce mois-ci, le mois prochain ou jamais.</li>
+    <li><strong>La population a-t-elle changé ?</strong> Une moyenne peut baisser sans que rien ne se dégrade, si la composition change.</li>
+  </ol>
+  <aside class="callout">
+    <p><strong>À retenir.</strong> Un indicateur est un logiciel : il a une spécification, des hypothèses, des défauts, et il doit être testé quand ses sources changent. Et dès qu'il sert à juger des personnes, il modifie leurs comportements.</p>
+  </aside>
+</section>
+
+<section data-level="apprenant">
+  <h2>Un indicateur simple en apparence</h2>
+  <p>Le <dfn data-term="OTD">taux de livraison à temps</dfn> (en anglais <em>on-time delivery</em>, OTD) se définit souvent en une phrase : « part des commandes livrées à la date promise ». Cette phrase laisse au moins cinq décisions ouvertes. Prenons-les une par une.</p>
+
+  <h3>1. Le numérateur : qu'est-ce qu'« à temps » ?</h3>
+  <ul>
+    <li><strong>Quelle date de livraison ?</strong> La date de remise effective au destinataire, la date de dépôt en point relais, la date saisie dans un système ? Chaque choix raconte une autre histoire.</li>
+    <li><strong>Quelle date promise ?</strong> Celle communiquée au client au moment de la commande, ou celle recalculée après une modification ?</li>
+    <li><strong>À la commande ou au colis ?</strong> Une commande en deux colis dont l'un arrive en retard est-elle à temps ?</li>
+    <li><strong>Au jour ou à l'heure ?</strong> Un engagement « avant 12 h » mesuré au jour près surestime la ponctualité.</li>
+  </ul>
+
+  <h3>2. Le dénominateur : qui compte ?</h3>
+  <p>Le dénominateur définit la population. Les exclusions les plus fréquentes :</p>
+  <ul>
+    <li>les commandes <strong>annulées</strong> (exclusion généralement justifiée) ;</li>
+    <li>les commandes de <strong>test</strong> ou internes (justifiée) ;</li>
+    <li>les commandes <strong>pas encore livrées</strong> (beaucoup plus discutable, voir la censure) ;</li>
+    <li>les retards « non imputables » (météo, destinataire absent) : discutable, parce que le client, lui, a bien subi le retard.</li>
+  </ul>
+
+  <h3>3. Le rattachement temporel : à quel mois appartient une commande ?</h3>
+  <p>Une commande passée le 28 avril, promise pour le 2 mai, livrée le 5 mai : appartient-elle à avril (mois de la commande), à mai (mois de la promesse) ou à mai (mois de la livraison) ? Ici les deux derniers coïncident ; mais une commande promise le 30 avril et livrée le 4 mai tombe en avril selon la promesse, en mai selon la livraison.</p>
+  <table>
+    <thead><tr><th>Rattachement</th><th>Avantage</th><th>Inconvénient</th></tr></thead>
+    <tbody>
+      <tr><td>Mois de la commande</td><td>Lie le service à la demande du mois</td><td>Le mois n'est complet que lorsque tout est livré</td></tr>
+      <tr><td>Mois de la date promise</td><td>Répond à la question du client : « ce qu'on m'a promis en mai a-t-il été tenu ? »</td><td>Il faut décider du sort des commandes non livrées à la clôture</td></tr>
+      <tr><td>Mois de livraison</td><td>Publiable dès le début du mois suivant</td><td>Les retards longs glissent dans le mois où ils se terminent</td></tr>
+    </tbody>
+  </table>
+
+  <h3>4. La censure : ceux qu'on ne voit pas encore</h3>
+  <p>Au moment où l'on calcule l'indicateur, certaines commandes ne sont pas encore livrées. Si l'on ne compte que les commandes livrées, on écarte justement celles qui sont le plus en retard. Les statisticiens parlent de <dfn data-term="censure">censure</dfn> : l'observation est interrompue avant que l'événement ne se produise. L'effet est un <strong>biais optimiste</strong>, d'autant plus fort que la situation se dégrade (plus de retards longs, donc plus de commandes encore en souffrance à la clôture).</p>
+  <p>Remède simple : dès que la date promise est dépassée, une commande non livrée est <em>déjà</em> en retard. On peut la compter comme telle sans attendre sa livraison.</p>
+
+  <h3>5. L'effet de composition : quand la moyenne ment sans que personne ne se trompe</h3>
+  <p>Exemple hors logistique. Un hôpital a deux services. En janvier, le service A (cas simples) traite 900 patients avec 98 % de sorties sans complication, le service B (cas lourds) 100 patients avec 80 %. Moyenne : 96,2 %. En juin, les taux de chaque service sont <strong>inchangés</strong>, mais le service B traite désormais 400 patients et A 600. Moyenne : 90,8 %. L'indicateur global a perdu plus de cinq points sans qu'aucun service ne se dégrade.</p>
+  <figure>
+    <table>
+      <thead><tr><th></th><th>Janvier</th><th>Juin</th></tr></thead>
+      <tbody>
+        <tr><td>Service A (98 %)</td><td>900 patients</td><td>600 patients</td></tr>
+        <tr><td>Service B (80 %)</td><td>100 patients</td><td>400 patients</td></tr>
+        <tr><td><strong>Moyenne pondérée</strong></td><td><strong>96,2 %</strong></td><td><strong>90,8 %</strong></td></tr>
+      </tbody>
+    </table>
+    <figcaption>Même performance dans chaque segment, moyenne en baisse : c'est un effet de composition. Dans sa forme extrême, où chaque segment s'améliore pendant que la moyenne baisse, on parle de paradoxe de Simpson.</figcaption>
+  </figure>
+  <p>Réflexe à prendre : avant de conclure qu'un indicateur se dégrade, décomposer sa variation en un <strong>effet de composition</strong> (les parts changent) et un <strong>effet de performance</strong> (les taux changent). La somme des deux donne la variation totale.</p>
+
+  <h3>6. Les indicateurs qui fabriquent des comportements</h3>
+  <p>L'économiste Charles Goodhart a donné son nom à une observation que l'on résume souvent ainsi : <em>quand une mesure devient un objectif, elle cesse d'être une bonne mesure</em>. Quelques mécanismes courants, tirés d'autres secteurs :</p>
+  <ul>
+    <li><strong>Durée moyenne d'appel</strong> dans un centre de relation client : les conseillers raccrochent plus vite, les clients rappellent, la charge totale augmente.</li>
+    <li><strong>Taux de résolution de tickets</strong> : les tickets difficiles sont découpés, reclassés ou laissés à d'autres.</li>
+    <li><strong>Délai d'attente aux urgences</strong> mesuré jusqu'à la « prise en charge » : la prise en charge devient une formalité, l'attente réelle se déplace après.</li>
+    <li><strong>Nombre de dossiers traités par agent</strong> dans une administration : les dossiers simples sont traités en premier, les dossiers complexes vieillissent dans la pile.</li>
+  </ul>
+  <p>La parade n'est pas de supprimer les indicateurs, mais de les <strong>appairer</strong> : un indicateur de coût avec un indicateur de qualité, un indicateur de vitesse avec un indicateur de reprise, un indicateur par département avec un indicateur de bout en bout.</p>
+
+  <h3>Exercice</h3>
+  <p>Rédigez la fiche complète d'un taux de livraison à temps : définition en une phrase, numérateur, dénominateur, exclusions et leur justification, date de livraison retenue, rattachement temporel, traitement des commandes non livrées, périodicité, propriétaire. Puis écrivez trois cas limites (une commande en deux colis, une commande modifiée, une commande promise le dernier jour du mois) et vérifiez que votre fiche dit quoi en faire.</p>
+</section>
+
+<section data-level="architecte">
+  <h2>Un indicateur se conçoit, se teste et se versionne</h2>
+
+  <h3>Spécifier</h3>
+  <p>Une bonne spécification d'indicateur tient en une page : intention (quelle question il tranche), population, numérateur, règles de date, rattachement, traitement des cas incomplets, exclusions justifiées, granularités autorisées, propriétaire métier et propriétaire technique, version. Elle est écrite <em>avant</em> la requête, et la requête la cite.</p>
+
+  <h3>Tester</h3>
+  <ul>
+    <li><strong>Reproductibilité</strong> : recalculer l'indicateur à partir des tables sources, par un chemin indépendant, et comparer.</li>
+    <li><strong>Invariants</strong> : une commande livrée a une date de livraison postérieure à sa création ; la somme des segments égale le total ; le nombre de commandes au dénominateur se rapproche d'une autre source (la facturation, par exemple).</li>
+    <li><strong>Sensibilité aux conventions</strong> : calculer l'indicateur sous deux ou trois définitions raisonnables. Si l'écart est grand, la convention est une décision de gestion, pas un détail technique, et elle doit être arbitrée en connaissance de cause.</li>
+    <li><strong>Surveillance des sources</strong> : un indicateur dépend de systèmes qu'il ne contrôle pas ; leurs évolutions font partie de son cycle de vie et méritent une revue.</li>
+  </ul>
+
+  <h3>Décomposer une variation</h3>
+  <p>Pour une moyenne pondérée <code>M = Σ pᵢ·tᵢ</code> (parts <code>pᵢ</code>, taux <code>tᵢ</code>), la variation entre deux périodes se décompose exactement en <code>Σ Δpᵢ·t̄ᵢ</code> (composition) + <code>Σ p̄ᵢ·Δtᵢ</code> (performance), où la barre désigne la moyenne des deux périodes. Cette forme symétrique évite de privilégier arbitrairement une période de référence. Quand plusieurs causes interagissent, l'attribution dépend de l'ordre dans lequel on les retire ; la valeur de Shapley, issue de la théorie des jeux, moyenne les contributions sur tous les ordres possibles.</p>
+
+  <h3>Les douze questions, appliquées à un indicateur</h3>
+  <table>
+    <tbody>
+      <tr><th>Quel problème ?</th><td>Résumer une performance en un chiffre sur lequel décider.</td></tr>
+      <tr><th>Pourquoi existe-t-il ?</th><td>Personne ne peut lire des millions de commandes ; il faut une synthèse.</td></tr>
+      <tr><th>À quoi sert-il ?</th><td>À détecter, comparer, fixer des objectifs, rendre compte.</td></tr>
+      <tr><th>Comment fonctionne-t-il ?</th><td>Une population, un critère, des conventions de date et d'exclusion.</td></tr>
+      <tr><th>Place dans le système</th><td>Boucle de pilotage : mesure → décision → action → mesure.</td></tr>
+      <tr><th>Pourquoi ces choix ?</th><td>Souvent pour publier vite ou simplement ; rarement parce qu'ils sont les plus justes.</td></tr>
+      <tr><th>Alternatives</th><td>Plusieurs indicateurs appairés ; distributions plutôt que moyennes ; indicateurs par segment.</td></tr>
+      <tr><th>Compromis</th><td>Simplicité et rapidité contre exactitude et robustesse.</td></tr>
+      <tr><th>Sans indicateur ?</th><td>Pilotage à l'impression, au plus bruyant ou au plus ancien.</td></tr>
+      <tr><th>Améliorations</th><td>Spécification versionnée, tests automatiques, surveillance des sources, revue des effets sur les comportements.</td></tr>
+      <tr><th>À retenir</th><td>Dénominateur, rattachement, censure, composition, comportements induits.</td></tr>
+      <tr><th>Ailleurs</th><td>Taux de réadmission hospitalière, taux de résiliation, taux de défaut de crédit, disponibilité d'un service informatique : mêmes pièges.</td></tr>
+    </tbody>
+  </table>
+</section>

@@ -1,0 +1,71 @@
+<!--meta {"title":"Goulots, loi de Little et saturation","space":"07-systemique","order":30,"summary":"Pourquoi le débit d'un système est fixé par son étape la plus contrainte, pourquoi l'attente explose quand l'utilisation approche 100 %, et comment la loi de Little relie ce qu'on voit (l'en-cours) à ce que subit le client (le délai).","owner":"agent6","updated":"2027-01-01","tags":["pensée systémique","goulot","loi de Little","files d'attente","non-linéarité"],"levels":true} -->
+
+<section data-level="directeur">
+<p class="lede">Trois idées suffisent pour raisonner sur la capacité d'une organisation. <strong>Le débit est fixé par le <a class="term" data-term="goulot d'étranglement">goulot</a></strong> ; <strong>l'attente explose près de la saturation</strong> ; <strong>l'en-cours et le délai sont liés</strong> par une relation exacte, la loi de Little.</p>
+<ul>
+<li><strong>Pour investir :</strong> une amélioration ailleurs qu'au goulot ne change pas le débit ; une amélioration au goulot en révèle un autre.</li>
+<li><strong>Pour dimensionner :</strong> viser 100 % d'utilisation revient à accepter des files sans fin. Une équipe à 75 % n'est pas forcément sous-employée : sa marge absorbe les aléas.</li>
+<li><strong>Pour lire un tableau de bord :</strong> un en-cours qui double à débit constant, c'est un délai qui double.</li>
+</ul>
+</section>
+
+<section data-level="apprenant">
+<div class="callout-exercice">
+<p><strong>Avant de lire.</strong> Une équipe traite des demandes qui arrivent au hasard. Elle est occupée 80 % du temps. La charge augmente jusqu'à ce qu'elle soit occupée 95 % du temps, sans changement de capacité. Le délai moyen de traitement d'une demande (attente comprise) est-il multiplié par 1,2 ? par 2 ? par 4 ? par 10 ?</p>
+</div>
+
+<h2>La loi de Little</h2>
+<p>Dans tout système stable, en moyenne sur une période assez longue :</p>
+<p style="font-family:var(--font-mono);font-size:var(--text-lg)">L = λ × W</p>
+<p>L est le nombre moyen d'éléments présents (l'en-cours), λ le débit moyen (éléments par unité de temps), W le temps moyen passé dans le système. Si un site a en moyenne 600 lignes en attente et en prépare 300 par heure, une ligne attend en moyenne 2 heures. La relation, démontrée par John Little en 1961 (<em>Operations Research</em>, 9(3)), ne dépend d'aucune hypothèse sur la forme des arrivées ou des durées. C'est ce qui la rend si utile : elle relie un chiffre facile à mesurer (l'en-cours, une photographie) à un chiffre qui compte pour le client (le délai).</p>
+
+<h2>Pourquoi l'attente explose</h2>
+<p>Quand les arrivées sont irrégulières, une file se forme même si la capacité moyenne suffit : les demandes arrivent parfois groupées. La capacité inoccupée sert à résorber ces paquets. Plus l'utilisation ρ (charge / capacité) approche 1, moins il reste de temps libre pour rattraper, et plus chaque paquet laisse une trace durable.</p>
+
+<figure class="diagram">
+<svg viewBox="0 0 720 300" role="img" aria-labelledby="gs-dg-t">
+<title id="gs-dg-t">Courbe du temps de séjour moyen, en multiples du temps de service, en fonction de l'utilisation, dans la file d'attente la plus simple : 2 à 50 %, 4 à 75 %, 5 à 80 %, 10 à 90 %, 20 à 95 %.</title>
+<line x1="60" y1="260" x2="680" y2="260" style="stroke:var(--chart-axis)"/><line x1="60" y1="260" x2="60" y2="20" style="stroke:var(--chart-axis)"/>
+<g class="dg-sub"><text x="60" y="280" text-anchor="middle">0</text><text x="210" y="280" text-anchor="middle">25 %</text><text x="360" y="280" text-anchor="middle">50 %</text><text x="510" y="280" text-anchor="middle">75 %</text><text x="660" y="280" text-anchor="middle">100 %</text>
+<text x="52" y="264" text-anchor="end">1</text><text x="52" y="201" text-anchor="end">10</text><text x="52" y="131" text-anchor="end">20</text><text x="52" y="62" text-anchor="end">30</text></g>
+<text class="dg-label" x="680" y="296" text-anchor="end">utilisation ρ</text>
+<text class="dg-label" x="66" y="16">temps de séjour / temps de service</text>
+<line x1="660" y1="20" x2="660" y2="260" style="stroke:var(--chart-grid);stroke-dasharray:4 4"/>
+<path d="M60.0,260.0 L120.0,259.2 L180.0,258.3 L240.0,257.0 L300.0,255.4 L360.0,253.0 L420.0,249.5 L456.0,246.5 L480.0,243.7 L504.0,240.2 L522.0,236.7 L540.0,232.1 L552.0,228.2 L564.0,223.4 L576.0,217.2 L588.0,208.9 L600.0,197.3 L606.0,189.5 L612.0,179.8 L618.0,167.4 L624.0,150.8 L630.0,127.6 L636.0,92.7 L642.0,34.6" style="fill:none;stroke:var(--series-1);stroke-width:2.5"/>
+<g style="fill:var(--series-1)"><circle cx="540" cy="232.1" r="4"/><circle cx="630" cy="127.6" r="4"/><circle cx="600" cy="197.3" r="4"/></g>
+<g class="dg-label"><text x="470" y="222">80 % : × 5</text><text x="530" y="186">90 % : × 10</text><text x="560" y="118">95 % : × 20</text></g>
+</svg>
+<figcaption><b>File d'attente M/M/1</b> (arrivées et durées aléatoires sans mémoire, un serveur) : le temps de séjour moyen vaut 1 / (1 − ρ) temps de service. Courbe calculée, pas simulée ; son allure se retrouve dans tous les modèles de files, avec une pente qui dépend de la variabilité.</figcaption>
+</figure>
+
+<details class="answer"><summary>Réponse à l'exercice du début (notez d'abord la vôtre)</summary><p>Dans ce modèle simple, le délai passe de 5 à 20 fois le temps de service : il est <strong>multiplié par 4</strong> pour une charge qui n'a augmenté que de 19 % (de 0,80 à 0,95). Le modèle est idéalisé ; l'ordre de grandeur, lui, est robuste.</p></details>
+
+<h2>Ce que montre le moteur</h2>
+<p>L'entrepôt école n'est pas une file M/M/1 : équipes, horaires, enlèvements, heures supplémentaires, fatigue. Pourtant, la même forme apparaît. Sur vingt saisons simulées, l'OTD moyen perd 0,9 point avec 10 % de volume en plus, 2,3 points avec 20 %, 8,8 points avec 30 % ; et à + 30 %, une saison sur dix tombe sous 62 %. L'expérience <a href="../10-laboratoire/saturation.html">Dix pour cent de trop</a> permet de le prédire avant de le voir.</p>
+
+<h2>Le goulot</h2>
+<p>Une chaîne d'étapes en série ne peut pas aller plus vite que la plus lente : c'est elle qui fixe le débit. Tant qu'elle n'est pas soulagée, les améliorations ailleurs produisent surtout de l'en-cours devant elle. Quand elle l'est, une autre étape devient la plus lente. Dans un réseau comme celui d'Orvane, où une commande traverse la préparation, l'enlèvement et le transport, chercher le goulot commence par découper le délai total en étapes, et par mesurer où l'attente s'accumule.</p>
+
+<div class="callout-retenir">
+<p>Près de la saturation, la moyenne trompe : la relation entre charge et attente est convexe, donc une charge moyenne acceptable peut cacher des pics inacceptables (inégalité de Jensen). Une marge de capacité est une assurance contre la variabilité, pas un gaspillage.</p>
+</div>
+
+<p>Dans le laboratoire : <a href="../10-laboratoire/goulot-qui-se-deplace.html">Le goulot qui se déplace</a>.</p>
+</section>
+
+<section data-level="architecte">
+<h2>Conditions d'emploi de la loi de Little</h2>
+<ul>
+<li><strong>Stabilité</strong> : le système doit être à peu près en régime sur la période (l'en-cours ne croît pas sans limite). Dans un état saturé où l'en-cours diverge, la relation ne tient plus qu'approximativement sur une période finie (les éléments entrés mais pas encore sortis faussent les moyennes) et elle ne prédit plus rien.</li>
+<li><strong>Frontières cohérentes</strong> : L, λ et W doivent porter sur le même système (par exemple, « préparation » seulement, ou « de la commande à la livraison »).</li>
+<li><strong>Unités cohérentes</strong> : lignes ou commandes, heures ouvrées ou heures calendaires.</li>
+<li><strong>Usage en qualité de données</strong> : comparer l'en-cours photographié, le débit mesuré et le délai moyen calculé permet de détecter des événements manquants ou dupliqués.</li>
+</ul>
+
+<h2>Variabilité : la formule de Kingman</h2>
+<p>Pour une file à un serveur et lois générales, l'approximation de Kingman (1961) donne l'attente moyenne en file : <code>Wq ≈ [ρ / (1 − ρ)] × [(ca² + cs²) / 2] × ts</code>, où ca et cs sont les coefficients de variation des intervalles entre arrivées et des durées de service, ts le temps de service moyen. Trois leviers apparaissent : l'utilisation, la variabilité, la durée de service. Réduire la variabilité (lisser les arrivées, standardiser les tâches) déplace la courbe vers la droite : on peut charger davantage pour la même attente.</p>
+
+<h2>Dans le moteur</h2>
+<p>La préparation est une file fluide heure par heure, par classes de priorité, avec une capacité horaire égale au nombre de présents multiplié par la productivité. L'utilisation publiée (<code>utilization.&lt;site&gt;.&lt;équipe&gt;</code>) rapporte les lignes servies à la capacité nominale de l'équipe ; elle dépasse 1 quand des heures supplémentaires sont faites. Le moteur n'a ni rejet de commandes ni réaffectation entre sites : les états saturés y divergent, ce qui est une limite du modèle plutôt qu'une propriété des entreprises réelles.</p>
+<p>Le moteur ne publie pas encore de série de débit ni de temps de séjour : la loi de Little n'est donc pas vérifiable directement dans le laboratoire (voir la liste des manques sur la page <a href="../10-laboratoire/accueil-du-laboratoire.html">d'accueil du laboratoire</a>).</p>
+</section>

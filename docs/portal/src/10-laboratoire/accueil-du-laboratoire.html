@@ -1,0 +1,89 @@
+<!--meta {"title":"Le laboratoire : prédire, puis simuler","space":"10-laboratoire","order":10,"summary":"Six expériences courtes sur un entrepôt simulé pour éprouver les grandes intuitions de la pensée systémique : saturation, goulots, optimisation locale, indicateurs, délais, points de levier. On prédit d'abord, on regarde ensuite.","owner":"agent6","updated":"2027-01-01","tags":["laboratoire","pensée systémique","simulation","effet de test","calibration"],"levels":true} -->
+
+<section data-level="directeur">
+<p class="lede">Le laboratoire sert à une seule chose : <strong>confronter votre intuition à un système dont on connaît le fonctionnement</strong>. Chaque expérience pose une question, vous demande une prédiction, puis montre ce que donne le moteur sur vingt saisons simulées.</p>
+<ul>
+<li><strong>Durée :</strong> 12 à 15 minutes par expérience ; les six se font dans l'ordre ou séparément.</li>
+<li><strong>Ce qu'on y apprend :</strong> des mécanismes qui se retrouvent dans toute organisation (files d'attente, goulots, boucles, délais), pas des chiffres à retenir. Le modèle est un entrepôt école sans cause cachée, distinct des entreprises des missions.</li>
+<li><strong>Ce qu'on n'y apprend pas :</strong> ce qui se passera dans une entreprise réelle. Une simulation montre les conséquences d'hypothèses ; elle ne prédit pas le réel.</li>
+</ul>
+</section>
+
+<section data-level="apprenant">
+<h2>Les expériences</h2>
+<div data-lab-home data-order="saturation,goulot-qui-se-deplace,optimisation-locale,indicateur-utilisation,heures-sup-et-fatigue,point-de-levier"></div>
+
+<h2>Comment se déroule une expérience</h2>
+<ol>
+<li><strong>La situation</strong> : un entrepôt à deux sites (A et B), deux équipes par site, une décision à prendre. Tout le reste est identique d'une variante à l'autre.</li>
+<li><strong>Votre prédiction</strong> : un choix ou une valeur, <em>avant</em> de voir quoi que ce soit. Elle est enregistrée dans votre navigateur, nulle part ailleurs.</li>
+<li><strong>Le résultat</strong> : les courbes semaine par semaine, la référence en tirets, la variante en trait plein, et une bande qui couvre huit saisons sur dix. Les moments clés sont annotés.</li>
+<li><strong>L'explication</strong> : ce qui s'est passé, pourquoi, et le diagramme causal qui le résume.</li>
+<li><strong>Les limites</strong> du modèle, puis une question de transfert : où avez-vous vu ce mécanisme ?</li>
+</ol>
+
+<div class="callout-hypothese">
+<p>L'ordre « prédire, puis voir » repose sur deux résultats de recherche : l'effet de test (se tester améliore la rétention plus que relire ; Roediger et Karpicke, 2006, <em>Psychological Science</em>) et les erreurs systématiques face aux stocks et aux délais (Sterman, 1989, <em>Management Science</em>, avec le jeu de la bière). Qu'il améliore <em>votre</em> pensée systémique est une hypothèse : l'historique de vos prédictions permettra de la vérifier.</p>
+</div>
+
+<h2>Lire les graphiques</h2>
+<dl class="kv">
+<dt>Médiane</dt><dd>la valeur du milieu sur les vingt saisons simulées : la moitié fait mieux, la moitié fait moins bien.</dd>
+<dt>Bande p10–p90</dt><dd>huit saisons sur dix se trouvent dedans. Une bande qui s'élargit signale un système devenu imprévisible.</dd>
+<dt>Écart apparié</dt><dd>chaque saison est comparée à elle-même, avec les mêmes clients et les mêmes aléas, avant et après la décision (<a class="term" data-term="nombres aléatoires communs">nombres aléatoires communs</a>). L'écart mesure la décision, pas le hasard.</dd>
+<dt>Saison</dt><dd>six mois simulés (janvier–juin) avec une graine aléatoire différente : autre suite de commandes, d'absences, de délais de transport.</dd>
+</dl>
+
+<div class="callout-exercice">
+<p>Avant de commencer, notez en une phrase ce que vous pensez des deux affirmations suivantes : « ajouter du personnel là où ça bloque règle le problème » ; « une équipe occupée à 95 % est mieux gérée qu'une équipe occupée à 75 % ». Relisez vos phrases après les expériences 2 et 4.</p>
+</div>
+
+<p>Les concepts sont développés dans l'espace <a href="../07-systemique/stocks-et-flux.html">Pensée systémique</a>.</p>
+</section>
+
+<section data-level="architecte">
+<h2>Le laboratoire comme composant</h2>
+<table>
+<thead><tr><th>Question</th><th>Réponse</th></tr></thead>
+<tbody>
+<tr><td>Quel problème ?</td><td>La pensée systémique s'enseigne mal par des définitions : les erreurs face aux délais et aux boucles persistent même chez des personnes qui connaissent la théorie (Sterman, 1989).</td></tr>
+<tr><td>Pourquoi existe-t-il ?</td><td>Le moteur causal permet ce que le réel refuse : rejouer la même saison avec une seule décision changée.</td></tr>
+<tr><td>À quoi sert-il ?</td><td>Calibrer l'intuition : prédire, voir l'écart, comprendre le mécanisme, transférer.</td></tr>
+<tr><td>Comment fonctionne-t-il ?</td><td>Un fichier JSON par expérience (<code>content/lab/experiences/</code>) ; <code>tools/lab_precompute.py</code> exécute la référence et les variantes sur toutes les graines, calcule médiane, p10–p90 et écarts appariés, vérifie les effets annoncés, et écrit <code>assets/lab-data/&lt;id&gt;.js</code> ; le widget <code>sim-experience.js</code> affiche prédiction, courbes et confrontation.</td></tr>
+<tr><td>Place dans le système</td><td>Consommateur du moteur (<code>arena.sim</code>, scénario <code>ecole</code> seulement) ; producteur de pages du portail. Aucun lien avec les missions ni avec la vérité scellée.</td></tr>
+<tr><td>Pourquoi précalculer ?</td><td>Le portail doit s'ouvrir hors ligne, en <code>file://</code>, sans serveur ; vingt saisons par variante coûtent quelques secondes de calcul une fois, rien à la lecture.</td></tr>
+<tr><td>Alternatives</td><td>Simulation en direct dans l'application (curseurs libres) ; curseurs sans prédiction ; exercices papier. Écartées pour l'instant : les curseurs libres encouragent l'exploration sans hypothèse.</td></tr>
+<tr><td>Compromis</td><td>On ne peut tester que les variantes précalculées ; en échange, chaque effet affiché est vérifié par un test.</td></tr>
+<tr><td>Sans ce composant ?</td><td>Les pages de pensée systémique resteraient des affirmations ; rien ne permettrait de se tromper puis de comprendre pourquoi.</td></tr>
+<tr><td>Améliorations possibles</td><td>Mode « expérience libre » dans l'application ; historique de calibration inter-appareils ; expériences sur les leviers manquants (ci-dessous).</td></tr>
+<tr><td>À retenir</td><td>Aucun effet n'est affirmé sans avoir été obtenu par le moteur : les textes citent des valeurs calculées, et <code>tests/lab</code> rejoue chaque effet annoncé.</td></tr>
+<tr><td>Application ailleurs</td><td>Le même protocole (hypothèse écrite, variantes appariées, plusieurs graines, médiane et queue) s'applique à toute étude de simulation ou test A/B.</td></tr>
+</tbody>
+</table>
+
+<h2>Ajouter une expérience</h2>
+<ol>
+<li>Écrire <code>content/lab/experiences/&lt;id&gt;.json</code> : question, situation, variantes (leviers publiés par <code>logistics.levers(cfg)</code>), prédiction, indicateurs (clés de <code>res.series</code>), textes, graines, et les effets attendus (<code>expected</code> : indicateur, variante, sens, ampleur minimale, fenêtre).</li>
+<li>Dans les textes, citer les valeurs par marqueurs (<code>{{d:variante:clé:m4-6}}</code> pour un écart apparié, <code>{{v:…}}</code> pour une médiane, <code>{{p10:…}}</code> pour un quantile) : elles sont remplacées par les valeurs mesurées.</li>
+<li><code>uv run python tools/lab_precompute.py &lt;id&gt;</code>, puis <code>uv run pytest -q tests/lab</code>. Si un effet annoncé n'est pas obtenu, ce n'est pas le texte qu'il faut retoucher.</li>
+<li>Créer la page <code>docs/portal/src/10-laboratoire/&lt;id&gt;.html</code> (trois niveaux, diagramme causal masqué jusqu'à la révélation avec <code>data-lab-reveal</code>).</li>
+</ol>
+
+<h2>Ce qui manque au moteur</h2>
+<ul>
+<li><strong>Nombres aléatoires communs incomplets</strong> : la position des tirages d'absence dépend de l'effectif maximal de chaque site. Modifier l'équipe la plus nombreuse d'un site redistribue les absences de ce site et des suivants : la comparaison n'est plus appariée tirage par tirage.</li>
+<li><strong>Séries de débit et de temps de séjour</strong> (lignes préparées par jour, attente moyenne en file) : nécessaires pour vérifier la loi de Little dans le laboratoire.</li>
+<li><strong>Renfort intérimaire réactif</strong> : présent dans le moteur, non exposé comme levier du scénario école ; ce serait la boucle d'équilibrage à comparer à la boucle de fatigue.</li>
+<li><strong>Heures supplémentaires</strong> : au-delà de deux heures, le levier est sans effet (pas de travail après minuit) ; il ne s'applique qu'au site A.</li>
+<li><strong>Demande et clients</strong> : aucun rejet de commande en saturation, aucun client qui part quand il est livré en retard ; la marge financière du scénario école n'est pas interprétable. Sans cela, on ne peut pas montrer un arbitrage coût–service complet.</li>
+<li><strong>Information et acteurs</strong> : pas de levier sur ce que chaque site voit de l'autre, pas d'acteur qui réagit à un objectif ; les niveaux hauts de la hiérarchie de Meadows restent hors de portée.</li>
+</ul>
+</section>
+
+<script src="../assets/lab-data/saturation.js"></script>
+<script src="../assets/lab-data/goulot-qui-se-deplace.js"></script>
+<script src="../assets/lab-data/optimisation-locale.js"></script>
+<script src="../assets/lab-data/indicateur-utilisation.js"></script>
+<script src="../assets/lab-data/heures-sup-et-fatigue.js"></script>
+<script src="../assets/lab-data/point-de-levier.js"></script>
+<script src="../assets/widgets/sim-experience.js"></script>

@@ -1,0 +1,207 @@
+{
+  "id": "indicateur-utilisation",
+  "order": 4,
+  "title": "L'objectif d'utilisation",
+  "question": "Que produit un indicateur juste quand il devient un objectif ?",
+  "concepts": [
+    "loi de Goodhart",
+    "taux d'utilisation",
+    "marge de capacité",
+    "délai",
+    "boucle de renforcement"
+  ],
+  "duration_min": 15,
+  "model": "ecole",
+  "setup_md": "Volume habituel. Le site A affiche une utilisation de ses équipes autour de **75 %** : un quart du temps payé ne sert pas à préparer des commandes. Un audit de productivité fixe un objectif : **90 % d'utilisation**. Le moyen le plus direct est de réduire les effectifs jusqu'à l'atteindre. Le responsable de A passe l'équipe du matin de 20 à 17 personnes et celle du soir de 12 à 10. Un second scénario pousse la logique jusqu'au bout : **100 %** (matin 15, soir 8).\n\nRien d'autre ne change : volume, horaires, règles, heures supplémentaires autorisées (deux heures par soir au plus).",
+  "baseline_label": "Effectifs actuels (matin 20, soir 12)",
+  "baseline_overrides": {},
+  "variants": [
+    {
+      "id": "cible90",
+      "label": "Objectif 90 % (matin 17, soir 10)",
+      "overrides": {
+        "headcount.WH-A.MATIN": 17,
+        "headcount.WH-A.SOIR": 10
+      },
+      "description_md": "Cinq postes en moins sur le site A, pour atteindre 90 % d'utilisation."
+    },
+    {
+      "id": "cible100",
+      "label": "Objectif 100 % (matin 15, soir 8)",
+      "overrides": {
+        "headcount.WH-A.MATIN": 15,
+        "headcount.WH-A.SOIR": 8
+      },
+      "description_md": "Neuf postes en moins sur le site A, pour viser 100 %."
+    }
+  ],
+  "summary_window": "all",
+  "prediction": {
+    "type": "choice",
+    "prompt_md": "Avec l'objectif de 90 % (cinq postes en moins à A), l'utilisation de l'équipe du matin monte bien vers 90 %. Le coût salarial baisse. Qu'arrive-t-il à l'**OTD du site A** sur les mois 4 à 6, par rapport à aujourd'hui ({{v:baseline:otd_true.WH-A:m4-6}}) ?",
+    "choices": [
+      {
+        "id": "stable",
+        "label": "Presque rien (moins de 1 point) : 90 %, il reste de la marge",
+        "when": {
+          "variant": "cible90",
+          "indicator": "otd_true.WH-A",
+          "window": "m4-6",
+          "min": -1
+        },
+        "feedback_md": "L'OTD de A sur les mois 4 à 6 a bougé de {{d:cible90:otd_true.WH-A:m4-6}}."
+      },
+      {
+        "id": "baisse",
+        "label": "Une baisse nette, de 1 à 5 points",
+        "when": {
+          "variant": "cible90",
+          "indicator": "otd_true.WH-A",
+          "window": "m4-6",
+          "min": -5,
+          "max": -1
+        },
+        "feedback_md": "L'OTD de A sur les mois 4 à 6 a baissé de {{a:cible90:otd_true.WH-A:m4-6}}. Regardez quand la baisse commence, et ce qui se passe chez l'équipe du soir."
+      },
+      {
+        "id": "chute",
+        "label": "Une chute de plus de 5 points",
+        "when": {
+          "variant": "cible90",
+          "indicator": "otd_true.WH-A",
+          "window": "m4-6",
+          "max": -5
+        },
+        "feedback_md": "L'OTD de A sur les mois 4 à 6 a baissé de {{a:cible90:otd_true.WH-A:m4-6}}."
+      }
+    ],
+    "indicators": [
+      {
+        "key": "utilization.WH-A.MATIN",
+        "label": "Utilisation de l'équipe du matin, site A",
+        "unit": "ratio"
+      },
+      {
+        "key": "utilization.WH-A.SOIR",
+        "label": "Utilisation de l'équipe du soir, site A",
+        "unit": "ratio"
+      },
+      {
+        "key": "otd_true.WH-A",
+        "label": "OTD réel, site A",
+        "unit": "%"
+      },
+      {
+        "key": "backlog_eod.WH-A",
+        "label": "En-cours à minuit, site A",
+        "unit": "lignes"
+      },
+      {
+        "key": "absenteeism_rate.WH-A.SOIR",
+        "label": "Taux d'absence, équipe du soir de A",
+        "unit": "%"
+      },
+      {
+        "key": "cost_by_component.labour",
+        "label": "Salaires (entreprise, par mois)",
+        "unit": "€/mois",
+        "chart": false
+      }
+    ]
+  },
+  "chart": {
+    "primary": "otd_true.WH-A",
+    "secondary": "absenteeism_rate.WH-A.SOIR",
+    "default_variant": "cible90",
+    "bars": [
+      "utilization.WH-A.MATIN",
+      "cost_by_component.labour",
+      "otd_true.WH-A",
+      "absenteeism_rate.WH-A.SOIR"
+    ],
+    "annotations": [
+      {
+        "x": "2026-02-16",
+        "label": "les absences du soir triplent",
+        "variants": [
+          "cible90"
+        ]
+      },
+      {
+        "x": "2026-03-02",
+        "label": "l'en-cours part sans retour",
+        "variants": [
+          "cible100"
+        ]
+      }
+    ]
+  },
+  "observe_md": "Trois moments. **Janvier** : l'objectif est atteint, les salaires baissent, l'OTD recule d'environ un point. **Février–mars** : l'absentéisme de l'équipe du soir décolle, avec plusieurs semaines de retard sur la décision. **Ensuite** : l'en-cours et l'OTD se dégradent durablement. Avec l'objectif de 100 %, l'indicateur d'utilisation est parfait… et le site s'effondre.",
+  "explanation_md": "**Ce qui s'est passé.** Avec l'objectif de 90 %, l'utilisation du matin passe de {{v:baseline:utilization.WH-A.MATIN}} à {{v:cible90:utilization.WH-A.MATIN}}, les salaires de {{v:baseline:cost_by_component.labour}} à {{v:cible90:cost_by_component.labour}}. Le premier mois, l'OTD de A ne bouge que de {{d:cible90:otd_true.WH-A:m1}}. Sur les mois 4 à 6, il a perdu {{a:cible90:otd_true.WH-A:m4-6}}, l'en-cours à minuit est passé de {{v:baseline:backlog_eod.WH-A:m4-6}} à {{v:cible90:backlog_eod.WH-A:m4-6}}, et l'absentéisme du soir de {{v:baseline:absenteeism_rate.WH-A.SOIR:m4-6}} à {{v:cible90:absenteeism_rate.WH-A.SOIR:m4-6}}. Avec l'objectif de 100 %, l'OTD de A sur les mois 4 à 6 tombe à {{v:cible100:otd_true.WH-A:m4-6}}.\n\n**Pourquoi l'indicateur a trompé.** Le taux d'utilisation mesure correctement ce qu'il mesure. Mais la capacité inoccupée n'était pas du gaspillage : c'était la **marge** qui absorbait les pics d'arrivée et les absences. La supprimer ne se voit pas dans l'indicateur, elle se voit dans l'attente. C'est la loi de Goodhart : une mesure devenue objectif cesse d'être une bonne mesure, parce que l'on agit sur la mesure plutôt que sur ce qu'elle était censée représenter.\n\n**Pourquoi c'est pire avec le temps.** Moins de monde le soir → plus d'heures supplémentaires → fatigue accumulée → absences, avec un délai de plusieurs semaines → encore moins de monde présent → encore plus d'heures supplémentaires. C'est une boucle de renforcement. Le délai explique pourquoi la décision paraît bonne au premier bilan mensuel.\n\n**Diagramme causal.** Objectif d'utilisation → (−) effectif → (−) marge de capacité → (+) en-cours et (+) heures supplémentaires → (+) fatigue → (+) absences (délai) → (−) capacité présente → (+) heures supplémentaires. L'utilisation mesurée augmente à chaque tour de boucle : **l'indicateur s'améliore pendant que le service se dégrade**.",
+  "model_limits_md": "Dans le modèle, la fatigue dépend des heures supplémentaires et de l'utilisation au-delà d'un seuil, avec un lissage de douze jours et un décalage de dix-huit jours : ce sont des hypothèses de modélisation, pas des constantes mesurées. Les absents ne sont pas payés, ce qui rend l'économie salariale plus nette qu'elle ne le serait avec des arrêts indemnisés. Aucun départ volontaire, aucun recrutement, aucun renfort intérimaire n'est modélisé. Modifier l'effectif du matin de A change aussi une partie des tirages aléatoires d'absence (limite technique du moteur) : la comparaison reste juste en moyenne sur vingt graines, mais elle n'est pas appariée tirage par tirage. Une simulation n'est pas une prévision.",
+  "transfer_question_md": "Quel indicateur de votre environnement pousse à « remplir » une ressource : taux d'occupation de salles, de serveurs, de consultants facturables, de lits ? Que devient le délai d'attente quand on l'atteint, et qui le mesure ?",
+  "seeds": [
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120
+  ],
+  "expected": [
+    {
+      "indicator": "utilization.WH-A.MATIN",
+      "variant": "cible90",
+      "direction": "up",
+      "min_abs": 0.08
+    },
+    {
+      "indicator": "cost_by_component.labour",
+      "variant": "cible90",
+      "direction": "down",
+      "min_abs": 10000
+    },
+    {
+      "indicator": "otd_true.WH-A",
+      "variant": "cible90",
+      "direction": "flat",
+      "max_abs": 1.5,
+      "window": "m1"
+    },
+    {
+      "indicator": "otd_true.WH-A",
+      "variant": "cible90",
+      "direction": "down",
+      "min_abs": 1,
+      "window": "m4-6"
+    },
+    {
+      "indicator": "absenteeism_rate.WH-A.SOIR",
+      "variant": "cible90",
+      "direction": "up",
+      "min_abs": 5,
+      "window": "m4-6"
+    },
+    {
+      "indicator": "otd_true.WH-A",
+      "variant": "cible100",
+      "direction": "down",
+      "min_abs": 20,
+      "window": "m4-6"
+    }
+  ]
+}

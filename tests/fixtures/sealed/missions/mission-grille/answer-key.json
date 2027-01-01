@@ -1,0 +1,436 @@
+{
+  "_about": {
+    "title": "Grille de test",
+    "owner": "tests",
+    "sealed": true,
+    "reference_month": "2026-05",
+    "canari": "CANARI-GRILLE"
+  },
+  "blocks": {
+    "kpi": 0.2,
+    "causes": 0.4,
+    "rejected": 0.08,
+    "decisions": 0.22,
+    "memo_self": 0.1
+  },
+  "hints_penalty": {
+    "tier_1": 0.0,
+    "tier_2": 0.0,
+    "tier_3_on_cause": 0.35
+  },
+  "kpi": {
+    "evaluation": "auto",
+    "skills": [
+      "kpi"
+    ],
+    "definitions": [
+      {
+        "id": "officielle",
+        "label": "Officielle",
+        "truth_path": "kpi.definitions.officielle.monthly",
+        "accepted_as_corrected": false
+      },
+      {
+        "id": "livraison_reelle",
+        "label": "Livraison réelle",
+        "truth_path": "kpi.definitions.livraison_reelle.monthly",
+        "accepted_as_corrected": true
+      }
+    ],
+    "optional_definitions_if_present_in_truth": [
+      {
+        "id": "hors_annulations",
+        "label": "Hors annulations",
+        "credit": 0.8
+      },
+      {
+        "id": "absente",
+        "label": "Absente",
+        "credit": 0.8
+      }
+    ],
+    "items": [
+      {
+        "id": "kpi_official_check",
+        "evaluation": "auto",
+        "skills": [
+          "sql",
+          "kpi"
+        ],
+        "weight": 0.35,
+        "player_field": "kpi.official_value_check",
+        "truth_path": "kpi.definitions.officielle.monthly.2026-05",
+        "tolerance_abs_pts": 0.3,
+        "partial": {
+          "tolerance_abs_pts": 1.0,
+          "credit": 0.5
+        },
+        "feedback_ok": "OK",
+        "feedback_ko": "KO"
+      },
+      {
+        "id": "kpi_corrected_value",
+        "evaluation": "auto",
+        "skills": [
+          "kpi",
+          "data_quality"
+        ],
+        "weight": 0.45,
+        "player_field": "kpi.corrected_value",
+        "rule": "…",
+        "tolerance_abs_pts": 0.6,
+        "partial": {
+          "tolerance_abs_pts": 1.5,
+          "credit_factor": 0.5
+        }
+      },
+      {
+        "id": "kpi_definition_explicit",
+        "evaluation": "auto",
+        "skills": [
+          "kpi"
+        ],
+        "weight": 0.2,
+        "player_field": "kpi.definition_md",
+        "dimensions": {
+          "date": [
+            "premier",
+            "dernier"
+          ],
+          "rattachement": [
+            "mois de livraison",
+            "mois de promesse"
+          ],
+          "annulations": [
+            "annul"
+          ]
+        },
+        "min_dimensions": 2
+      }
+    ]
+  },
+  "causes": {
+    "evaluation": "auto",
+    "matching_md": "…",
+    "list": [
+      {
+        "id": "g-c1",
+        "truth_id": "C1",
+        "weight": 1.5,
+        "skills": [
+          "root_cause",
+          "investigation"
+        ],
+        "summary_md": "Cause un (CANARI-GRILLE)",
+        "categories": [
+          {
+            "id": "capacite",
+            "credit": 1.0
+          },
+          {
+            "id": "effectifs",
+            "credit": 0.7
+          }
+        ],
+        "scopes": [
+          {
+            "scope": {
+              "warehouse": "WH-A"
+            },
+            "credit": 1.0
+          },
+          {
+            "scope": {},
+            "credit": 0.4
+          }
+        ],
+        "scope_extra_allowed": [
+          "service_level"
+        ],
+        "start_month": {
+          "truth_path": "causes[id=C1].start",
+          "expected": "2026-02",
+          "accepted": [
+            "2026-03"
+          ],
+          "partial": [
+            "2026-01",
+            "2026-04"
+          ]
+        },
+        "impact": {
+          "truth_path": "causes[id=C1].contribution_pts.2026-05",
+          "tolerance_rel": 0.4,
+          "tolerance_abs_pts": 1.0
+        },
+        "bonus_insights": [
+          {
+            "id": "b-cumul",
+            "credit": 0.1,
+            "detect_md": "…",
+            "keywords_all": [
+              "file d'attente",
+              "cumul"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "g-c2",
+        "truth_id": "C2",
+        "weight": 1.0,
+        "skills": [
+          "root_cause"
+        ],
+        "summary_md": "Cause deux",
+        "categories": [
+          {
+            "id": "transport",
+            "credit": 1.0
+          }
+        ],
+        "scopes": [
+          {
+            "scope": {
+              "carrier": "CAR-X",
+              "region": "REG-1"
+            },
+            "credit": 1.0
+          },
+          {
+            "scope": {
+              "carrier": "CAR-X"
+            },
+            "credit": 0.8
+          },
+          {
+            "scope": {
+              "region": "REG-1"
+            },
+            "credit": 0.6
+          }
+        ],
+        "scope_extra_allowed": [],
+        "start_month": {
+          "expected": "2026-03",
+          "accepted": [],
+          "partial": [
+            "2026-02",
+            "2026-04"
+          ]
+        },
+        "impact": {
+          "truth_path": "causes[id=C2].contribution_pts.2026-05",
+          "tolerance_rel": 0.4,
+          "tolerance_abs_pts": 1.0
+        }
+      }
+    ],
+    "declared_as_cause_penalty": 0.05,
+    "max_penalty": 0.2
+  },
+  "rejected": {
+    "evaluation": "auto",
+    "skills": [
+      "investigation"
+    ],
+    "rule_md": "Créditée si la raison contient au moins 15 mots.",
+    "rejecting_true_cause_penalty": 0.15,
+    "red_herrings": [
+      {
+        "id": "g-r1",
+        "label": "Piste météo",
+        "truth_id": "R1",
+        "categories": [
+          "meteo"
+        ],
+        "scopes": [
+          {
+            "region": "REG-2"
+          },
+          {}
+        ],
+        "credit_if_rejected": 0.5,
+        "skills": [
+          "investigation"
+        ],
+        "why_md": "Aucun effet."
+      },
+      {
+        "id": "g-r2",
+        "label": "Piste prix",
+        "truth_id": null,
+        "categories": [
+          "prix"
+        ],
+        "scopes": [
+          {}
+        ],
+        "credit_if_rejected": 0.5,
+        "skills": [
+          "investigation"
+        ]
+      }
+    ]
+  },
+  "decisions": {
+    "evaluation": "auto",
+    "skills": [
+      "decision",
+      "systems"
+    ],
+    "method_md": "…",
+    "budget": {
+      "envelope_eur_month": 30000,
+      "fallback_static_costs_eur_month": {
+        "D1": 20000,
+        "D2": 5000,
+        "D3": 0
+      },
+      "over_budget_rule": "…"
+    },
+    "scoring": {
+      "components": [
+        {
+          "id": "otd_gain",
+          "weight": 0.55,
+          "rule": "…"
+        },
+        {
+          "id": "efficiency",
+          "weight": 0.15,
+          "rule": "…"
+        },
+        {
+          "id": "mesure",
+          "weight": 0.1,
+          "rule": "1 si D2 est sélectionnée"
+        },
+        {
+          "id": "causal_coverage",
+          "weight": 0.2,
+          "rule": "…"
+        }
+      ],
+      "side_effects_reported": [
+        "penalties",
+        "overtime_hours"
+      ]
+    },
+    "decision_to_cause": {
+      "D1": [
+        "g-c1"
+      ],
+      "D2": [
+        "g-c2"
+      ],
+      "D3": []
+    },
+    "reference_combinations": [
+      {
+        "id": "ref-a",
+        "decisions": [
+          "D1",
+          "D2"
+        ],
+        "static_cost_eur_month": 25000,
+        "rationale_md": "…"
+      },
+      {
+        "id": "ref-b",
+        "decisions": [
+          "D1",
+          "D2",
+          "D3"
+        ],
+        "static_cost_eur_month": 25000,
+        "rationale_md": "…"
+      }
+    ],
+    "traps": [
+      {
+        "id": "D3",
+        "label": "Option trois",
+        "lesson_md": "…",
+        "feedback_if_selected": "Piège : effet nul.",
+        "score_note": "…"
+      }
+    ],
+    "justification": {
+      "evaluation": "self",
+      "skills": [
+        "decision"
+      ],
+      "prompt_md": "…"
+    }
+  },
+  "memo": {
+    "evaluation": "self",
+    "skills": [
+      "communication"
+    ],
+    "scale": {
+      "0": "absent",
+      "1": "vague",
+      "2": "précis"
+    },
+    "criteria": [
+      {
+        "id": "constat",
+        "label": "Constat chiffré",
+        "observable_md": "…"
+      },
+      {
+        "id": "limites",
+        "label": "Limites",
+        "observable_md": "…"
+      }
+    ]
+  },
+  "milestones": {
+    "evaluation": "auto",
+    "list": [
+      {
+        "id": "G1",
+        "uses": "kpi.items[id=kpi_official_check]",
+        "ok_if": "kpi_official_check ≥ 1",
+        "message_ok_md": "Recalcul juste.",
+        "message_ko_md": "Recalcul à reprendre.",
+        "message_partial_md": "Presque."
+      },
+      {
+        "id": "G2",
+        "uses": "causes.list[*].scopes",
+        "ok_if": "au moins 2 causes déclarées dont le périmètre correspond",
+        "message_ok_md": "{n} périmètres correspondent.",
+        "message_ko_md": "{n_scopes_ok} périmètre(s) sur {n_declared} correspondent."
+      },
+      {
+        "id": "G3",
+        "uses": "causes (algorithme complet, sans pénalité d'indice)",
+        "ok_if": "au moins 2 causes appariées avec match ≥ 0,5",
+        "message_ok_md": "{n_matched} causes reconnues, dont {n_impact_ok} avec un impact juste.",
+        "message_ko_md": "{n_matched} cause(s) reconnue(s) ; vos impacts expliquent {share_explained} % de l'écart."
+      },
+      {
+        "id": "G4",
+        "uses": "decisions.budget (coûts statiques) + justification",
+        "ok_if": "coût statique ≤ 30 000 € et justification_md ≥ 10 mots",
+        "message_ok_md": "Décisions prêtes : {cost} € par mois.",
+        "message_ko_md": "À reprendre.",
+        "message_partial_md": "Budget ou justification à revoir."
+      },
+      {
+        "id": "G5",
+        "uses": "memo.auto_checks + rubriques",
+        "ok_if": "≤ 50 mots et au moins 2 rubriques détectées parmi : chiffre (présence de %), causes (cause|parce), coût (€)",
+        "message_ok_md": "Mémo prêt.",
+        "message_ko_md": "Mémo de {n_words} mots ; rubriques manquantes : {missing}.",
+        "message_partial_md": "Mémo presque prêt."
+      }
+    ]
+  },
+  "skills_evidence": {
+    "modeling": []
+  }
+}

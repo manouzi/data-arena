@@ -1,0 +1,71 @@
+[
+ {
+  "id": "demo-flux",
+  "label": "Entrepôt : préparation et retours (maquette)",
+  "description": "Modèle simplifié de maquette : une file de préparation, une capacité, un taux d'erreur qui croît avec la charge.",
+  "levers": [
+   {
+    "id": "staff",
+    "label": "Préparateurs par jour",
+    "type": "int",
+    "default": 40,
+    "min": 20,
+    "max": 70,
+    "step": 1,
+    "unit": "pers."
+   },
+   {
+    "id": "demand",
+    "label": "Demande (indice)",
+    "type": "float",
+    "default": 1.0,
+    "min": 0.7,
+    "max": 1.5,
+    "step": 0.05,
+    "unit": "×"
+   },
+   {
+    "id": "overtime",
+    "label": "Heures supplémentaires autorisées",
+    "type": "bool",
+    "default": false,
+    "unit": ""
+   },
+   {
+    "id": "priority",
+    "label": "Règle de priorité",
+    "type": "enum",
+    "default": "fifo",
+    "options": [
+     {
+      "value": "fifo",
+      "label": "Premier arrivé"
+     },
+     {
+      "value": "express",
+      "label": "Express d'abord"
+     }
+    ],
+    "unit": ""
+   }
+  ],
+  "indicators": [
+   {
+    "id": "backlog",
+    "label": "Commandes en attente (fin de journée)",
+    "unit": "cmd"
+   },
+   {
+    "id": "error_rate",
+    "label": "Taux d'erreur de préparation",
+    "unit": "%"
+   },
+   {
+    "id": "cost",
+    "label": "Coût journalier",
+    "unit": "k€"
+   }
+  ],
+  "assumptions_md": "- La capacité d'un préparateur est de **60 commandes par jour**, +15 % en heures supplémentaires.\n- Le taux d'erreur vaut 1,5 % à charge nominale et **croît avec la saturation** (hypothèse de maquette, non calibrée).\n- La demande suit une saisonnalité hebdomadaire ; les tirages aléatoires sont identiques entre scénarios.\n- Ce modèle est une **maquette** de l'interface : il ne décrit aucune entreprise réelle."
+ }
+]

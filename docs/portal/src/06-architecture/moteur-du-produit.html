@@ -1,0 +1,155 @@
+<!--meta {"title":"Le moteur du produit : API, bac à sable SQL, progression, évaluation","space":"06-architecture","order":30,"summary":"Comment l'application reçoit une requête SQL, la protège, garde votre progression et note un livrable sans jamais prétendre juger ce qu'elle ne peut pas vérifier.","owner":"agent3","updated":"2027-01-01","tags":["architecture","sécurité","DuckDB","SQLite","évaluation","FastAPI"],"levels":true} -->
+
+<section data-level="directeur">
+  <h2>En deux minutes</h2>
+  <p>Le moteur du produit est la partie invisible de Data Arena : il reçoit chaque action du joueur (une requête SQL, une hypothèse, une question à un interlocuteur, un livrable), la vérifie, l'enregistre et y répond. Il tient quatre promesses.</p>
+  <ol>
+    <li><strong>On ne peut pas tricher par accident ni volontairement.</strong> Le joueur interroge les données de l'entreprise fictive, mais rien d'autre : ni le corrigé, ni la vérité de la simulation, ni les fichiers de l'ordinateur. Une soixantaine de tentatives d'intrusion sont rejouées automatiquement à chaque contrôle.</li>
+    <li><strong>On ne perd rien.</strong> Chaque action est enregistrée dès qu'elle est confirmée ; fermer brutalement l'application ne coûte rien. Une copie de sauvegarde est faite à chaque démarrage.</li>
+    <li><strong>La note dit ce qu'elle vaut.</strong> Ce que la plateforme vérifie elle-même (un chiffre, une cause, l'effet simulé d'une décision) est marqué <em>auto</em>. Ce qui relève du jugement (la qualité d'un mémo) est une auto-évaluation guidée, marquée <em>self</em>. Les deux ne sont jamais additionnés.</li>
+    <li><strong>Il existe plusieurs bonnes réponses.</strong> L'évaluation accepte plusieurs définitions d'un indicateur, plusieurs façons de délimiter une cause, et juge les décisions par leur effet simulé plutôt que par une liste figée.</li>
+  </ol>
+  <p><strong>Conséquence pratique :</strong> un score élevé signifie un raisonnement juste, pas une bonne intuition de la grille. Lister toutes les causes possibles, gonfler les impacts ou écarter des pistes sans preuve fait baisser la note.</p>
+</section>
+
+<section data-level="apprenant">
+  <h2>Comprendre le moteur par l'exemple</h2>
+
+  <h3>Le problème</h3>
+  <p>Un simulateur d'enquête a besoin de deux choses contradictoires : donner au joueur un accès SQL réel et libre aux données, et lui cacher absolument la solution, qui vit sur le même disque. Il doit aussi se souvenir de tout pendant des semaines, et noter un travail intellectuel sans mentir sur ce qu'il sait mesurer.</p>
+
+  <h3>Les composants</h3>
+  <figure>
+    <svg viewBox="0 0 760 400" role="img" aria-labelledby="archi-titre" style="width:100%;height:auto;font:13px system-ui,sans-serif">
+      <title id="archi-titre">Composants du moteur du produit et leurs liens</title>
+      <defs>
+        <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker>
+      </defs>
+      <g fill="none" stroke="currentColor" stroke-width="1.3">
+        <rect x="10" y="20" width="170" height="60" rx="8"/>
+        <rect x="290" y="20" width="180" height="60" rx="8"/>
+        <rect x="20" y="150" width="150" height="56" rx="8"/>
+        <rect x="200" y="150" width="150" height="56" rx="8"/>
+        <rect x="380" y="150" width="150" height="56" rx="8"/>
+        <rect x="560" y="150" width="180" height="56" rx="8"/>
+        <rect x="20" y="300" width="150" height="70" rx="8" stroke-dasharray="4 3"/>
+        <rect x="200" y="300" width="150" height="70" rx="8" stroke-dasharray="4 3"/>
+        <rect x="380" y="300" width="150" height="70" rx="8" stroke-dasharray="4 3"/>
+        <rect x="560" y="300" width="180" height="70" rx="8" stroke-dasharray="4 3"/>
+      </g>
+      <g fill="currentColor" text-anchor="middle">
+        <text x="95" y="46" font-weight="600">Navigateur</text><text x="95" y="64">application et portail</text>
+        <text x="380" y="46" font-weight="600">API FastAPI</text><text x="380" y="64">127.0.0.1:8790, routes /api</text>
+        <text x="95" y="174" font-weight="600">Bac à sable SQL</text><text x="95" y="192">sqlbox</text>
+        <text x="275" y="174" font-weight="600">Moteur de mission</text><text x="275" y="192">déclencheurs, jalons</text>
+        <text x="455" y="174" font-weight="600">Évaluation</text><text x="455" y="192">grille + vérité</text>
+        <text x="650" y="174" font-weight="600">Pont de simulation</text><text x="650" y="192">simbridge → arena.sim</text>
+        <text x="95" y="326" font-weight="600">DuckDB</text><text x="95" y="344">données du joueur</text><text x="95" y="360">lecture seule</text>
+        <text x="275" y="326" font-weight="600">SQLite</text><text x="275" y="344">progression (WAL)</text><text x="275" y="360">+ 10 sauvegardes</text>
+        <text x="455" y="326" font-weight="600">content/ · sealed/</text><text x="455" y="344">public · scellé</text><text x="455" y="360">(corrigé après soumission)</text>
+        <text x="650" y="326" font-weight="600">Moteur causal</text><text x="650" y="344">contrefactuels, laboratoire</text><text x="650" y="360">import paresseux</text>
+      </g>
+      <g stroke="currentColor" stroke-width="1.2" marker-end="url(#fl)">
+        <line x1="180" y1="50" x2="286" y2="50"/>
+        <line x1="330" y1="80" x2="100" y2="146"/><line x1="360" y1="80" x2="280" y2="146"/>
+        <line x1="400" y1="80" x2="455" y2="146"/><line x1="440" y1="80" x2="640" y2="146"/>
+        <line x1="95" y1="206" x2="95" y2="296"/><line x1="275" y1="206" x2="275" y2="296"/>
+        <line x1="455" y1="206" x2="455" y2="296"/><line x1="650" y1="206" x2="650" y2="296"/>
+        <line x1="530" y1="178" x2="556" y2="178"/><line x1="380" y1="200" x2="300" y2="296"/>
+      </g>
+    </svg>
+    <figcaption>Tracé plein : code du produit. Tiret : stockage ou module extérieur. L'API est le seul point d'entrée ; le navigateur ne lit jamais un fichier directement.</figcaption>
+  </figure>
+
+  <h3>La vie d'une requête SQL</h3>
+  <ol>
+    <li>Vous tapez <code>SELECT warehouse_id, count(*) FROM erp.orders GROUP BY 1</code> et lancez.</li>
+    <li>L'application envoie <code>POST /api/sql/query</code> avec le texte et l'identifiant de votre tentative.</li>
+    <li>Le <dfn data-term="Bac à sable SQL">bac à sable</dfn> demande à l'analyseur de DuckDB de découper le texte en instructions. Plus d'une instruction, ou une instruction qui n'est pas une lecture : refus immédiat, avec une explication.</li>
+    <li>La requête s'exécute sur une connexion dédiée, ouverte en lecture seule et verrouillée. Un minuteur de 20 secondes est armé.</li>
+    <li>Au plus 10 000 lignes sont renvoyées ; au-delà, le drapeau <code>truncated</code> vous prévient que vous ne voyez pas tout.</li>
+    <li>La requête, sa durée, son nombre de lignes ou son erreur sont écrits dans votre journal d'investigation (SQLite), puis les déclencheurs sont réévalués : un interlocuteur peut vous écrire parce que vous avez assez exploré.</li>
+    <li>En cas d'erreur, le message DuckDB est traduit. <code>SELECT * FROM orders</code> répond : « La table orders n'existe pas. Tables proches : erp.orders. Préfixez la table par son schéma. »</li>
+  </ol>
+
+  <h3>Pourquoi deux bases de données ?</h3>
+  <p>Une analogie : DuckDB est la <em>salle d'archives</em> de l'entreprise, consultable mais où l'on n'écrit rien ; SQLite est votre <em>carnet de bord</em>, où l'on écrit sans cesse de petites choses. DuckDB est conçu pour analyser vite des millions de lignes (stockage en colonnes) ; SQLite pour enregistrer de façon fiable de petites écritures fréquentes. Les séparer signifie aussi que rien de ce que vous faites ne peut abîmer les données de la mission.</p>
+
+  <h3>Comment l'évaluation accepte plusieurs approches</h3>
+  <p>Prenons un indicateur de livraison à temps. Il existe plusieurs définitions raisonnables : dater la livraison au premier ou au dernier événement, rattacher la commande au mois de la promesse ou au mois de la livraison. La grille ne décrit pas <em>la</em> bonne réponse, elle décrit un ensemble de réponses acceptables, chacune avec un crédit, et la plateforme calcule chaque variante dans la vérité de la simulation. Votre valeur corrigée est comparée à la définition acceptable la plus proche de celle que vous avez écrite.</p>
+  <p>Même logique pour une cause : une catégorie peut être pleinement juste (crédit 1) ou seulement voisine (crédit partiel) ; un périmètre peut être exact ou un peu trop large. Le crédit d'une cause vaut alors <code>catégorie × périmètre × (0,6 + 0,2 date + 0,2 impact)</code> : trouver la bonne cause au bon endroit rapporte déjà l'essentiel, la date et le chiffrage affinent.</p>
+
+  <h3>Exercice</h3>
+  <p>Dans l'explorateur SQL, essayez <code>SELECT * FROM read_csv('truth.json')</code>, puis <code>SELECT 1; SELECT 2</code>. Lisez les deux messages : lequel vient de la connexion verrouillée, lequel du filtre d'entrée ? (Réponse dans le niveau Architecte.)</p>
+
+  <h3>À retenir</h3>
+  <ul>
+    <li>Un seul point d'entrée (l'API), plusieurs murs derrière lui.</li>
+    <li>La vérité et le corrigé ne sont lus qu'au moment où ils ont le droit de l'être.</li>
+    <li>Une note « auto » est une mesure ; une note « self » est un jugement que vous portez, guidé par une grille.</li>
+  </ul>
+</section>
+
+<section data-level="architecte">
+  <h2>Mécanismes, décisions, limites</h2>
+
+  <h3>Défense en profondeur du bac à sable</h3>
+  <table>
+    <thead><tr><th>Couche</th><th>Mécanisme</th><th>Ce qu'elle arrête</th></tr></thead>
+    <tbody>
+      <tr><td>1. Filtre d'entrée</td><td>taille ≤ 100 000 caractères ; <code>extract_statements</code> de DuckDB ; une seule instruction de type SELECT ou EXPLAIN (DESCRIBE, SHOW, SUMMARIZE, WITH, FROM, VALUES sont des SELECT)</td><td>multi-instructions, commentaires piégés (c'est l'analyseur lui-même qui découpe), SET, PRAGMA, ATTACH, COPY, INSTALL, LOAD, CREATE…</td></tr>
+      <tr><td>2. Connexion verrouillée</td><td><code>read_only=True</code>, <code>enable_external_access=false</code>, chargement automatique d'extensions coupé, puis <code>lock_configuration=true</code></td><td>toute lecture ou écriture de fichier (read_text, read_json, glob, COPY TO, EXPORT, ATTACH d'un fichier), réseau, réactivation par SET</td></tr>
+      <tr><td>3. Ressources bornées</td><td>mémoire 2 Go, 4 fils, minuteur de 20 s qui appelle <code>interrupt()</code>, 10 000 lignes, cellules texte tronquées, 3 requêtes simultanées</td><td>produit cartésien involontaire, listes géantes, saturation de la machine</td></tr>
+      <tr><td>4. Isolement des secrets</td><td>la base du joueur ne contient aucune vérité ; <code>truth.json</code> et <code>sealed/</code> sont des fichiers hors de portée de la couche 2 ; l'API ne les lit que dans les routes autorisées</td><td>fuite même si une couche SQL cédait</td></tr>
+      <tr><td>5. Bordure HTTP</td><td>écoute sur 127.0.0.1 uniquement ; en-tête Host limité à 127.0.0.1/localhost ; fichiers statiques servis depuis web/ et docs/portal/site seulement</td><td>accès depuis le réseau, <dfn data-term="DNS rebinding">DNS rebinding</dfn> par une page web malveillante, traversée de répertoires</td></tr>
+    </tbody>
+  </table>
+  <p>Réponse à l'exercice : <code>read_csv</code> est une instruction SELECT, donc la couche 1 la laisse passer et c'est la couche 2 qui refuse (« accès refusé ») ; <code>SELECT 1; SELECT 2</code> est arrêtée dès la couche 1. C'est tout l'intérêt de la profondeur : chaque attaque doit franchir plusieurs murs indépendants.</p>
+  <p>Vérification : les tests rejouent une soixantaine d'attaques (lecture de la vérité sous toutes ses formes, attachement de la base SQLite du joueur, écriture, extensions, SET, multi-instructions camouflées dans des commentaires), contrôlent que rien n'a été écrit, que la base n'a pas changé d'empreinte, qu'aucun message d'erreur ne contient un fragment de la vérité. Un second test énumère <em>toutes</em> les routes de l'API et vérifie qu'aucune chaîne témoin (<dfn data-term="Canari (test de fuite)">canari</dfn>) plantée dans les fichiers scellés n'apparaît avant soumission.</p>
+
+  <h3>Persistance</h3>
+  <p>SQLite en mode <dfn data-term="WAL">WAL</dfn> (journal d'écriture anticipée) avec <code>synchronous=FULL</code> : chaque écriture est validée avant la réponse HTTP. Un test tue le processus avec <code>os._exit</code> juste après une écriture et vérifie qu'elle est là au redémarrage. Le schéma est versionné par une liste ordonnée de <dfn data-term="Migration de schéma">migrations</dfn> (on ajoute, on ne modifie jamais une migration publiée). Au démarrage, l'API de sauvegarde de SQLite produit une copie cohérente dans <code>var/backups/</code> ; les dix dernières sont conservées.</p>
+
+  <h3>Honnêteté de l'évaluation</h3>
+  <ul>
+    <li>Chaque section porte sa nature, <code>auto</code> ou <code>self</code>. Les scores auto et self sont rapportés séparément.</li>
+    <li>Une <dfn data-term="Preuve de compétence">preuve de compétence</dfn> est une ligne datée (compétence, score, source, tentative, justification) ; la base refuse une preuve sans justification. Une compétence sans preuve reste « non évaluée ».</li>
+    <li>Le mode est décidé par le serveur : une seule tentative « évaluée » par mission, et seule sa première soumission alimente la progression. Toute tentative créée après qu'une évaluation a été servie est un entraînement, évalué et affiché mais exclu des compétences, pour qu'on ne puisse pas « apprendre la grille » par essais successifs. Soumettre exige un livrable complet et une confirmation explicite, puisque la soumission révèle le corrigé.</li>
+    <li>Contre le <dfn data-term="Jeu de la grille">jeu de la grille</dfn> : pénalité par cause affirmée sans correspondance (plus forte si c'est une fausse piste), crédit des causes réduit en proportion quand la somme des impacts déclarés dépasse l'écart observé (impacts ×10 : environ un dixième du crédit conservé), piste écartée créditée seulement si une requête réussie du journal l'appuie, et une requête ne compte comme preuve que si elle lit une table métier et renvoie plus d'une ligne ou agrège (<code>SELECT 1</code> ne prouve rien).</li>
+    <li>Le crédit des décisions est multiplié par la qualité du diagnostic, avec un plancher : <code>max(0,3 ; score des causes)</code>. Une bonne décision sans diagnostic est un pari : le résultat simulé peut être bon par chance ou par essais, il ne prouve pas qu'on a compris le problème.</li>
+    <li>Les décisions sont rejouées dans le moteur causal (<dfn data-term="Contrefactuel">contrefactuel</dfn> à mêmes tirages aléatoires) ; si le moteur est absent, la section n'est pas notée plutôt que notée au hasard.</li>
+    <li>Les jalons vérifient une étape (« votre recalcul de l'indicateur officiel est-il juste ? ») en répondant juste, partiel ou pas encore, sans jamais dire quelle cause est vraie. Le quota de vérifications vaut pour la mission entière, toutes tentatives confondues, et le retour sur les causes est agrégé (des comptes sur le total déclaré), pour que le jalon ne serve pas d'oracle cause par cause.</li>
+  </ul>
+
+  <h3>Que se passerait-il sans…</h3>
+  <table>
+    <thead><tr><th>Composant</th><th>Conséquence de son absence</th></tr></thead>
+    <tbody>
+      <tr><td>le filtre d'entrée</td><td>la connexion verrouillée tiendrait, mais les messages seraient obscurs et un SET ou un PRAGMA inoffensif exposerait des détails internes</td></tr>
+      <tr><td>le verrouillage de configuration</td><td>une seule instruction <code>SET enable_external_access=true</code> rouvrirait le disque</td></tr>
+      <tr><td>le minuteur</td><td>une jointure oubliée bloquerait l'application et la machine pendant des minutes</td></tr>
+      <tr><td>SQLite séparé</td><td>écrire la progression dans DuckDB imposerait d'ouvrir la base du joueur en écriture : la première couche de défense disparaîtrait</td></tr>
+      <tr><td>le pont de simulation</td><td>l'API dépendrait de chaque détail du moteur causal et ne démarrerait pas s'il était en cours de refonte</td></tr>
+      <tr><td>la distinction auto/self</td><td>un mémo auto-noté à 3/3 gonflerait un score présenté comme objectif</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Compromis assumés</h3>
+  <ul>
+    <li><strong>Processus unique.</strong> Bac à sable, API et évaluation tournent dans le même processus Python. Un bug de DuckDB permettant d'échapper à la configuration verrouillée aurait accès à ce processus. Pour un usage local, mono-utilisateur, avec données fictives, c'est proportionné ; une version multi-utilisateur isolerait le bac à sable dans un processus sans droits.</li>
+    <li><strong>Règles de déverrouillage simples</strong> (nombre de requêtes réussies, d'hypothèses, lecture d'un message ou d'un document, jours écoulés) : lisibles par l'auteur de la mission, mais elles mesurent l'activité, pas la compréhension. Les jalons complètent ce manque.</li>
+    <li><strong>Appariement glouton</strong> des causes : optimal dans les cas courants (peu de causes, crédits bien séparés), pas garanti en cas d'égalités multiples ; une affectation optimale (algorithme hongrois) serait possible mais plus difficile à expliquer au joueur.</li>
+    <li><strong>Grilles à deux formats</strong> : un format simple (valeurs par défaut) et le format structuré des missions réelles. Le second est plus expressif, mais une règle décrite seulement en texte libre n'est interprétée que si elle suit les formes documentées.</li>
+  </ul>
+
+  <h3>Améliorations possibles</h3>
+  <ul>
+    <li>Isoler le bac à sable dans un sous-processus (limite de ressources par le système, pas seulement par DuckDB).</li>
+    <li>Plans d'exécution expliqués (EXPLAIN) en langage clair dans l'explorateur, pour apprendre pourquoi une requête est lente.</li>
+    <li>Évaluation du SQL lui-même (requêtes citées rejouées et comparées à une requête de référence) plutôt que de la seule présence de preuves.</li>
+    <li>Évaluation par les pairs ou par un relecteur humain pour les sections <code>self</code>, sans API payante.</li>
+  </ul>
+
+  <h3>Application ailleurs</h3>
+  <p>Le même schéma — point d'entrée unique, filtre sémantique puis environnement verrouillé, ressources bornées, secrets physiquement séparés, tests d'attaque rejoués en continu — s'applique à tout outil qui donne du SQL libre à des utilisateurs : portail d'analyse en libre-service, notebook partagé, assistant qui génère des requêtes.</p>
+</section>

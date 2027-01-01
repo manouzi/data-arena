@@ -1,0 +1,473 @@
+{
+ "title": "Data Arena — carte du produit",
+ "nodes": [
+  {
+   "id": "joueur",
+   "label": "Joueur",
+   "kind": "actor",
+   "level": 0,
+   "summary": "La personne qui enquête, prédit, décide et apprend. Tout le système existe pour la qualité de son retour d'apprentissage.",
+   "inputs": [
+    "missions",
+    "documentation",
+    "résultats de simulation"
+   ],
+   "outputs": [
+    "requêtes SQL",
+    "hypothèses",
+    "livrables",
+    "prédictions"
+   ],
+   "depends_on": [
+    "app"
+   ],
+   "if_changed": "Si l'expérience ennuie ou décourage, le reste ne sert à rien : la motivation est la première contrainte du système."
+  },
+  {
+   "id": "app",
+   "label": "Application web",
+   "kind": "system",
+   "level": 0,
+   "summary": "Interface Preact + htm sans étape de construction : tableau de bord, missions, explorateur SQL, livrable en jalons, laboratoire, progression.",
+   "inputs": [
+    "JSON de l'API",
+    "design system"
+   ],
+   "outputs": [
+    "actions du joueur (requêtes, hypothèses, soumissions)"
+   ],
+   "depends_on": [
+    "api",
+    "design"
+   ],
+   "if_changed": "Une régression d'interface bloque l'usage même si tout le reste est juste. Son absence d'étape de construction la rend durable mais non typée."
+  },
+  {
+   "id": "portail",
+   "label": "Portail documentaire",
+   "kind": "system",
+   "level": 0,
+   "summary": "Site statique construit par docs/portal/build.py : trois niveaux de lecture, glossaire, recherche locale, fonctionne hors ligne et en file://.",
+   "inputs": [
+    "pages sources",
+    "glossaire",
+    "carte système"
+   ],
+   "outputs": [
+    "pages HTML, index de recherche"
+   ],
+   "depends_on": [
+    "design"
+   ],
+   "if_changed": "Sans lui, le produit se joue mais ne s'explique plus : le joueur ne pourrait ni comprendre ni critiquer ce qui est construit."
+  },
+  {
+   "id": "api",
+   "label": "API locale (FastAPI)",
+   "kind": "system",
+   "level": 0,
+   "summary": "Point de passage unique sur 127.0.0.1:8790 : sert le contenu public, exécute le SQL du joueur, fait avancer la mission, évalue, expose le laboratoire.",
+   "inputs": [
+    "requêtes de l'application"
+   ],
+   "outputs": [
+    "JSON",
+    "rapport HTML"
+   ],
+   "depends_on": [
+    "sqlbox",
+    "missions",
+    "evaluation",
+    "lab",
+    "store",
+    "contenu"
+   ],
+   "if_changed": "C'est elle qui garantit qu'aucune vérité scellée ne sort avant la soumission : une route mal écrite suffirait à gâcher une mission."
+  },
+  {
+   "id": "moteur",
+   "label": "Moteur causal (arena.sim)",
+   "kind": "system",
+   "level": 0,
+   "summary": "Modèle exécutable de l'entreprise : arrivées de commandes, files de préparation, capacités, transporteurs, stocks, coûts. Un moteur, trois usages : générer l'historique, rejouer des décisions, alimenter le laboratoire.",
+   "inputs": [
+    "configuration d'entreprise",
+    "scénario",
+    "graine aléatoire",
+    "leviers"
+   ],
+   "outputs": [
+    "tables des systèmes sources",
+    "vérité",
+    "séries agrégées"
+   ],
+   "depends_on": [
+    "scenario"
+   ],
+   "if_changed": "Tout dépend de lui : un défaut de dynamique (par exemple pas d'effet de saturation) enseignerait une fausse intuition dans les missions ET le laboratoire."
+  },
+  {
+   "id": "duckdb",
+   "label": "Base du joueur (DuckDB)",
+   "kind": "stock",
+   "level": 0,
+   "summary": "Une base par profil de données, ouverte en lecture seule : schémas erp, wms, tms, hr, ref, bi, avec commentaires en français.",
+   "inputs": [
+    "tables générées par le moteur"
+   ],
+   "outputs": [
+    "résultats de requêtes"
+   ],
+   "depends_on": [
+    "moteur"
+   ],
+   "if_changed": "Si elle était modifiable, une requête pourrait corrompre la mission ; si ses défauts étaient absents, l'enquête deviendrait un exercice scolaire."
+  },
+  {
+   "id": "store",
+   "label": "Progression (SQLite)",
+   "kind": "stock",
+   "level": 0,
+   "summary": "Tentatives, journal d'investigation, hypothèses, notes, indices utilisés, soumissions, évaluations, preuves de compétence. Sauvegardée à chaque démarrage.",
+   "inputs": [
+    "actions du joueur"
+   ],
+   "outputs": [
+    "état de mission, historique, progression"
+   ],
+   "depends_on": [],
+   "if_changed": "Perdre ce fichier, c'est perdre la progression : d'où le mode WAL et les sauvegardes automatiques."
+  },
+  {
+   "id": "contenu",
+   "label": "Contenu public",
+   "kind": "stock",
+   "level": 0,
+   "summary": "Univers (entreprise, personnes, documents internes), missions, messagerie simulée, vue système par niveaux.",
+   "inputs": [
+    "écriture pédagogique"
+   ],
+   "outputs": [
+    "briefing, documents, messages, questions"
+   ],
+   "depends_on": [],
+   "if_changed": "Un document trop explicite révèle une cause sans enquête ; trop pauvre, il rend la mission artificielle."
+  },
+  {
+   "id": "sealed",
+   "label": "Vérité scellée",
+   "kind": "stock",
+   "level": 0,
+   "summary": "Scénarios, grilles d'évaluation, indices, corrigés. Jamais servis avant la soumission.",
+   "inputs": [
+    "conception des scénarios",
+    "vérité calculée par le moteur"
+   ],
+   "outputs": [
+    "notation, corrigé, indices un par un"
+   ],
+   "depends_on": [
+    "moteur"
+   ],
+   "if_changed": "C'est ce qui permet de noter un raisonnement ; c'est aussi ce qui doit rester invisible au joueur jusqu'au bon moment."
+  },
+  {
+   "id": "design",
+   "label": "Design system Atlas",
+   "kind": "system",
+   "level": 1,
+   "summary": "Jetons de couleur clair/sombre vérifiés AA, typographie, composants, polices libres vendorisées. Partagé par l'application et le portail.",
+   "inputs": [
+    "décisions de direction artistique"
+   ],
+   "outputs": [
+    "styles et composants"
+   ],
+   "depends_on": [],
+   "if_changed": "Le modifier change les deux surfaces à la fois : c'est un levier (cohérence gratuite) et une dépendance forte."
+  },
+  {
+   "id": "sqlbox",
+   "label": "Bac à sable SQL",
+   "kind": "process",
+   "level": 1,
+   "summary": "Une instruction, lecture seule, accès aux fichiers et extensions désactivés, configuration verrouillée, 10 000 lignes, 20 s au plus ; erreurs traduites pour un apprenant.",
+   "inputs": [
+    "SQL du joueur"
+   ],
+   "outputs": [
+    "résultats ou erreur expliquée",
+    "journal de la requête"
+   ],
+   "depends_on": [
+    "duckdb"
+   ],
+   "if_changed": "Défense en profondeur : chaque barrière suppose que la précédente peut céder. Sans elle, une requête pourrait lire la vérité scellée sur le disque."
+  },
+  {
+   "id": "missions",
+   "label": "Moteur de mission",
+   "kind": "process",
+   "level": 1,
+   "summary": "Démarre les tentatives, débloque messages et questions selon les déclencheurs, révèle les indices un par un, ouvre les niveaux de la vue système.",
+   "inputs": [
+    "contenu",
+    "état de la tentative"
+   ],
+   "outputs": [
+    "messages, questions, indices, niveaux débloqués"
+   ],
+   "depends_on": [
+    "contenu",
+    "store",
+    "sealed"
+   ],
+   "if_changed": "Ses déclencheurs façonnent le comportement : débloquer un message « après N requêtes » pousserait à lancer des requêtes vides."
+  },
+  {
+   "id": "evaluation",
+   "label": "Évaluation",
+   "kind": "process",
+   "level": 1,
+   "summary": "Apparie les causes déclarées à la vérité (catégorie, périmètre, date, impact), pénalise les affirmations sans appui, vérifie le KPI selon la définition déclarée, évalue les décisions par contrefactuel sur plusieurs tirages ; distingue auto et self.",
+   "inputs": [
+    "livrable",
+    "grille",
+    "vérité",
+    "contrefactuels"
+   ],
+   "outputs": [
+    "notes par section, trouvé/manqué, corrigé, preuves de compétence"
+   ],
+   "depends_on": [
+    "sealed",
+    "lab",
+    "store"
+   ],
+   "if_changed": "Si elle récompense le jeu de la grille plutôt que le raisonnement, tout le produit enseigne la mauvaise chose (loi de Goodhart)."
+  },
+  {
+   "id": "lab",
+   "label": "Laboratoire",
+   "kind": "process",
+   "level": 1,
+   "summary": "Expose les leviers du moteur, lance des simulations rapides à graine identique, compare 2 à 4 scénarios, après une prédiction du joueur.",
+   "inputs": [
+    "leviers choisis",
+    "prédiction"
+   ],
+   "outputs": [
+    "séries et bandes d'incertitude"
+   ],
+   "depends_on": [
+    "moteur"
+   ],
+   "if_changed": "C'est le lieu principal de la pensée systémique : sans prédiction préalable, il se réduit à regarder des courbes."
+  },
+  {
+   "id": "scenario",
+   "label": "Scénario (paramètres)",
+   "kind": "flow",
+   "level": 1,
+   "summary": "Paramètres qui activent des mécanismes génériques du moteur pour une mission donnée. Stockés dans la partie scellée.",
+   "inputs": [
+    "conception pédagogique"
+   ],
+   "outputs": [
+    "configuration du moteur"
+   ],
+   "depends_on": [],
+   "if_changed": "Changer un scénario change la vérité : les évaluations passées restent attachées à la version du moteur et au profil enregistrés."
+  },
+  {
+   "id": "bin",
+   "label": "bin/arena",
+   "kind": "process",
+   "level": 1,
+   "summary": "Commande unique : installer, générer, démarrer, arrêter, contrôler, construire le portail.",
+   "inputs": [
+    "commande de l'utilisateur"
+   ],
+   "outputs": [
+    "processus API, données, portail"
+   ],
+   "depends_on": [
+    "api",
+    "moteur",
+    "portail"
+   ],
+   "if_changed": "Sans elle, relancer le projet après des semaines demanderait de se souvenir de cinq commandes."
+  }
+ ],
+ "edges": [
+  {
+   "from": "joueur",
+   "to": "app",
+   "label": "actions",
+   "kind": "information",
+   "level": 0
+  },
+  {
+   "from": "app",
+   "to": "api",
+   "label": "requêtes HTTP",
+   "kind": "data",
+   "level": 0
+  },
+  {
+   "from": "api",
+   "to": "app",
+   "label": "JSON",
+   "kind": "data",
+   "level": 0
+  },
+  {
+   "from": "joueur",
+   "to": "portail",
+   "label": "lecture",
+   "kind": "information",
+   "level": 0
+  },
+  {
+   "from": "moteur",
+   "to": "duckdb",
+   "label": "tables générées",
+   "kind": "data",
+   "level": 0
+  },
+  {
+   "from": "moteur",
+   "to": "sealed",
+   "label": "vérité calculée",
+   "kind": "data",
+   "level": 0
+  },
+  {
+   "from": "api",
+   "to": "duckdb",
+   "label": "SQL en lecture seule",
+   "kind": "data",
+   "level": 0
+  },
+  {
+   "from": "api",
+   "to": "store",
+   "label": "état et progression",
+   "kind": "data",
+   "level": 0
+  },
+  {
+   "from": "contenu",
+   "to": "api",
+   "label": "univers et missions",
+   "kind": "data",
+   "level": 0
+  },
+  {
+   "from": "sealed",
+   "to": "api",
+   "label": "après soumission seulement",
+   "kind": "data",
+   "level": 0
+  },
+  {
+   "from": "api",
+   "to": "moteur",
+   "label": "contrefactuels et labo",
+   "kind": "data",
+   "level": 0
+  },
+  {
+   "from": "design",
+   "to": "app",
+   "label": "styles",
+   "kind": "information",
+   "level": 1
+  },
+  {
+   "from": "design",
+   "to": "portail",
+   "label": "styles",
+   "kind": "information",
+   "level": 1
+  },
+  {
+   "from": "api",
+   "to": "sqlbox",
+   "label": "requête du joueur",
+   "kind": "data",
+   "level": 1
+  },
+  {
+   "from": "sqlbox",
+   "to": "duckdb",
+   "label": "une instruction, lecture seule",
+   "kind": "data",
+   "level": 1
+  },
+  {
+   "from": "api",
+   "to": "missions",
+   "label": "actions de mission",
+   "kind": "data",
+   "level": 1
+  },
+  {
+   "from": "api",
+   "to": "evaluation",
+   "label": "livrable",
+   "kind": "data",
+   "level": 1
+  },
+  {
+   "from": "evaluation",
+   "to": "lab",
+   "label": "décisions à rejouer",
+   "kind": "data",
+   "level": 1
+  },
+  {
+   "from": "lab",
+   "to": "moteur",
+   "label": "leviers, graines",
+   "kind": "data",
+   "level": 1
+  },
+  {
+   "from": "scenario",
+   "to": "moteur",
+   "label": "paramètres",
+   "kind": "data",
+   "level": 1
+  },
+  {
+   "from": "bin",
+   "to": "api",
+   "label": "démarre",
+   "kind": "information",
+   "level": 1
+  },
+  {
+   "from": "bin",
+   "to": "moteur",
+   "label": "génère",
+   "kind": "information",
+   "level": 1
+  },
+  {
+   "from": "bin",
+   "to": "portail",
+   "label": "construit",
+   "kind": "information",
+   "level": 1
+  },
+  {
+   "from": "evaluation",
+   "to": "joueur",
+   "label": "retour sur le raisonnement",
+   "kind": "causal",
+   "level": 1,
+   "polarity": "+"
+  }
+ ]
+}

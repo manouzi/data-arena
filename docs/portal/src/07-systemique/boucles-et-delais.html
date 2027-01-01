@@ -1,0 +1,84 @@
+<!--meta {"title":"Boucles de rétroaction et délais","space":"07-systemique","order":20,"summary":"Les deux seules boucles possibles, renforcement et équilibrage ; comment lire un diagramme causal et ses polarités ; pourquoi un délai transforme une bonne décision en problème, et pourquoi on juge souvent trop tôt.","owner":"agent6","updated":"2027-01-01","tags":["pensée systémique","boucles de rétroaction","diagramme causal","délais","dynamique"],"levels":true} -->
+
+<section data-level="directeur">
+<p class="lede">Dans un système, les effets reviennent vers leurs causes. Une <strong>boucle de renforcement</strong> amplifie ce qui se passe (croissance ou effondrement) ; une <strong>boucle d'équilibrage</strong> ramène vers un objectif. Presque tous les comportements surprenants viennent de boucles qu'on n'avait pas vues, ou de <strong>délais</strong> qu'on avait sous-estimés.</p>
+<ul>
+<li><strong>Pour décider :</strong> pour chaque mesure corrective, demander quelle boucle elle active, et laquelle elle risque d'activer sans le vouloir.</li>
+<li><strong>Pour évaluer :</strong> fixer la date du bilan après le délai de réaction du système, pas au premier point de mesure. Une correction trop rapide face à un délai fait osciller.</li>
+<li><strong>Exemple mesuré :</strong> dans le laboratoire, des heures supplémentaires résorbent l'en-cours dès le premier mois ; trois mois plus tard, l'absentéisme a quadruplé et le gain a disparu.</li>
+</ul>
+</section>
+
+<section data-level="apprenant">
+<div class="callout-exercice">
+<p><strong>Avant de lire.</strong> Dans une douche où l'eau met dix secondes à arriver du mitigeur au pommeau, pourquoi finit-on souvent par se brûler puis se geler, alors qu'on cherche seulement une eau tiède ?</p>
+</div>
+
+<h2>Lire un diagramme causal</h2>
+<p>Un <a class="term" data-term="diagramme causal">diagramme causal</a> relie des variables par des flèches. Chaque flèche porte une <a class="term" data-term="polarité">polarité</a> :</p>
+<ul>
+<li><strong>+</strong> : quand la cause augmente, l'effet devient plus grand qu'il ne l'aurait été sans ce changement ; quand elle diminue, plus petit. <em>Heures supplémentaires → (+) fatigue.</em></li>
+<li><strong>−</strong> : quand la cause augmente, l'effet devient plus petit qu'il ne l'aurait été ; et inversement. <em>Absences → (−) personnes présentes.</em></li>
+</ul>
+<p>Une boucle est un chemin qui revient à son point de départ. Sa nature se lit en comptant les « − » : un nombre <strong>pair</strong> (zéro compris) donne une boucle de renforcement (R), un nombre <strong>impair</strong> une boucle d'équilibrage (B). Deux « − » s'annulent, comme en arithmétique.</p>
+
+<figure class="diagram">
+<svg viewBox="0 0 720 300" role="img" aria-labelledby="bd-dg-t">
+<title id="bd-dg-t">Deux boucles autour de l'en-cours. Boucle d'équilibrage : en-cours, heures supplémentaires (+), en-cours (−). Boucle de renforcement : heures supplémentaires, fatigue (+), absences (+, délai), présents (−), en-cours (−).</title>
+<defs><marker id="bd-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--fg-2)"/></marker></defs>
+<rect class="dg-box dg-box--accent" x="40" y="120" width="150" height="44" rx="6"/><text class="dg-text" x="115" y="147" text-anchor="middle">En-cours</text>
+<rect class="dg-box" x="300" y="30" width="170" height="44" rx="6"/><text class="dg-text" x="385" y="57" text-anchor="middle">Heures sup.</text>
+<rect class="dg-box" x="540" y="120" width="150" height="44" rx="6"/><text class="dg-text" x="615" y="147" text-anchor="middle">Fatigue</text>
+<rect class="dg-box" x="470" y="236" width="150" height="44" rx="6"/><text class="dg-text" x="545" y="263" text-anchor="middle">Absences</text>
+<rect class="dg-box" x="200" y="236" width="150" height="44" rx="6"/><text class="dg-text" x="275" y="263" text-anchor="middle">Présents</text>
+<path class="dg-arrow" d="M150,120 Q200,60 298,52" marker-end="url(#bd-ah)"/><text class="dg-label" x="205" y="70" style="font-size:18px;font-weight:700;fill:var(--fg)">+</text>
+<path class="dg-arrow" d="M330,76 Q260,130 192,140" marker-end="url(#bd-ah)"/><text class="dg-label" x="255" y="130" style="font-size:18px;font-weight:700;fill:var(--fg)">−</text>
+<text class="dg-text" x="225" y="105" style="fill:var(--accent)">B</text>
+<path class="dg-arrow" d="M470,60 Q580,70 605,118" marker-end="url(#bd-ah)"/><text class="dg-label" x="585" y="90" style="font-size:18px;font-weight:700;fill:var(--fg)">+</text>
+<path class="dg-arrow dg-arrow--accent" d="M610,164 Q605,220 590,234" marker-end="url(#bd-ah)"/><text class="dg-label" x="612" y="205" style="font-size:18px;font-weight:700;fill:var(--fg)">+</text>
+<line x1="592" y1="190" x2="612" y2="196" style="stroke:var(--accent);stroke-width:2"/><line x1="590" y1="197" x2="610" y2="203" style="stroke:var(--accent);stroke-width:2"/>
+<path class="dg-arrow" d="M470,258 L352,258" marker-end="url(#bd-ah)"/><text class="dg-label" x="410" y="250" style="font-size:18px;font-weight:700;fill:var(--fg)">−</text>
+<path class="dg-arrow" d="M210,240 Q150,210 125,166" marker-end="url(#bd-ah)"/><text class="dg-label" x="150" y="210" style="font-size:18px;font-weight:700;fill:var(--fg)">−</text>
+<text class="dg-text" x="430" y="170" style="fill:var(--accent)">R</text>
+</svg>
+<figcaption><b>Deux boucles partagent un même nœud.</b> B (un seul « − ») : plus d'en-cours appelle plus d'heures supplémentaires, qui réduisent l'en-cours. R (deux « − ») : les heures supplémentaires fatiguent, la fatigue produit des absences après un délai (double trait), moins de présents font monter l'en-cours, qui appelle encore des heures supplémentaires.</figcaption>
+</figure>
+
+<details class="answer"><summary>Réponse à la question de la douche (notez d'abord la vôtre)</summary>
+<p>Le réglage du mitigeur forme une boucle d'équilibrage (eau trop froide → on tourne vers le chaud → l'eau se réchauffe). Mais l'effet arrive dix secondes plus tard. Pendant ce délai, l'eau reste froide, alors on tourne encore ; quand la chaleur arrive, on a trop tourné. <strong>Une boucle d'équilibrage avec un délai, pilotée comme s'il n'y en avait pas, oscille.</strong> La correction est simple et contre-intuitive : agir moins fort, et attendre.</p></details>
+
+<h2>Les délais dans une entreprise logistique</h2>
+<ul>
+<li><strong>Délai matériel</strong> : un renfort recruté aujourd'hui est opérationnel dans plusieurs semaines ; une commande fournisseur arrive après son délai d'approvisionnement.</li>
+<li><strong>Délai de perception</strong> : un indicateur mensuel montre en avril ce qui s'est passé en mars ; un taux calculé sur des commandes livrées ignore celles qui ne le sont pas encore.</li>
+<li><strong>Délai de réaction</strong> : la fatigue s'accumule pendant des semaines avant de se voir en absences.</li>
+</ul>
+<p>Chez Orvane comme dans l'entrepôt école, une direction qui lit des indicateurs mensuels pilote avec au moins un mois de retard : une décision corrective prise sur le chiffre d'un mois agit sur une situation qui a déjà changé.</p>
+
+<div class="callout-exercice">
+<p>Déterminez la nature de cette boucle : retards de livraison → (+) réclamations → (+) pression sur l'entrepôt → (+) précipitation → (+) erreurs de préparation → (+) retours et réexpéditions → (+) charge de travail → (+) retards de livraison.</p>
+<details><summary>Réponse</summary><p>Aucun « − » : c'est une boucle de renforcement. Les retards produisent des retards. Elle n'est pas démontrée dans le moteur actuel (les erreurs de préparation n'y dépendent pas de la pression) : c'est une <strong>hypothèse</strong> plausible, à traiter comme telle.</p></details>
+</div>
+
+<div class="callout-retenir">
+<p>Quand un problème revient malgré les corrections, cherchez la boucle qui le régénère. Quand une correction oscille, cherchez le délai. Quand une bonne décision tourne mal après quelques semaines, cherchez la boucle de renforcement qu'elle a réveillée.</p>
+</div>
+
+<p>Dans le laboratoire : <a href="../10-laboratoire/heures-sup-et-fatigue.html">Les heures supplémentaires, sur six mois</a> (deux boucles en compétition) et <a href="../10-laboratoire/indicateur-utilisation.html">L'objectif d'utilisation</a> (une boucle déclenchée par un objectif).</p>
+</section>
+
+<section data-level="architecte">
+<h2>Dominance des boucles</h2>
+<p>Un système contient toujours plusieurs boucles ; son comportement dépend de celle qui domine, et la dominance change selon l'état. Dans le moteur, la boucle de fatigue a un seuil : l'absentéisme ne réagit que si la fatigue dépasse 0,1, et son effet est plafonné à 15 points. À faible charge, elle est inactive et la boucle d'équilibrage des heures supplémentaires domine ; près de la saturation, c'est l'inverse. Ce changement de dominance explique pourquoi une politique qui marche en saison normale échoue en saison haute.</p>
+
+<h2>Délais : forme et ordre</h2>
+<ul>
+<li><strong>Délai pur</strong> (décalage) : l'effet reproduit la cause, plus tard. Le moteur en utilise un : l'absentéisme lit la fatigue d'il y a 18 jours.</li>
+<li><strong>Délai de premier ordre</strong> (lissage exponentiel) : l'effet suit la cause progressivement, avec un temps moyen τ. La fatigue du moteur (τ = 12 jours) en est un ; 63 % de l'ajustement est fait au bout de τ.</li>
+<li><strong>Délais d'ordre supérieur</strong> : chaînes de stocks (commandes en transit à plusieurs étapes). Plus l'ordre est élevé, plus la réponse ressemble à un décalage pur.</li>
+</ul>
+<p>Le délai total perçu combine ces éléments : dans le laboratoire, l'absentéisme commence à monter cinq à six semaines après la décision, bien plus que les 18 jours du seul décalage, parce que la fatigue doit d'abord dépasser son seuil.</p>
+
+<h2>Causalité et hypothèses</h2>
+<p>Un diagramme causal est une hypothèse sur la structure, pas une preuve. Dans Data Arena, la vérité du moteur est connue parce que le moteur est écrit ; dans une entreprise réelle, chaque flèche doit être étayée (données, expérience, mécanisme métier), et celles qui ne le sont pas doivent être signalées comme hypothèses. Référence de fond : Sterman, <em>Business Dynamics</em> (2000), et pour l'erreur systématique face aux délais, Sterman (1989), <em>Modeling managerial behavior: misperceptions of feedback in a dynamic decision making experiment</em>, Management Science 35(3).</p>
+</section>

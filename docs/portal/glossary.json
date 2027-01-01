@@ -1,0 +1,861 @@
+[
+  {
+    "term": "amincissement",
+    "aliases": [
+      "thinning"
+    ],
+    "definition": "Méthode de tirage d'un processus de Poisson d'intensité variable : on tire au maximum puis on garde chaque événement avec une probabilité proportionnelle à l'intensité voulue.",
+    "space": "04-data-engineering",
+    "page": "moteur-de-simulation"
+  },
+  {
+    "term": "auto-évaluation guidée",
+    "aliases": [
+      "self"
+    ],
+    "definition": "Évaluation que le joueur fait de son propre travail, à l'aide de critères observables et d'exemples ; affichée comme telle, jamais comme une vérification.",
+    "space": "01-commencer",
+    "page": "ce-que-je-vais-apprendre"
+  },
+  {
+    "term": "Bac à sable SQL",
+    "aliases": [
+      "sandbox",
+      "sqlbox",
+      "bac à sable"
+    ],
+    "definition": "Environnement d'exécution où le joueur lance du SQL libre sur les données de la mission, sans pouvoir lire ni écrire autre chose : base en lecture seule, accès aux fichiers et au réseau coupé, configuration verrouillée, délai et volume bornés.",
+    "space": "06-architecture",
+    "page": "06-architecture/moteur-du-produit.html"
+  },
+  {
+    "term": "boucle d'équilibrage",
+    "aliases": [
+      "boucle négative",
+      "boucle de régulation"
+    ],
+    "definition": "Boucle de rétroaction qui ramène une variable vers un objectif ou une limite : plus l'écart est grand, plus la correction est forte. Avec un délai, elle peut osciller.",
+    "space": "07-systemique",
+    "page": "boucles-et-delais"
+  },
+  {
+    "term": "boucle de renforcement",
+    "aliases": [
+      "boucle positive"
+    ],
+    "definition": "Boucle de rétroaction dans laquelle un changement s'auto-amplifie : plus il y a de X, plus X augmente (ou diminue). Elle produit des croissances ou des effondrements accélérés, jusqu'à ce qu'une limite intervienne.",
+    "space": "07-systemique"
+  },
+  {
+    "term": "C4",
+    "aliases": [
+      "modèle C4"
+    ],
+    "definition": "Méthode de description d'architecture logicielle à quatre niveaux de zoom : Contexte (le système et ses utilisateurs), Conteneurs (applications et bases), Composants (modules internes), Code. Proposée par Simon Brown.",
+    "space": "02-carte"
+  },
+  {
+    "term": "Cache LRU",
+    "aliases": [
+      "LRU"
+    ],
+    "definition": "Mémoire de résultats qui garde les plus récemment utilisés et évince le plus ancien quand elle est pleine (least recently used). Le laboratoire l'utilise pour ne pas recalculer un scénario déjà simulé.",
+    "space": "06-architecture",
+    "page": "06-architecture/moteur-du-produit.html"
+  },
+  {
+    "term": "Canari (test de fuite)",
+    "aliases": [
+      "canari",
+      "canary"
+    ],
+    "definition": "Chaîne unique plantée dans un fichier secret ; si elle apparaît dans une réponse, le secret a fuité. Permet de tester automatiquement la non-divulgation sur toutes les routes d'une API.",
+    "space": "06-architecture",
+    "page": "06-architecture/moteur-du-produit.html"
+  },
+  {
+    "term": "censure",
+    "aliases": [
+      "données censurées"
+    ],
+    "definition": "Situation où l'observation s'arrête avant que l'événement attendu ne se produise (par exemple une commande pas encore livrée à la date du calcul). Ignorer les cas censurés biaise souvent le résultat.",
+    "space": "03-entreprises",
+    "page": "construire-un-kpi"
+  },
+  {
+    "term": "comparaison appariée",
+    "aliases": [
+      "appariement",
+      "paired comparison"
+    ],
+    "definition": "Comparaison de deux options sur les mêmes tirages (même graine), graine par graine, qui élimine le bruit commun.",
+    "space": "04-data-engineering",
+    "page": "moteur-de-simulation"
+  },
+  {
+    "term": "Contraste WCAG",
+    "aliases": [
+      "contraste",
+      "AA"
+    ],
+    "definition": "Rapport de luminance entre un texte et son fond, défini par les règles d'accessibilité du W3C ; le niveau AA exige au moins 4,5:1 pour le texte courant et 3:1 pour les éléments d'interface.",
+    "space": "06-architecture",
+    "page": "06-architecture/design-system"
+  },
+  {
+    "term": "contrefactuel",
+    "aliases": [
+      "simulation contrefactuelle"
+    ],
+    "definition": "Rejeu d'une situation en modifiant une seule chose (une décision, une cause), toutes choses égales par ailleurs, pour mesurer l'effet de cette chose.",
+    "space": "01-commencer",
+    "page": "ce-que-je-vais-apprendre"
+  },
+  {
+    "term": "Daltonisme",
+    "aliases": [
+      "CVD",
+      "deutéranopie",
+      "protanopie"
+    ],
+    "definition": "Perception altérée de certaines couleurs (souvent rouge et vert). Une palette de graphiques doit rester distinguable sous ces simulations, et ne jamais porter une information par la couleur seule.",
+    "space": "06-architecture",
+    "page": "06-architecture/design-system"
+  },
+  {
+    "term": "date promise",
+    "aliases": [],
+    "definition": "Date de livraison annoncée au client, calculée à partir de l'heure de réception de la commande et du niveau de service.",
+    "space": "03-entreprises",
+    "page": "comment-fonctionne-une-entreprise-logistique"
+  },
+  {
+    "term": "Design system",
+    "aliases": [
+      "système de design"
+    ],
+    "definition": "Ensemble cohérent de règles, de jetons et de composants réutilisables qui garantit qu'une interface reste homogène quand elle grandit.",
+    "space": "06-architecture",
+    "page": "06-architecture/design-system"
+  },
+  {
+    "term": "diagramme causal",
+    "aliases": [
+      "diagramme de boucles causales",
+      "causal loop diagram"
+    ],
+    "definition": "Schéma qui relie des variables par des flèches portant une polarité (+ ou −) pour faire apparaître les boucles de rétroaction d'un système. C'est une hypothèse sur la structure, pas une preuve.",
+    "space": "07-systemique",
+    "page": "boucles-et-delais"
+  },
+  {
+    "term": "DNS rebinding",
+    "aliases": [
+      "rebinding DNS"
+    ],
+    "definition": "Attaque où une page web malveillante fait pointer son propre nom de domaine vers 127.0.0.1 pour lire un service local depuis le navigateur. Parade : refuser les requêtes dont l'en-tête Host n'est pas 127.0.0.1 ou localhost.",
+    "space": "06-architecture",
+    "page": "06-architecture/moteur-du-produit.html"
+  },
+  {
+    "term": "DuckDB",
+    "aliases": [],
+    "definition": "Moteur de base de données analytique qui tourne dans le processus de l'application, sans serveur. Il lit et agrège des millions de lignes très rapidement. Data Arena l'utilise, en lecture seule, pour les requêtes SQL du joueur.",
+    "space": "06-architecture"
+  },
+  {
+    "term": "dynamique des systèmes",
+    "aliases": [
+      "system dynamics"
+    ],
+    "definition": "Description d'un système par des stocks, des flux qui les remplissent ou les vident, et des boucles de rétroaction.",
+    "space": "04-data-engineering",
+    "page": "moteur-de-simulation"
+  },
+  {
+    "term": "Défense en profondeur",
+    "aliases": [
+      "defense in depth"
+    ],
+    "definition": "Principe de sécurité qui empile plusieurs protections indépendantes, de sorte qu'une attaque doive toutes les franchir ; la défaillance d'une seule couche ne suffit pas à compromettre le système.",
+    "space": "06-architecture",
+    "page": "06-architecture/moteur-du-produit.html"
+  },
+  {
+    "term": "délai",
+    "aliases": [
+      "retard (dynamique des systèmes)",
+      "temps de réaction"
+    ],
+    "definition": "Temps entre une cause et son effet dans un système (délai matériel, de perception, de réaction). Piloter une boucle comme s'il n'y avait pas de délai provoque des oscillations ou des bilans trop précoces.",
+    "space": "07-systemique",
+    "page": "boucles-et-delais"
+  },
+  {
+    "term": "dénominateur",
+    "aliases": [
+      "population"
+    ],
+    "definition": "Dans un taux, ensemble des cas pris en compte. Ce qui en est exclu change la valeur du taux.",
+    "space": "03-entreprises",
+    "page": "construire-un-kpi"
+  },
+  {
+    "term": "effet de composition",
+    "aliases": [
+      "effet de mix"
+    ],
+    "definition": "Variation d'une moyenne due au changement des parts des segments qui la composent, à performance égale dans chaque segment.",
+    "space": "03-entreprises",
+    "page": "construire-un-kpi"
+  },
+  {
+    "term": "effet de test",
+    "aliases": [
+      "testing effect"
+    ],
+    "definition": "Résultat de psychologie de la mémoire : se forcer à retrouver une information (répondre à une question) la consolide mieux que la relire (Roediger et Karpicke, 2006).",
+    "space": "01-commencer"
+  },
+  {
+    "term": "empreinte",
+    "aliases": [
+      "fingerprint",
+      "hachage"
+    ],
+    "definition": "Hachage des tableaux logiques triés d'une simulation ; deux exécutions identiques ont la même empreinte.",
+    "space": "04-data-engineering",
+    "page": "moteur-de-simulation"
+  },
+  {
+    "term": "en-cours",
+    "aliases": [
+      "backlog",
+      "travail en attente"
+    ],
+    "definition": "Stock de travail entré dans un processus et pas encore terminé (par exemple, les lignes de commande en attente de préparation). Avec le débit, il donne le délai moyen par la loi de Little.",
+    "space": "07-systemique",
+    "page": "stocks-et-flux"
+  },
+  {
+    "term": "enlèvement",
+    "aliases": [
+      "ramasse",
+      "pickup"
+    ],
+    "definition": "Passage planifié d'un transporteur sur le quai pour prendre en charge les colis prêts. Un colis prêt après l'enlèvement attend le suivant.",
+    "space": "03-entreprises",
+    "page": "comment-fonctionne-une-entreprise-logistique"
+  },
+  {
+    "term": "entrepôt école",
+    "aliases": [
+      "scénario école",
+      "ecole"
+    ],
+    "definition": "Monde simulé neutre à deux entrepôts, sans cause cachée, utilisé par le laboratoire et les exemples du portail.",
+    "space": "04-data-engineering",
+    "page": "moteur-de-simulation"
+  },
+  {
+    "term": "ERP",
+    "aliases": [
+      "progiciel de gestion intégré"
+    ],
+    "definition": "Logiciel qui gère les clients, les produits, les commandes, la facturation.",
+    "space": "03-entreprises",
+    "page": "comment-fonctionne-une-entreprise-logistique"
+  },
+  {
+    "term": "file d'attente",
+    "aliases": [],
+    "definition": "Stock de travail en attente devant une ressource. Son temps d'attente croît de façon non linéaire quand l'utilisation approche 100 %.",
+    "space": "03-entreprises",
+    "page": "comment-fonctionne-une-entreprise-logistique"
+  },
+  {
+    "term": "file fluide",
+    "aliases": [
+      "modèle fluide"
+    ],
+    "definition": "Modèle de file d'attente où le travail est traité comme une quantité continue servie heure par heure, plutôt qu'événement par événement.",
+    "space": "04-data-engineering",
+    "page": "moteur-de-simulation"
+  },
+  {
+    "term": "flux",
+    "aliases": [
+      "débit"
+    ],
+    "definition": "Quantité par unité de temps qui remplit ou vide un stock (commandes arrivées, lignes préparées par heure).",
+    "space": "04-data-engineering",
+    "page": "moteur-de-simulation"
+  },
+  {
+    "term": "formule de Kingman",
+    "aliases": [
+      "approximation de Kingman",
+      "VUT"
+    ],
+    "definition": "Approximation de l'attente moyenne dans une file à un serveur (Kingman, 1961) : proportionnelle à ρ / (1 − ρ), à la variabilité des arrivées et des durées, et au temps de service.",
+    "space": "07-systemique",
+    "page": "goulots-et-saturation"
+  },
+  {
+    "term": "goulot d'étranglement",
+    "aliases": [
+      "goulot",
+      "contrainte"
+    ],
+    "definition": "Ressource dont la capacité limite le débit de tout le système. Une amélioration ailleurs qu'au goulot ne change pas le débit.",
+    "space": "03-entreprises",
+    "page": "comment-fonctionne-une-entreprise-logistique"
+  },
+  {
+    "term": "graine",
+    "aliases": [
+      "seed",
+      "graine aléatoire"
+    ],
+    "definition": "Nombre qui initialise les générateurs aléatoires ; même graine et mêmes paramètres donnent les mêmes données.",
+    "space": "04-data-engineering",
+    "page": "moteur-de-simulation"
+  },
+  {
+    "term": "grand compte",
+    "aliases": [
+      "key account"
+    ],
+    "definition": "Client stratégique, généralement sous contrat pluriannuel avec des niveaux de service négociés et des pénalités.",
+    "space": "03-entreprises",
+    "page": "comment-fonctionne-une-entreprise-logistique"
+  },
+  {
+    "term": "heure limite de commande",
+    "aliases": [
+      "cut-off",
+      "heure de coupure"
+    ],
+    "definition": "Heure avant laquelle une commande doit être reçue pour bénéficier d'un délai de livraison donné.",
+    "space": "03-entreprises",
+    "page": "comment-fonctionne-une-entreprise-logistique"
+  },
+  {
+    "term": "hiérarchie de Meadows",
+    "aliases": [
+      "douze leviers"
+    ],
+    "definition": "Classement en douze types des endroits où intervenir dans un système, proposé par Donella Meadows en 1999 : paramètres, tampons, structure des flux, délais, boucles, information, règles, auto-organisation, objectifs, paradigmes. Grille de lecture, non démontrée.",
+    "space": "07-systemique",
+    "page": "local-global-et-leviers"
+  },
+  {
+    "term": "intervalle p10–p90",
+    "aliases": [
+      "p10",
+      "p90",
+      "bande p10–p90"
+    ],
+    "definition": "Intervalle qui contient huit résultats sur dix : p10 est la valeur sous laquelle tombe un résultat sur dix, p90 celle qu'un sur dix dépasse. Dans le laboratoire, il résume la dispersion entre saisons simulées.",
+    "space": "10-laboratoire",
+    "page": "accueil-du-laboratoire"
+  },
+  {
+    "term": "intérim",
+    "aliases": [
+      "intérimaire",
+      "travail temporaire"
+    ],
+    "definition": "Main-d'œuvre fournie par une agence pour une durée limitée ; rapide à mobiliser, plus chère et moins productive au début.",
+    "space": "03-entreprises",
+    "page": "comment-fonctionne-une-entreprise-logistique"
+  },
+  {
+    "term": "jalon",
+    "aliases": [
+      "milestone"
+    ],
+    "definition": "Étape vérifiable d'une mission (indicateur vérifié, baisse localisée, causes expliquées, décisions préparées, mémo prêt).",
+    "space": "01-commencer",
+    "page": "ce-que-je-vais-apprendre"
+  },
+  {
+    "term": "Jeton de design",
+    "aliases": [
+      "jeton",
+      "design token",
+      "tokens"
+    ],
+    "definition": "Variable nommée par son rôle (« texte secondaire », « accent ») plutôt que par sa valeur (« gris 600 ») ; changer le jeton met à jour toute l'interface.",
+    "space": "06-architecture",
+    "page": "06-architecture/design-system"
+  },
+  {
+    "term": "Jeu de la grille",
+    "aliases": [
+      "gaming de la grille"
+    ],
+    "definition": "Stratégie qui vise la note plutôt que la vérité : affirmer toutes les causes possibles, gonfler les impacts, écarter des pistes sans preuve. L'évaluation la neutralise par des pénalités et des plafonds explicites.",
+    "space": "06-architecture",
+    "page": "06-architecture/moteur-du-produit.html"
+  },
+  {
+    "term": "KPI",
+    "aliases": [
+      "indicateur clé",
+      "indicateur de performance"
+    ],
+    "definition": "Mesure chiffrée suivie pour piloter une activité. Un KPI est le résultat de choix de définition (population, numérateur, dates, exclusions) qui doivent être explicités.",
+    "space": "03-entreprises",
+    "page": "construire-un-kpi"
+  },
+  {
+    "term": "logistique pour compte de tiers",
+    "aliases": [
+      "prestataire logistique",
+      "3PL"
+    ],
+    "definition": "Activité d'une entreprise qui stocke, prépare et expédie des marchandises appartenant à ses clients.",
+    "space": "03-entreprises",
+    "page": "comment-fonctionne-une-entreprise-logistique"
+  },
+  {
+    "term": "loi de Goodhart",
+    "aliases": [
+      "Goodhart"
+    ],
+    "definition": "Observation selon laquelle une mesure transformée en objectif cesse d'être une bonne mesure, parce que les comportements s'adaptent à la mesure plutôt qu'à l'intention.",
+    "space": "03-entreprises",
+    "page": "construire-un-kpi"
+  },
+  {
+    "term": "loi de Little",
+    "aliases": [
+      "L = λW"
+    ],
+    "definition": "Dans tout système stable, le nombre moyen d'éléments présents = débit moyen × temps moyen de séjour (Little, 1961). Exemple : 600 commandes en attente pour 300 commandes traitées par heure, c'est 2 heures d'attente en moyenne. Elle ne dépend pas des lois de probabilité en jeu.",
+    "space": "07-systemique"
+  },
+  {
+    "term": "marge de capacité",
+    "aliases": [
+      "capacité inoccupée",
+      "slack"
+    ],
+    "definition": "Part de la capacité qui n'est pas utilisée en moyenne. Elle absorbe les pics d'arrivée et les absences ; la supprimer fait exploser l'attente près de la saturation.",
+    "space": "07-systemique",
+    "page": "goulots-et-saturation"
+  },
+  {
+    "term": "Migration de schéma",
+    "aliases": [
+      "migration"
+    ],
+    "definition": "Script numéroté qui fait évoluer la structure d'une base (tables, colonnes). Les migrations sont appliquées dans l'ordre et une seule fois ; on en ajoute de nouvelles au lieu de modifier les anciennes.",
+    "space": "06-architecture",
+    "page": "06-architecture/moteur-du-produit.html"
+  },
+  {
+    "term": "Mode maquette",
+    "aliases": [
+      "maquette"
+    ],
+    "definition": "Fonctionnement de l'application avec des données locales fictives, sans serveur : utile pour concevoir et tester l'interface indépendamment du moteur.",
+    "space": "06-architecture",
+    "page": "06-architecture/design-system"
+  },
+  {
+    "term": "modèle causal",
+    "aliases": [
+      "modèle causal exécutable"
+    ],
+    "definition": "Représentation d'un système où chaque grandeur est calculée à partir de ses causes, de sorte qu'on peut faire tourner le modèle et le rejouer en modifiant une cause. Les données de Data Arena sont la trace d'un tel modèle.",
+    "space": "02-carte"
+  },
+  {
+    "term": "moteur causal",
+    "aliases": [
+      "simulation causale",
+      "modèle causal"
+    ],
+    "definition": "Simulation où les indicateurs sont des sorties de mécanismes (arrivées, capacité, transit) et non des distributions tirées directement ; changer une cause change l'indicateur par ces seuls mécanismes.",
+    "space": "04-data-engineering",
+    "page": "moteur-de-simulation"
+  },
+  {
+    "term": "Niveau de lecture",
+    "aliases": [
+      "niveaux de lecture"
+    ],
+    "definition": "Chaque page du portail existe en trois profondeurs : Directeur (l'essentiel en deux minutes), Apprenant (exemples et exercices), Architecte (mécanismes et compromis).",
+    "space": "01-commencer",
+    "page": "01-commencer/bienvenue"
+  },
+  {
+    "term": "nombres aléatoires communs",
+    "aliases": [
+      "CRN",
+      "common random numbers"
+    ],
+    "definition": "Technique de simulation : les mêmes tirages aléatoires sont réutilisés dans les scénarios comparés, pour que l'écart mesuré ne vienne que du changement étudié.",
+    "space": "04-data-engineering",
+    "page": "moteur-de-simulation"
+  },
+  {
+    "term": "non-linéarité près de la saturation",
+    "aliases": [
+      "saturation",
+      "effet de saturation"
+    ],
+    "definition": "Croissance disproportionnée de l'attente quand l'utilisation approche 1 (ordre de grandeur ρ / (1 − ρ) dans les modèles simples).",
+    "space": "04-data-engineering",
+    "page": "moteur-de-simulation"
+  },
+  {
+    "term": "numérateur",
+    "aliases": [],
+    "definition": "Dans un taux, nombre de cas qui remplissent le critère (par exemple les commandes livrées à temps).",
+    "space": "03-entreprises",
+    "page": "construire-un-kpi"
+  },
+  {
+    "term": "OLAP",
+    "aliases": [
+      "analytique"
+    ],
+    "definition": "Online Analytical Processing : traitement orienté analyse (agrégations sur de grands volumes), par opposition à OLTP, orienté transactions (nombreuses petites écritures). DuckDB est un moteur OLAP, PostgreSQL d'abord un moteur OLTP.",
+    "space": "06-architecture"
+  },
+  {
+    "term": "optimisation locale",
+    "aliases": [
+      "sous-optimisation"
+    ],
+    "definition": "Amélioration mesurée dans une partie d'un système qui dégrade le résultat du système entier, souvent en reportant un coût ailleurs ou plus tard.",
+    "space": "03-entreprises",
+    "page": "comment-fonctionne-une-entreprise-logistique"
+  },
+  {
+    "term": "OTD",
+    "aliases": [
+      "taux de livraison à temps",
+      "on-time delivery",
+      "ponctualité de livraison"
+    ],
+    "definition": "Part des commandes livrées au plus tard à la date promise. Sa valeur dépend de conventions : date de livraison retenue, rattachement temporel, traitement des commandes non livrées.",
+    "space": "03-entreprises",
+    "page": "construire-un-kpi"
+  },
+  {
+    "term": "paradoxe de Simpson",
+    "aliases": [
+      "Simpson"
+    ],
+    "definition": "Cas extrême d'effet de composition : une tendance présente dans chaque segment s'inverse dans l'agrégat.",
+    "space": "03-entreprises",
+    "page": "construire-un-kpi"
+  },
+  {
+    "term": "Petits multiples",
+    "aliases": [
+      "small multiples"
+    ],
+    "definition": "Série de petits graphiques de même forme et de même axe du temps, un par indicateur ou par catégorie, pour comparer d'un coup d'œil sans surcharger un seul graphique.",
+    "space": "06-architecture",
+    "page": "06-architecture/design-system"
+  },
+  {
+    "term": "point de levier",
+    "aliases": [
+      "levier",
+      "leverage point"
+    ],
+    "definition": "Endroit d'un système où une petite intervention produit un grand changement de comportement. Donella Meadows (1999) en classe douze types, des paramètres (les moins puissants) aux paradigmes.",
+    "space": "07-systemique",
+    "page": "local-global-et-leviers"
+  },
+  {
+    "term": "polarité",
+    "aliases": [
+      "lien positif",
+      "lien négatif"
+    ],
+    "definition": "Signe d'une flèche causale : + si l'effet varie dans le même sens que la cause, − s'il varie en sens contraire. Une boucle avec un nombre pair de « − » renforce, un nombre impair équilibre.",
+    "space": "07-systemique",
+    "page": "boucles-et-delais"
+  },
+  {
+    "term": "pratique délibérée",
+    "aliases": [
+      "deliberate practice"
+    ],
+    "definition": "Entraînement ciblé sur une difficulté précise, répété, avec un retour immédiat sur l'erreur (Ericsson, Krampe et Tesch-Römer, 1993). S'oppose à la simple accumulation d'heures de pratique.",
+    "space": "01-commencer"
+  },
+  {
+    "term": "Preuve de compétence",
+    "aliases": [
+      "skill evidence",
+      "preuve"
+    ],
+    "definition": "Enregistrement daté qui relie une compétence à un score entre 0 et 1, à sa source (auto ou self), à la tentative et à une justification. Aucune compétence n'est créditée sans au moins une preuve.",
+    "space": "06-architecture",
+    "page": "06-architecture/moteur-du-produit.html"
+  },
+  {
+    "term": "profil de volume",
+    "aliases": [
+      "profil",
+      "demo",
+      "normal",
+      "avance"
+    ],
+    "definition": "Facteur d'échelle du volume simulé (demo 0,15 ; normal 1,0 ; avance 3,0) ; la structure du monde est identique.",
+    "space": "04-data-engineering",
+    "page": "moteur-de-simulation"
+  },
+  {
+    "term": "préparation de commandes",
+    "aliases": [
+      "picking",
+      "prélèvement"
+    ],
+    "definition": "Étape où un préparateur prélève les articles d'une commande dans les emplacements de stockage, les contrôle et les emballe.",
+    "space": "03-entreprises",
+    "page": "comment-fonctionne-une-entreprise-logistique"
+  },
+  {
+    "term": "pénalité contractuelle",
+    "aliases": [
+      "pénalité"
+    ],
+    "definition": "Somme due par le prestataire quand un niveau de service contractuel n'est pas atteint.",
+    "space": "03-entreprises",
+    "page": "comment-fonctionne-une-entreprise-logistique"
+  },
+  {
+    "term": "rattachement temporel",
+    "aliases": [
+      "mois de rattachement"
+    ],
+    "definition": "Règle qui décide à quelle période appartient un événement : mois de la commande, de la date promise ou de la livraison.",
+    "space": "03-entreprises",
+    "page": "construire-un-kpi"
+  },
+  {
+    "term": "SIRH",
+    "aliases": [
+      "système d'information RH"
+    ],
+    "definition": "Logiciel qui gère les effectifs, les plannings et les absences.",
+    "space": "03-entreprises",
+    "page": "comment-fonctionne-une-entreprise-logistique"
+  },
+  {
+    "term": "SLA",
+    "aliases": [
+      "niveau de service contractuel",
+      "service level agreement",
+      "accord de niveau de service"
+    ],
+    "definition": "Engagement contractuel sur une performance mesurable (délai, taux de ponctualité), avec sa méthode de mesure et ses pénalités.",
+    "space": "03-entreprises",
+    "page": "comment-fonctionne-une-entreprise-logistique"
+  },
+  {
+    "term": "stock",
+    "aliases": [
+      "accumulation"
+    ],
+    "definition": "En dynamique des systèmes, une quantité qui s'accumule ou se vide au fil du temps (commandes en attente, stock en entrepôt, fatigue d'une équipe). Un stock ne change que par ses flux d'entrée et de sortie : c'est ce qui crée l'inertie et les délais.",
+    "space": "07-systemique"
+  },
+  {
+    "term": "stock (système)",
+    "aliases": [
+      "stock",
+      "niveau"
+    ],
+    "definition": "Quantité qui s'accumule dans le temps (articles en rayon, lignes en attente, colis en transit) et ne varie que par ses flux.",
+    "space": "04-data-engineering",
+    "page": "moteur-de-simulation"
+  },
+  {
+    "term": "taux d'utilisation",
+    "aliases": [
+      "utilisation",
+      "ρ"
+    ],
+    "definition": "Rapport entre le travail effectué et la capacité disponible sur une période ; près de 1, l'attente croît très vite.",
+    "space": "04-data-engineering",
+    "page": "moteur-de-simulation"
+  },
+  {
+    "term": "théorie des contraintes",
+    "aliases": [
+      "TOC"
+    ],
+    "definition": "Approche de gestion (Goldratt, 1984) selon laquelle le débit d'un système est fixé par sa contrainte la plus serrée : on l'identifie, on l'exploite, on subordonne le reste à elle, puis on cherche la suivante.",
+    "space": "10-laboratoire",
+    "page": "goulot-qui-se-deplace"
+  },
+  {
+    "term": "TMS",
+    "aliases": [
+      "système de gestion du transport",
+      "transport management system"
+    ],
+    "definition": "Logiciel qui gère les transporteurs, les expéditions et les événements de suivi.",
+    "space": "03-entreprises",
+    "page": "comment-fonctionne-une-entreprise-logistique"
+  },
+  {
+    "term": "vague de préparation",
+    "aliases": [
+      "vague"
+    ],
+    "definition": "Groupe de commandes libérées ensemble vers la préparation, pour optimiser les déplacements et viser un même départ transporteur.",
+    "space": "03-entreprises",
+    "page": "comment-fonctionne-une-entreprise-logistique"
+  },
+  {
+    "term": "valeur de Shapley",
+    "aliases": [
+      "Shapley"
+    ],
+    "definition": "Méthode issue de la théorie des jeux pour répartir un effet total entre plusieurs causes qui interagissent, en moyennant leur contribution marginale sur tous les ordres possibles.",
+    "space": "03-entreprises",
+    "page": "construire-un-kpi"
+  },
+  {
+    "term": "Vérité scellée",
+    "aliases": [
+      "vérité de simulation"
+    ],
+    "definition": "Ce qui s'est réellement passé dans l'entreprise simulée (causes, contributions). Elle n'est jamais montrée avant la soumission d'une mission.",
+    "space": "06-architecture"
+  },
+  {
+    "term": "WAL",
+    "aliases": [
+      "write-ahead log",
+      "journal d'écriture anticipée"
+    ],
+    "definition": "Mode de journalisation de SQLite : les modifications sont d'abord écrites dans un journal séparé puis reportées dans la base. Les lectures ne bloquent pas les écritures et une transaction validée survit à un arrêt brutal.",
+    "space": "06-architecture",
+    "page": "06-architecture/moteur-du-produit.html"
+  },
+  {
+    "term": "WMS",
+    "aliases": [
+      "système de gestion d'entrepôt",
+      "warehouse management system"
+    ],
+    "definition": "Logiciel qui gère le stock, les emplacements, les vagues et la préparation dans un entrepôt.",
+    "space": "03-entreprises",
+    "page": "comment-fonctionne-une-entreprise-logistique"
+  },
+  {
+    "term": "worktree",
+    "aliases": [
+      "worktree Git"
+    ],
+    "definition": "Copie de travail supplémentaire d'un même dépôt Git, sur sa propre branche. Plusieurs agents peuvent ainsi modifier le projet en parallèle sans se gêner, puis leurs branches sont fusionnées.",
+    "space": "06-architecture"
+  },
+  {
+    "term": "Évaluation auto",
+    "aliases": [
+      "auto",
+      "vérifié automatiquement"
+    ],
+    "definition": "Note calculée par la plateforme en comparant le livrable à la vérité de la simulation (valeur d'un indicateur, cause, effet simulé d'une décision).",
+    "space": "06-architecture",
+    "page": "06-architecture/moteur-du-produit.html"
+  },
+  {
+    "term": "évaluation automatique",
+    "aliases": [
+      "auto"
+    ],
+    "definition": "Vérification faite par la plateforme à partir de la vérité de la simulation (valeurs, causes, contrefactuels).",
+    "space": "01-commencer",
+    "page": "ce-que-je-vais-apprendre"
+  },
+  {
+    "term": "enquête éclair",
+    "aliases": [
+      "épisode court",
+      "enquêtes éclair"
+    ],
+    "definition": "Exercice de 10 à 25 minutes généré à la demande : une situation, des données, une question vérifiable, une réponse avec niveau de confiance et une correction immédiate.",
+    "space": "05-data-analysis",
+    "page": "calibration-et-enquetes-eclair"
+  },
+  {
+    "term": "calibration",
+    "aliases": [
+      "calibré",
+      "courbe de calibration"
+    ],
+    "definition": "Accord entre la confiance déclarée et la justesse observée : parmi les réponses données « à 90 % », environ neuf sur dix devraient être justes.",
+    "space": "05-data-analysis",
+    "page": "calibration-et-enquetes-eclair"
+  },
+  {
+    "term": "score de Brier",
+    "aliases": [
+      "Brier"
+    ],
+    "definition": "Moyenne de (probabilité annoncée − résultat)², le résultat valant 1 si l'événement se produit et 0 sinon (Brier, 1950). 0 est parfait ; annoncer toujours 50 % donne 0,25.",
+    "space": "05-data-analysis",
+    "page": "calibration-et-enquetes-eclair"
+  },
+  {
+    "term": "règle de score propre",
+    "aliases": [
+      "proper scoring rule"
+    ],
+    "definition": "Règle de notation des prévisions probabilistes dont l'espérance est optimale quand on annonce la probabilité que l'on croit vraiment ; le score de Brier en est une.",
+    "space": "05-data-analysis",
+    "page": "calibration-et-enquetes-eclair"
+  },
+  {
+    "term": "question de transfert",
+    "aliases": [
+      "transfert"
+    ],
+    "definition": "Question posée à la fin d'un exercice pour relier le mécanisme rencontré à une situation de son travail réel.",
+    "space": "05-data-analysis",
+    "page": "calibration-et-enquetes-eclair"
+  },
+  {
+    "term": "moyenne de ratios",
+    "aliases": [
+      "moyenne des taux"
+    ],
+    "definition": "Moyenne simple de taux calculés par groupe ; elle diffère du taux global (moyenne pondérée par les effectifs) dès que les groupes ont des tailles différentes.",
+    "space": "05-data-analysis",
+    "page": "calibration-et-enquetes-eclair"
+  },
+  {
+    "term": "facteur confondant",
+    "aliases": [
+      "variable confondante",
+      "confusion"
+    ],
+    "definition": "Facteur qui influence à la fois l'exposition (suivre une formation, par exemple) et le résultat observé, et crée une corrélation sans lien de cause entre les deux.",
+    "space": "05-data-analysis",
+    "page": "calibration-et-enquetes-eclair"
+  },
+  {
+    "term": "stratification",
+    "aliases": [
+      "comparaison à strate égale",
+      "stratifier"
+    ],
+    "definition": "Comparer deux groupes à l'intérieur de sous-populations homogènes (les strates) d'un facteur, puis combiner les écarts, pour neutraliser l'effet de ce facteur.",
+    "space": "05-data-analysis",
+    "page": "calibration-et-enquetes-eclair"
+  }
+]

@@ -1,0 +1,9 @@
+{
+  "_note": "SCELLÉ. Termes qui ne doivent apparaître ni dans le portail construit, ni dans l'interface, ni dans le contenu public. Contrôlé par tools/check_no_spoilers.py.",
+  "portal_and_public": [
+    "cutoff_capacity", "express_mix", "carrier_switch_htr", "tracking_duplicates",
+    "ré-émission", "réémission", "ré-émet", "réémet", "doublons d'événements", "événements dupliqués",
+    "dédoublonn", "premier DELIVERED", "dernier DELIVERED", "MAX(event_ts)",
+    "équipe du soir est débordée", "dispersion de Brume", "Brume est moins fiable"
+  ]
+}

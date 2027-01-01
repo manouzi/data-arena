@@ -1,0 +1,66 @@
+{
+ "messages": [
+  {
+   "id": "m1",
+   "from": "Inès Calvet",
+   "role": "Directrice générale",
+   "subject": "Bienvenue — ce que j'attends",
+   "body_md": "Bonjour,\n\nMerci d'avoir accepté. J'ai besoin d'un diagnostic chiffré et d'une recommandation **dans l'enveloppe de 40 000 € par mois**. Sami vous a ouvert l'accès aux données.\n\nInès",
+   "trigger": {
+    "at": "start"
+   },
+   "at": "2026-06-03T09:02:00"
+  },
+  {
+   "id": "m2",
+   "from": "Léa Morand",
+   "role": "Responsable service client",
+   "subject": "Mon avis, pour ce qu'il vaut",
+   "body_md": "Franchement, ce sont les nouveaux clients. Ils commandent trois tailles et renvoient les deux autres. Je n'ai pas de chiffres, mais je l'entends tous les jours.",
+   "trigger": {
+    "at": "start"
+   },
+   "at": "2026-06-03T09:40:00"
+  },
+  {
+   "id": "m3",
+   "from": "Sami Aubert",
+   "role": "Responsable BI",
+   "subject": "Petite précision sur le tableau de bord",
+   "body_md": "En relisant la définition du taux, je me demande si nous comptons bien les mêmes commandes au numérateur et au dénominateur. À vérifier de votre côté.",
+   "trigger": {
+    "after_queries": 3
+   },
+   "at": "2026-06-03T11:15:00"
+  }
+ ],
+ "questions": [
+  {
+   "id": "q1",
+   "to": "Karim Douhet",
+   "text": "Les contrôles de retours ont-ils pris du retard récemment ?",
+   "answer_md": "Un peu en avril, on a perdu deux contrôleurs. Mais ça n'a rien à voir avec le nombre de retours.",
+   "trigger": {
+    "at": "start"
+   }
+  },
+  {
+   "id": "q2",
+   "to": "Paul Ferrand",
+   "text": "Quand le nouvel emballage a-t-il été déployé, et sur quelles gammes ?",
+   "answer_md": "Progressivement à partir de février, d'abord sur le linge, puis sur la vaisselle en mars.",
+   "trigger": {
+    "at": "start"
+   }
+  },
+  {
+   "id": "q3",
+   "to": "Sami Aubert",
+   "text": "Depuis quand la définition du taux n'a-t-elle pas changé ?",
+   "answer_md": "Elle a été revue lors de la refonte de janvier. Je peux vous envoyer l'ancienne requête.",
+   "trigger": {
+    "after_message": "m3"
+   }
+  }
+ ]
+}

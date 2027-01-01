@@ -1,0 +1,388 @@
+{
+  "mission": "orvane-otd",
+  "notes": "Le déclencheur after_document est une extension demandée par le Team Lead (lecture d'un document via GET /documents/{doc_id}?run_id=…). Le champ precision indique si la question doit être précise pour obtenir une réponse utile ; il est indicatif (non évalué).",
+  "messages": [
+    {
+      "id": "m01",
+      "from": "julien-baret",
+      "role": "Responsable BI",
+      "subject": "Vos accès aux données",
+      "body_md": "Bonjour,\n\nBastien m'a demandé de vous ouvrir les accès. Vous avez une copie en lecture seule des extractions nocturnes, du 1er janvier 2025 au 31 mai 2026 :\n\n- `erp` : clients, produits, commandes, lignes, retours ;\n- `wms` : entrepôts, stock quotidien, vagues de préparation, équipes ;\n- `tms` : transporteurs, contrats, expéditions, événements de suivi ;\n- `hr` : effectifs planifiés et présents, absences ;\n- `ref` : calendrier, régions, villes ;\n- `bi` : le tableau de bord (`kpi_otd_monthly`) et la vue qui le calcule (`v_otd_orders`).\n\nChaque table et chaque colonne a un commentaire. Le dictionnaire des indicateurs est dans les documents internes.\n\nJe suis assez pris en ce moment (clôture de mai), mais je réponds à vos questions.\n\nJulien",
+      "trigger": {
+        "at": "start"
+      }
+    },
+    {
+      "id": "m02",
+      "from": "claire-vasseur",
+      "role": "Directrice commerciale",
+      "subject": "Quelques éléments de contexte",
+      "body_md": "Bonjour,\n\nBastien m'a dit que vous commenciez aujourd'hui. Je voulais vous donner mon éclairage avant que vous ne lisiez les rapports des opérations.\n\nL'offre Engagement J+1 est le meilleur lancement commercial que nous ayons fait depuis des années. Elle nous a permis de signer deux contrats qui étaient perdus sans elle, et nos grands comptes l'utilisent plus que nous ne l'espérions. Je vous demande de garder cela en tête : si nous reculons, nos concurrents ne reculeront pas.\n\nDe mon côté, ce que j'entends des clients, ce sont des colis qui partent et qui arrivent en retard. Les transporteurs ont une mauvaise année : tempête en février, réseau saturé au printemps. Je serais étonnée que le problème soit ailleurs.\n\nBon courage pour votre mission,\n\nClaire Vasseur",
+      "trigger": {
+        "at": "start"
+      }
+    },
+    {
+      "id": "m03",
+      "from": "hugo-lemaire",
+      "role": "Directeur des opérations",
+      "subject": "Ce que je vois du terrain",
+      "body_md": "Bonjour,\n\nJe vais vous faire gagner du temps. Mes quatre sites tournent à plein depuis février. On m'a vendu une offre « à faible impact » que les équipes encaissent sans un bras de plus. On tient les expéditions au prix d'heures supplémentaires et de fatigue.\n\nCe qu'il faut, c'est de la capacité : des intérimaires sur les quatre sites pour l'été. J'en ai fait la demande trois fois. Si votre diagnostic peut enfin débloquer ce budget, tant mieux.\n\nEt regardez aussi Saint-Aubrac. Je ne veux accabler personne, mais des changements ont été faits un peu vite.\n\nHugo Lemaire",
+      "trigger": {
+        "after_queries": 3
+      }
+    },
+    {
+      "id": "m04",
+      "from": "nadia-ferhat",
+      "role": "Responsable achats transport",
+      "subject": "Performance des transporteurs — les chiffres",
+      "body_md": "Bonjour,\n\nOn m'a dit que vous regardiez les transporteurs. Pour éviter les raccourcis, voici le suivi contractuel du premier trimestre 2026. Depuis 2025, les quatre contrats ont la même clause : délai moyen d'acheminement de 2,0 jours ouvrés par zone, calculé par trimestre, entre la remise et la première présentation.\n\n| Transporteur | Engagement | T1 2026 |\n|---|---|---|\n| Celer Fret | moyenne ≤ 2,0 j | conforme |\n| Brume Transports | moyenne ≤ 2,0 j | conforme, y compris Hautes-Terres depuis mars |\n| Axe Route | moyenne ≤ 2,0 j | conforme |\n| Courlis Express | moyenne ≤ 2,0 j | conforme |\n\nTous nos transporteurs respectent leurs engagements. L'économie sur les Hautes-Terres est au rendez-vous. Si des commandes arrivent en retard, elles sont probablement parties en retard.\n\nNadia Ferhat",
+      "trigger": {
+        "after_queries": 6
+      }
+    },
+    {
+      "id": "m05",
+      "from": "thomas-kervella",
+      "role": "Responsable de l'entrepôt de Ferlac",
+      "subject": "Un point, entre nous",
+      "body_md": "Bonjour,\n\nJe me permets de vous écrire directement. Ferlac a eu sa meilleure productivité de l'histoire du site en mars, et nous expédions ce que nous devons expédier. Nos équipes font un travail remarquable dans un contexte de croissance.\n\nSi je peux vous orienter : les chiffres de Saint-Aubrac me semblent mériter un coup d'œil depuis l'arrivée de son nouveau responsable. Et les transporteurs, évidemment.\n\nJe reste à votre disposition, même si je suis peu disponible le soir.\n\nThomas Kervella",
+      "trigger": {
+        "after_queries": 10
+      }
+    },
+    {
+      "id": "m06",
+      "from": "marc-dupuis",
+      "role": "Responsable de l'entrepôt de Saint-Aubrac",
+      "subject": "J'ai appris qu'on parlait de mon site",
+      "body_md": "Bonjour,\n\nIl paraît que mon nom circule dans les couloirs à propos du taux de livraison. J'aimerais que les choses soient faites proprement.\n\nJe suis arrivé le 9 mars. J'ai changé l'implantation de deux allées et l'heure d'une réunion. Rien qui puisse expliquer une baisse de dix points sur tout le groupe. Mes commandes partent à l'heure ; vous avez les données, regardez-les.\n\nJe suis disponible pour répondre à toutes vos questions.\n\nMarc Dupuis",
+      "trigger": {
+        "after_message": "m05"
+      }
+    },
+    {
+      "id": "m07",
+      "from": "bastien-morand",
+      "role": "Directeur général",
+      "subject": "Point d'étape",
+      "body_md": "Bonjour,\n\nPas de rapport intermédiaire, mais une question : avez-vous déjà une idée de la part de la baisse qui est « réelle » et de celle qui tiendrait à notre façon de compter ? Le conseil me posera la question.\n\nEt une mise en garde : je ne veux pas d'une liste de dix pistes. Je veux les trois ou quatre qui pèsent, chiffrées.\n\nBastien",
+      "trigger": {
+        "day": 2
+      }
+    },
+    {
+      "id": "m08",
+      "from": "amelie-costa",
+      "role": "Responsable du service client",
+      "subject": "Courlis",
+      "body_md": "Bonjour,\n\nClaire m'a suggéré de vous écrire. Depuis avril, Courlis Express est le transporteur qui génère le plus d'appels chez nous : des destinataires qui ne savent plus où en est leur colis, d'autres qui réclament un colis finalement reçu. Pour moi, Courlis s'est dégradé et il faudrait le mettre sous surveillance, voire le remplacer sur le Littoral.\n\nJe n'ai pas de chiffres précis, l'outil de tickets n'est pas relié à l'ERP.\n\nAmélie Costa",
+      "trigger": {
+        "after_queries": 15
+      }
+    },
+    {
+      "id": "m09",
+      "from": "elise-garnier",
+      "role": "Directrice administrative et financière",
+      "subject": "Règles du jeu budgétaires",
+      "body_md": "Bonjour,\n\nQuelques règles pour vos recommandations, afin que je puisse les valider rapidement :\n\n1. L'enveloppe de 45 000 € par mois couvre **tout** : coûts directs, marge perdue et coûts récurrents. Un coût ponctuel est lissé sur les trois mois de l'été.\n2. Les pénalités clients sont comptabilisées en moins du chiffre d'affaires. Elles n'apparaissent pas dans les coûts de transport suivis par les achats. Je vous invite à les intégrer dans votre raisonnement, même si elles ne sont pas dans l'enveloppe.\n3. Une décision qui réduit les heures supplémentaires ou les pénalités finance en partie son propre coût. Le simulateur en tiendra compte ; ne le comptez pas deux fois.\n\nÉlise Garnier",
+      "trigger": {
+        "after_hypotheses": 2
+      }
+    },
+    {
+      "id": "m10",
+      "from": "rachid-haddad",
+      "role": "Directeur des ressources humaines",
+      "subject": "Données RH",
+      "body_md": "Bonjour,\n\nUne précision sur les données RH, pour éviter un contresens : ma note d'avril présente l'absentéisme par site, toutes équipes confondues, parce que c'est ainsi que nous le suivons en comité. Le SIRH enregistre pourtant chaque absence avec l'équipe concernée, et les effectifs planifiés et présents par équipe et par jour. Si vous avez besoin d'un autre découpage, tout est dans les tables.\n\nRachid Haddad",
+      "trigger": {
+        "after_queries": 20
+      }
+    },
+    {
+      "id": "m11",
+      "from": "sofia-almeida",
+      "role": "Cheffe d'équipe du soir, Ferlac",
+      "subject": "Si vous avez des questions sur le soir",
+      "body_md": "Bonjour,\n\nThomas m'a dit que vous pourriez me contacter. Je suis cheffe de l'équipe du soir à Ferlac. Je ne sais pas trop ce que vous cherchez, mais si vous avez des questions précises sur notre travail, je vous répondrai.\n\nSofia",
+      "trigger": {
+        "day": 3
+      }
+    },
+    {
+      "id": "m12",
+      "from": "julien-baret",
+      "role": "Responsable BI",
+      "subject": "Re : la vue officielle",
+      "body_md": "Bonjour,\n\nJ'ai vu que vous aviez lu ma note sur le tableau de bord. Pour être transparent : la note date de 2024 et je n'ai pas eu le temps de réexaminer les choix depuis. Si vous trouvez un problème de calcul, je préfère le savoir avant le comité qu'après. Montrez-moi une requête et je regarde.\n\nJulien",
+      "trigger": {
+        "after_document": "11-note-bi-tableau-de-bord"
+      }
+    },
+    {
+      "id": "m13",
+      "from": "claire-vasseur",
+      "role": "Directrice commerciale",
+      "subject": "Avant vos conclusions",
+      "body_md": "Bonjour,\n\nJ'entends dire que certaines de vos hypothèses concernent nos offres commerciales. Je ne conteste pas votre travail, mais je vous demande une chose : si vous recommandez de toucher à l'offre Engagement J+1, chiffrez-en le coût commercial. Les deux contrats signés grâce à elle représentent 2,4 M€ par an, et deux autres grands comptes attendent de voir si nous tenons la promesse.\n\nClaire",
+      "trigger": {
+        "after_hypotheses": 4
+      }
+    },
+    {
+      "id": "m14",
+      "from": "bastien-morand",
+      "role": "Directeur général",
+      "subject": "Le comité approche",
+      "body_md": "Bonjour,\n\nLe comité est lundi prochain. J'aurai besoin de votre mémo la veille au soir. Rappel : trois cents mots, des chiffres, des décisions, ce qu'on ne sait pas. Et dites-moi ce que chaque directeur devra faire différemment à partir de lundi.\n\nBastien",
+      "trigger": {
+        "day": 5
+      }
+    },
+    {
+      "id": "m15",
+      "from": "laurent-py",
+      "role": "Directeur des systèmes d'information",
+      "subject": "Journal des changements",
+      "body_md": "Bonjour,\n\nJulien m'a dit que vous consultiez notre journal des changements. Il est exhaustif pour la production ; si une ligne vous intrigue, demandez-moi, je vous dirai ce qui a été fait techniquement.\n\nLaurent Py",
+      "trigger": {
+        "after_document": "05-journal-changements-si"
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "q01",
+      "to": "bastien-morand",
+      "text": "L'enveloppe de 45 000 € par mois est-elle négociable ?",
+      "answer_md": "Non. Je l'ai obtenue du conseil au prix d'un engagement sur la marge. Si votre meilleure solution coûte plus, proposez-moi ce qu'on fait sous l'enveloppe, et dites-moi ce qu'on gagnerait avec plus.",
+      "trigger": {
+        "at": "start"
+      },
+      "precision": "générale"
+    },
+    {
+      "id": "q02",
+      "to": "bastien-morand",
+      "text": "Qu'est-ce qui compte le plus pour vous : le chiffre du tableau de bord ou la ponctualité réelle pour les clients ?",
+      "answer_md": "Les deux, mais pas pour les mêmes raisons. Le conseil regarde le tableau de bord. Les clients, eux, regardent leurs colis et leurs pénalités. Si le tableau de bord ment, je veux le savoir et pouvoir l'expliquer ; mais je ne veux pas qu'on « répare » le chiffre sans réparer le service.",
+      "trigger": {
+        "at": "start"
+      },
+      "precision": "générale"
+    },
+    {
+      "id": "q03",
+      "to": "claire-vasseur",
+      "text": "Pourquoi avoir fixé l'heure limite de l'offre EXPRESS à 17 h ?",
+      "answer_md": "Parce que nos concurrents proposent 16 h ou 17 h, et que nos grands comptes passent leurs commandes de réassort en fin d'après-midi, après leurs propres ventes de la journée. 15 h, ça n'intéresse personne.",
+      "trigger": {
+        "at": "start"
+      },
+      "precision": "générale"
+    },
+    {
+      "id": "q04",
+      "to": "claire-vasseur",
+      "text": "Les opérations ont-elles validé la capacité avant le lancement ?",
+      "answer_md": "Nous les avons consultées en décembre. Hugo était en copie des échanges et n'a pas fait d'objection formelle. Thomas Kervella m'avait dit que l'équipe du soir de Ferlac avait « de la marge après 19 h ». Nous avions prévu 5 à 8 % des commandes ; je reconnais que l'adoption a été plus rapide.",
+      "trigger": {
+        "at": "start"
+      },
+      "precision": "précise"
+    },
+    {
+      "id": "q05",
+      "to": "claire-vasseur",
+      "text": "Quelle part des commandes passe en EXPRESS aujourd'hui ?",
+      "answer_md": "Nettement plus que prévu, c'est un succès. Je n'ai pas le chiffre exact en tête ; il est dans l'ERP, par niveau de service. Nos grands comptes l'utilisent de plus en plus, semaine après semaine.",
+      "trigger": {
+        "after_queries": 5
+      },
+      "precision": "générale"
+    },
+    {
+      "id": "q06",
+      "to": "hugo-lemaire",
+      "text": "Quels sites sont saturés ?",
+      "answer_md": "Tous, à des degrés divers. Ferlac est le plus chargé parce que c'est le plus gros, mais Morvel a souffert en mars, Port-Ilien va souffrir cet été et Saint-Aubrac a ses propres problèmes. C'est pour ça que je demande de l'intérim partout.",
+      "trigger": {
+        "at": "start"
+      },
+      "precision": "générale"
+    },
+    {
+      "id": "q07",
+      "to": "hugo-lemaire",
+      "text": "Qu'est-ce qui a changé dans la règle de priorité des entrepôts en février ?",
+      "answer_md": "Avec l'offre EXPRESS, nous avons modifié la procédure de préparation : quand on ne peut pas tout préparer avant un enlèvement, les commandes EXPRESS passent d'abord. C'était une demande du commercial, logique puisque le client paie un supplément. Les commandes standard qui ne passent pas partent à l'enlèvement suivant.",
+      "trigger": {
+        "after_queries": 5
+      },
+      "precision": "précise"
+    },
+    {
+      "id": "q08",
+      "to": "hugo-lemaire",
+      "text": "Un enlèvement transporteur plus tardif à Ferlac est-il possible ?",
+      "answer_md": "Possible, oui : nous l'avons fait en décembre pour le pic. Il faut négocier un forfait avec les transporteurs, et garder des préparateurs jusqu'à 22 h, ce que l'équipe du soir fait déjà. Personne ne me l'a demandé depuis.",
+      "trigger": {
+        "after_hypotheses": 2
+      },
+      "precision": "précise"
+    },
+    {
+      "id": "q09",
+      "to": "nadia-ferhat",
+      "text": "Suivez-vous la dispersion des délais (par exemple le 90e centile) par transporteur et par région ?",
+      "answer_md": "Non. Les quatre contrats portent sur un délai moyen trimestriel par zone, jusqu'à la première présentation ; nous suivons ce qui est contractuel. Calculer des centiles serait possible à partir du TMS, mais je n'en ai pas l'usage contractuel.",
+      "trigger": {
+        "after_queries": 6
+      },
+      "precision": "précise"
+    },
+    {
+      "id": "q10",
+      "to": "nadia-ferhat",
+      "text": "L'économie réalisée sur les Hautes-Terres tient-elle compte des pénalités des clients de cette région ?",
+      "answer_md": "Les pénalités clients ne relèvent pas des achats : elles sont comptabilisées par la finance, en réduction du chiffre d'affaires. Mon économie est calculée sur les factures transporteurs, comme le prévoit mon objectif. Je ne dis pas que la question est illégitime, mais ce n'est pas mon périmètre.",
+      "trigger": {
+        "after_message": "m04"
+      },
+      "precision": "précise"
+    },
+    {
+      "id": "q11",
+      "to": "nadia-ferhat",
+      "text": "Pourquoi avoir choisi Brume plutôt qu'Axe Route pour les Hautes-Terres ?",
+      "answer_md": "Axe Route a bien une grille sur les Hautes-Terres, mais seulement pour les palettes : il ne distribue pas le colis en montagne. Brume était le seul transporteur national moins cher que Celer avec une couverture colis complète de la région, grâce à ses sous-traitants locaux. Il y transportait déjà environ 40 % de nos colis.",
+      "trigger": {
+        "after_message": "m04"
+      },
+      "precision": "générale"
+    },
+    {
+      "id": "q12",
+      "to": "julien-baret",
+      "text": "Pourquoi la vue officielle retient-elle le dernier événement DELIVERED plutôt que le premier ?",
+      "answer_md": "Parce qu'en 2024 un transporteur nous envoyait parfois un premier « livré » erroné, corrigé ensuite. J'ai considéré que le dernier événement reflétait l'état final. Je n'ai jamais vérifié si ce choix avait un effet depuis ; avec les flux actuels, je ne sais pas.",
+      "trigger": {
+        "at": "start"
+      },
+      "precision": "précise"
+    },
+    {
+      "id": "q13",
+      "to": "julien-baret",
+      "text": "Comment la vue traite-t-elle les commandes dont la date promise est dépassée mais qui ne sont pas encore livrées ?",
+      "answer_md": "Elles ne sont pas comptées tant qu'elles ne sont pas livrées ; elles entrent dans l'indicateur le mois de leur livraison. C'est un choix pratique : on publie le 3e jour ouvré. Je sais que ce n'est pas parfait, mais à fin de mois il y en a peu.",
+      "trigger": {
+        "at": "start"
+      },
+      "precision": "précise"
+    },
+    {
+      "id": "q14",
+      "to": "julien-baret",
+      "text": "Y a-t-il eu des changements récents dans les flux de suivi des transporteurs ?",
+      "answer_md": "La DSI a migré le connecteur de Courlis Express début avril, d'un échange de fichiers vers une interface en temps réel. Laurent m'a prévenu et la migration s'est bien passée techniquement. Je n'ai pas regardé si cela avait changé quelque chose dans les données.",
+      "trigger": {
+        "after_queries": 8
+      },
+      "precision": "précise"
+    },
+    {
+      "id": "q15",
+      "to": "julien-baret",
+      "text": "Pourquoi le mois de rattachement est-il le mois de livraison ?",
+      "answer_md": "Pour pouvoir publier vite : le 3e jour ouvré, toutes les livraisons du mois sont connues. Si on rattachait au mois de la date promise, il faudrait attendre que les commandes en retard soient livrées, ou les compter comme en retard. C'est un arbitrage entre rapidité et exactitude.",
+      "trigger": {
+        "after_queries": 8
+      },
+      "precision": "générale"
+    },
+    {
+      "id": "q16",
+      "to": "sofia-almeida",
+      "text": "Comment ça se passe dans l'équipe du soir ?",
+      "answer_md": "Ça va. C'est plus chargé qu'avant, mais on s'adapte. L'équipe est solide.",
+      "trigger": {
+        "after_message": "m11"
+      },
+      "precision": "générale"
+    },
+    {
+      "id": "q17",
+      "to": "sofia-almeida",
+      "text": "Depuis février, à quelle heure arrive le gros du travail le soir, et arrivez-vous à tout préparer avant l'enlèvement de 19 h ?",
+      "answer_md": "Franchement, non, pas tous les jours. Avant, à 14 h, on savait ce qu'on avait à faire. Maintenant les commandes express tombent jusqu'à 17 h ; on les prend en premier, mais celles qui arrivent après 16 h, on n'arrive souvent pas à les finir pour le camion de 19 h, surtout les lundis et les fins de mois. Elles partent le lendemain midi, donc en retard. Les commandes standard de l'après-midi, elles, on les a toutes repoussées au lendemain matin : elles ont un jour de plus, ça passe. Je l'ai dit à Thomas, il m'a répondu que c'était une période de rodage.",
+      "trigger": {
+        "after_message": "m11"
+      },
+      "precision": "précise"
+    },
+    {
+      "id": "q18",
+      "to": "sofia-almeida",
+      "text": "Les absences dans votre équipe ont-elles évolué depuis le début de l'année ?",
+      "answer_md": "Oui. En février on faisait des heures supplémentaires presque tous les soirs. À partir de mars, j'ai eu de plus en plus d'arrêts, des gens fatigués, des dos. Deux personnes sont en arrêt long depuis mai. Plus il y a d'absents, plus les autres font d'heures. Ce n'est pas l'épidémie, pas chez moi.",
+      "trigger": {
+        "after_message": "m11"
+      },
+      "precision": "précise"
+    },
+    {
+      "id": "q19",
+      "to": "sofia-almeida",
+      "text": "Avez-vous reçu des renforts ou des intérimaires le soir depuis février ?",
+      "answer_md": "Quelques intérimaires en décembre pour le pic, puis plus rien. On m'a dit que le budget intérim était pour le matin, parce que c'est là qu'il y a le plus de volume. Le soir, on a le même effectif qu'en 2025.",
+      "trigger": {
+        "after_message": "m11"
+      },
+      "precision": "précise"
+    },
+    {
+      "id": "q20",
+      "to": "marc-dupuis",
+      "text": "Qu'avez-vous changé à Saint-Aubrac depuis votre arrivée ?",
+      "answer_md": "L'implantation de deux allées de produits à forte rotation, l'heure de la réunion de début de poste, et la préparation de la zone froide. La productivité a un peu baissé quinze jours, le temps que les gens prennent leurs repères, puis elle est revenue. Je vous invite à comparer mes expéditions à l'heure avant et après le 9 mars.",
+      "trigger": {
+        "after_message": "m06"
+      },
+      "precision": "générale"
+    },
+    {
+      "id": "q21",
+      "to": "marc-dupuis",
+      "text": "Comment se passent les livraisons vers les Hautes-Terres depuis Saint-Aubrac ?",
+      "answer_md": "Mes colis partent à l'heure. Après, c'est le transporteur. Depuis mars, mes clients de santé en montagne se plaignent de délais imprévisibles : un jour ça arrive en temps et en heure, le suivant trois jours plus tard. Je l'ai signalé aux achats, on m'a répondu que Brume était conforme à son contrat.",
+      "trigger": {
+        "after_message": "m06"
+      },
+      "precision": "précise"
+    },
+    {
+      "id": "q22",
+      "to": "hugo-lemaire",
+      "text": "Pourquoi ne pas avoir renforcé spécifiquement l'équipe du soir de Ferlac ?",
+      "answer_md": "Parce que personne ne me l'a demandé précisément, et parce que le budget intérim se négocie site par site, pas équipe par équipe. Thomas m'a toujours dit que son site tenait. Si vous me montrez que c'est là que ça coince, je ne vais pas dire non.",
+      "trigger": {
+        "after_hypotheses": 3
+      },
+      "precision": "précise"
+    },
+    {
+      "id": "q23",
+      "to": "claire-vasseur",
+      "text": "Les grands comptes qui se plaignent ont-ils des retards sur l'EXPRESS ou sur le STANDARD ?",
+      "answer_md": "Surtout sur l'express, je dois le reconnaître : Romain me remonte des commandes J+1 livrées le surlendemain. Sur le standard, quelques clients trouvent que ça arrive plus tard qu'avant, mais dans le délai. Je persiste à penser que les transporteurs y sont pour beaucoup.",
+      "trigger": {
+        "after_hypotheses": 2
+      },
+      "precision": "précise"
+    }
+  ]
+}

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Direction A — Atlas · Data Arena</title>
+<link rel="stylesheet" href="../../shared/fonts/fonts.css">
+<style>
+/* Direction A — « Atlas » : l'entreprise comme un territoire à cartographier.
+   Papier chaud, encre bleu de Prusse, filets fins, notes en marge, repères de coordonnées. */
+:root{
+  --paper:#F5F2EA; --paper-2:#ECE7DB; --ink:#1B2430; --ink-2:#4A5463; --rule:#CFC6B4;
+  --prussian:#1F4E79; --ochre:#9A5B00; --moss:#3D6B3A; --brick:#A23B2A;
+  --serif:"Source Serif 4", Georgia, serif; --sans:"Inter", system-ui, sans-serif; --mono:"JetBrains Mono", ui-monospace, monospace;
+}
+.dark{ --paper:#14191F; --paper-2:#1C232B; --ink:#E9E4D8; --ink-2:#A9B0B8; --rule:#34404C;
+  --prussian:#8DB8E0; --ochre:#E0A645; --moss:#8CC08A; --brick:#EE8A78; }
+*{box-sizing:border-box} body{margin:0;background:#DAD5CA;font-family:var(--sans);color:var(--ink)}
+.sheet{width:1440px;margin:0 auto;background:var(--paper);padding:56px 72px 80px}
+.mast{display:grid;grid-template-columns:1fr auto;align-items:end;border-bottom:2px solid var(--ink);padding-bottom:16px}
+.mast h1{font-family:var(--serif);font-weight:600;font-size:56px;letter-spacing:-.015em;margin:0;line-height:1}
+.mast .coord{font-family:var(--mono);font-size:13px;color:var(--ink-2);text-align:right;line-height:1.6}
+.lede{font-family:var(--serif);font-size:22px;line-height:1.5;max-width:46em;color:var(--ink-2);margin:20px 0 40px}
+h2.sec{font-family:var(--mono);font-size:13px;text-transform:uppercase;letter-spacing:.12em;color:var(--prussian);margin:56px 0 16px;display:flex;gap:16px;align-items:center}
+h2.sec::after{content:"";flex:1;border-top:1px solid var(--rule)}
+.type{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.type .s{border-top:1px solid var(--rule);padding-top:12px}
+.type .lbl{font-family:var(--mono);font-size:12px;color:var(--ink-2)}
+.pal{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--rule)}
+.pal>div{padding:24px;background:var(--paper);color:var(--ink)}
+.sw{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.sw span{display:block;height:56px;border:1px solid var(--rule)}
+.sw small{font-family:var(--mono);font-size:11px;color:var(--ink-2);display:block;margin-top:4px}
+/* écran de mission */
+.screen{border:1px solid var(--ink);background:var(--paper);display:grid;grid-template-columns:240px 1fr 320px;min-height:640px}
+.side{border-right:1px solid var(--rule);padding:20px;background:var(--paper-2)}
+.side .brand{font-family:var(--serif);font-weight:600;font-size:20px}
+.side nav a{display:flex;justify-content:space-between;padding:8px 0;color:var(--ink);text-decoration:none;border-bottom:1px dotted var(--rule);font-size:15px}
+.side nav a.on{color:var(--prussian);font-weight:600}
+.side nav a span{font-family:var(--mono);font-size:12px;color:var(--ink-2)}
+.main{padding:24px 32px}
+.crumb{font-family:var(--mono);font-size:12px;color:var(--ink-2);letter-spacing:.04em}
+.main h3{font-family:var(--serif);font-size:30px;font-weight:600;margin:6px 0 4px}
+.why{font-size:15px;color:var(--ink-2);max-width:60ch;margin:0 0 18px}
+.editor{border:1px solid var(--rule);background:var(--paper);font-family:var(--mono);font-size:14px;line-height:1.7;padding:12px 16px;counter-reset:l}
+.editor div::before{counter-increment:l;content:counter(l);display:inline-block;width:2em;color:var(--rule)}
+.k{color:var(--prussian);font-weight:600}.f{color:var(--moss)}.n{color:var(--ochre)}
+.bar{display:flex;gap:12px;align-items:center;margin:10px 0 16px;font-size:14px}
+.btn{font:600 14px var(--sans);padding:8px 14px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:2px}
+.btn.g{background:transparent;color:var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{font-family:var(--mono);font-weight:500;font-size:12px;text-align:left;color:var(--ink-2);border-bottom:1px solid var(--ink);padding:6px 8px}
+td{padding:6px 8px;border-bottom:1px solid var(--rule);font-variant-numeric:tabular-nums}
+td.r,th.r{text-align:right}
+.margin{border-left:1px solid var(--rule);padding:24px 20px;font-size:14px}
+.margin h4{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);margin:0 0 8px}
+.note{font-family:var(--serif);font-style:italic;font-size:16px;line-height:1.5;border-left:2px solid var(--ochre);padding-left:12px;margin:0 0 20px}
+.hyp{padding:10px 0;border-bottom:1px dotted var(--rule)}
+.tag{font-family:var(--mono);font-size:11px;padding:2px 6px;border:1px solid currentColor;border-radius:2px}
+/* doc */
+.doc{display:grid;grid-template-columns:200px 680px 1fr;gap:48px;border-top:1px solid var(--rule);padding-top:32px}
+.doc aside{font-family:var(--mono);font-size:12px;color:var(--ink-2);line-height:2}
+.doc article{font-family:var(--serif);font-size:20px;line-height:1.6}
+.doc article h3{font-size:36px;line-height:1.15;margin:0 0 12px;font-weight:600;letter-spacing:-.01em}
+.doc .kicker{font-family:var(--mono);font-size:12px;color:var(--prussian);letter-spacing:.1em;text-transform:uppercase}
+.retenir{font-family:var(--sans);font-size:16px;border:1px solid var(--prussian);padding:16px 20px;margin:20px 0}
+.retenir b{font-family:var(--mono);font-size:12px;color:var(--prussian);letter-spacing:.1em;display:block;margin-bottom:6px}
+.side-note{font-family:var(--sans);font-size:14px;color:var(--ink-2);border-top:1px solid var(--rule);padding-top:8px;margin-top:120px}
+</style>
+</head>
+<body>
+<div class="sheet">
+  <header class="mast">
+    <h1>Atlas</h1>
+    <div class="coord">Direction A · Data Arena<br>« l'entreprise est un territoire »</div>
+  </header>
+  <p class="lede">L'entreprise simulée se lit comme une carte : on la découvre par relevés successifs, on annote en marge, on trace des chemins entre les causes. Papier chaud, encre bleu de Prusse, filets fins, chiffres en chasse fixe — un carnet de terrain plus qu'un tableau de bord.</p>
+
+  <h2 class="sec">01 · Typographie</h2>
+  <div class="type">
+    <div class="s"><div class="lbl">Titres et lecture — Source Serif 4</div><div style="font-family:var(--serif);font-size:44px;font-weight:600;line-height:1.1">Pourquoi les livraisons arrivent-elles en retard ?</div></div>
+    <div class="s"><div class="lbl">Interface — Inter</div><div style="font-size:18px;line-height:1.5">Briefing, objectifs, contraintes. 16 px minimum pour lire, 14 px pour les tableaux denses, jamais en dessous de 12 px.</div></div>
+    <div class="s"><div class="lbl">Données et code — JetBrains Mono</div><div style="font-family:var(--mono);font-size:16px;line-height:1.6">SELECT warehouse_id,<br>&nbsp;&nbsp;avg(on_time) AS otd<br>FROM bi.v_otd_orders;</div></div>
+  </div>
+
+  <h2 class="sec">02 · Palette clair / sombre</h2>
+  <div class="pal">
+    <div><div class="sw"><div><span style="background:var(--paper)"></span><small>papier</small></div><div><span style="background:var(--paper-2)"></span><small>papier 2</small></div><div><span style="background:var(--ink)"></span><small>encre</small></div><div><span style="background:var(--prussian)"></span><small>prusse</small></div><div><span style="background:var(--ochre)"></span><small>ocre</small></div><div><span style="background:var(--moss)"></span><small>mousse</small></div><div><span style="background:var(--brick)"></span><small>brique</small></div></div></div>
+    <div class="dark"><div class="sw"><div><span style="background:var(--paper)"></span><small>papier</small></div><div><span style="background:var(--paper-2)"></span><small>papier 2</small></div><div><span style="background:var(--ink)"></span><small>encre</small></div><div><span style="background:var(--prussian)"></span><small>prusse</small></div><div><span style="background:var(--ochre)"></span><small>ocre</small></div><div><span style="background:var(--moss)"></span><small>mousse</small></div><div><span style="background:var(--brick)"></span><small>brique</small></div></div></div>
+  </div>
+
+  <h2 class="sec">03 · Espace de mission</h2>
+  <div class="screen">
+    <div class="side">
+      <div class="brand">Data Arena</div>
+      <div class="crumb" style="margin:4px 0 20px">Mission · Démonstration</div>
+      <nav>
+        <a href="#">Briefing <span>lu</span></a><a href="#">Messagerie <span>3</span></a><a href="#">Documents <span>6</span></a>
+        <a href="#" class="on">Explorateur SQL <span>12</span></a><a href="#">Journal <span>12</span></a><a href="#">Hypothèses <span>2</span></a><a href="#">Livrable <span>40 %</span></a>
+      </nav>
+    </div>
+    <div class="main">
+      <div class="crumb">MISSION › EXPLORATEUR SQL › REQUÊTE 13</div>
+      <h3>Interroger les données</h3>
+      <p class="why">Vous lisez les systèmes sources tels qu'ils sont, défauts compris. Chaque requête est consignée au journal et peut servir de preuve.</p>
+      <div class="editor"><div><span class="k">SELECT</span> date_trunc(<span class="f">'month'</span>, order_date) <span class="k">AS</span> mois,</div><div>&nbsp;&nbsp;<span class="f">count</span>(*) <span class="k">AS</span> commandes</div><div><span class="k">FROM</span> erp.orders</div><div><span class="k">GROUP BY</span> <span class="n">1</span> <span class="k">ORDER BY</span> <span class="n">1</span>;</div></div>
+      <div class="bar"><button class="btn">Exécuter  Ctrl+Entrée</button><button class="btn g">Sauvegarder</button><span style="color:var(--ink-2);font-family:var(--mono);font-size:13px">17 lignes · 42 ms</span></div>
+      <table><thead><tr><th>mois</th><th class="r">commandes</th><th style="width:40%">tendance</th></tr></thead>
+      <tbody><tr><td>2026-01</td><td class="r">7 912</td><td><svg width="100%" height="10"><rect width="70%" height="8" fill="var(--prussian)"/></svg></td></tr>
+      <tr><td>2026-02</td><td class="r">7 488</td><td><svg width="100%" height="10"><rect width="66%" height="8" fill="var(--prussian)"/></svg></td></tr>
+      <tr><td>2026-03</td><td class="r">8 304</td><td><svg width="100%" height="10"><rect width="74%" height="8" fill="var(--prussian)"/></svg></td></tr>
+      <tr><td>2026-04</td><td class="r">8 120</td><td><svg width="100%" height="10"><rect width="72%" height="8" fill="var(--prussian)"/></svg></td></tr>
+      <tr><td>2026-05</td><td class="r">8 650</td><td><svg width="100%" height="10"><rect width="77%" height="8" fill="var(--prussian)"/></svg></td></tr></tbody></table>
+    </div>
+    <div class="margin">
+      <h4>En marge</h4>
+      <p class="note">« Comparer d'abord à la même période l'an dernier avant de parler de baisse. »</p>
+      <h4>Hypothèses</h4>
+      <div class="hyp"><span class="tag" style="color:var(--ochre)">ouverte</span> Les volumes ont augmenté au printemps.</div>
+      <div class="hyp"><span class="tag" style="color:var(--ink-2)">écartée</span> Effet de la saisonnalité seule.</div>
+      <h4 style="margin-top:20px">Prochaine action</h4>
+      <p>Lire le dictionnaire de <code style="font-family:var(--mono)">erp.orders</code> avant d'agréger.</p>
+    </div>
+  </div>
+
+  <h2 class="sec">04 · Page de documentation</h2>
+  <div class="doc">
+    <aside>06 · ARCHITECTURE<br>Lecture 7 min<br>Niveau : Apprenant<br><br>— Le problème<br>— Pourquoi il existe<br>— La solution<br>— Compromis</aside>
+    <article>
+      <div class="kicker">Chapitre 3</div>
+      <h3>Une entreprise dont on connaît la vérité</h3>
+      <p>Dans une vraie entreprise, on ne sait presque jamais si un diagnostic était juste : les causes se mélangent et personne ne rejoue le passé. Ici, l'entreprise est un modèle causal exécutable : on peut rejouer le futur avec vos décisions.</p>
+      <div class="retenir"><b>À RETENIR</b>Un même moteur produit les données, évalue vos décisions par contrefactuel et alimente le laboratoire.</div>
+      <p>C'est ce qui rend possible un retour fiable sur la qualité d'un raisonnement, et pas seulement sur son résultat.</p>
+    </article>
+    <div class="side-note">Note de marge — un contrefactuel répond à « que se serait-il passé si… », à tirages aléatoires identiques.</div>
+  </div>
+
+  <h2 class="sec">05 · Graphique</h2>
+  <svg viewBox="0 0 1296 300" width="1296" height="300" role="img" aria-label="Taux de livraison à temps mensuel, données de démonstration">
+    <g font-family="JetBrains Mono" font-size="12" fill="var(--ink-2)">
+      <line x1="60" x2="1260" y1="40" y2="40" stroke="var(--rule)"/><text x="10" y="44">95 %</text>
+      <line x1="60" x2="1260" y1="140" y2="140" stroke="var(--rule)"/><text x="10" y="144">90 %</text>
+      <line x1="60" x2="1260" y1="240" y2="240" stroke="var(--ink)"/><text x="10" y="244">85 %</text>
+      <text x="60" y="264">2025-01</text><text x="660" y="264">2025-09</text><text x="1200" y="264">2026-05</text>
+    </g>
+    <line x1="900" x2="900" y1="30" y2="240" stroke="var(--ochre)" stroke-dasharray="3 4"/>
+    <text x="908" y="36" font-family="Inter" font-size="13" fill="var(--ochre)">Pic saisonnier</text>
+    <polyline fill="none" stroke="var(--prussian)" stroke-width="2.5" points="60,60 135,66 210,58 285,70 360,64 435,72 510,68 585,74 660,80 735,78 810,92 885,110 960,104 1035,140 1110,170 1185,196 1260,214"/>
+    <circle cx="1260" cy="214" r="4" fill="var(--prussian)"/><text x="1160" y="232" font-family="Inter" font-size="14" font-weight="600" fill="var(--ink)">86,3 %</text>
+  </svg>
+</div>
+</body>
+</html>

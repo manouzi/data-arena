@@ -1,0 +1,174 @@
+{
+  "id": "optimisation-locale",
+  "order": 3,
+  "title": "Chacun son indicateur",
+  "question": "Quand un site améliore son propre résultat, que devient celui de l'entreprise ?",
+  "concepts": [
+    "optimisation locale",
+    "rendements décroissants",
+    "non-linéarité près de la saturation",
+    "optimum global"
+  ],
+  "duration_min": 12,
+  "model": "ecole",
+  "setup_md": "Volume **15 % au-dessus** du niveau habituel. Chaque responsable de site est évalué sur **l'OTD de son site**. Le responsable de A obtient que trois préparateurs de l'équipe du soir de B soient affectés au soir de A : c'est, de son point de vue, la décision la plus efficace pour atteindre son objectif. L'effectif total ne change pas (20 personnes le soir sur les deux sites), le coût non plus.\n\nL'expérience compare la répartition actuelle (A : 12, B : 8), le transfert de B vers A (A : 15, B : 5) et, pour comparer, le transfert inverse (A : 9, B : 11).",
+  "baseline_label": "Répartition actuelle (A 12, B 8)",
+  "baseline_overrides": {
+    "volume_multiplier": 1.15
+  },
+  "variants": [
+    {
+      "id": "b_vers_a",
+      "label": "Trois personnes de B vers A (A 15, B 5)",
+      "overrides": {
+        "headcount.WH-A.SOIR": 15,
+        "headcount.WH-B.SOIR": 5
+      },
+      "description_md": "Le site A obtient trois préparateurs du soir pris à B."
+    },
+    {
+      "id": "a_vers_b",
+      "label": "Trois personnes de A vers B (A 9, B 11)",
+      "overrides": {
+        "headcount.WH-A.SOIR": 9,
+        "headcount.WH-B.SOIR": 11
+      },
+      "description_md": "Le transfert inverse : B obtient trois préparateurs du soir pris à A."
+    }
+  ],
+  "prediction": {
+    "type": "choice",
+    "prompt_md": "Répartition actuelle : OTD de A {{v:baseline:otd_true.WH-A}}, OTD de B {{v:baseline:otd_true.WH-B}}, OTD global {{v:baseline:otd_true}}. Le site A obtient trois préparateurs du soir pris à B. Son OTD va monter, c'est certain. Et l'**OTD global** ?",
+    "choices": [
+      {
+        "id": "monte",
+        "label": "Il monte : A gagne, B perd autant, et A pèse plus lourd",
+        "when": {
+          "variant": "b_vers_a",
+          "indicator": "otd_true",
+          "min": 0.3
+        },
+        "feedback_md": "L'OTD global a bougé de {{d:b_vers_a:otd_true}}."
+      },
+      {
+        "id": "stable",
+        "label": "Il ne bouge presque pas (moins de 0,3 point) : un transfert ne crée pas de capacité",
+        "when": {
+          "variant": "b_vers_a",
+          "indicator": "otd_true",
+          "min": -0.3,
+          "max": 0.3
+        },
+        "feedback_md": "L'OTD global a bougé de {{d:b_vers_a:otd_true}}."
+      },
+      {
+        "id": "baisse",
+        "label": "Il baisse : B perd plus que A ne gagne",
+        "when": {
+          "variant": "b_vers_a",
+          "indicator": "otd_true",
+          "max": -0.3
+        },
+        "feedback_md": "L'OTD global a bougé de {{d:b_vers_a:otd_true}} : A a gagné {{a:b_vers_a:otd_true.WH-A}}, B a perdu {{a:b_vers_a:otd_true.WH-B}}."
+      }
+    ],
+    "indicators": [
+      {
+        "key": "otd_true",
+        "label": "OTD réel (tous sites)",
+        "unit": "%"
+      },
+      {
+        "key": "otd_true.WH-A",
+        "label": "OTD réel, site A",
+        "unit": "%"
+      },
+      {
+        "key": "otd_true.WH-B",
+        "label": "OTD réel, site B",
+        "unit": "%"
+      },
+      {
+        "key": "backlog_eod.WH-A",
+        "label": "En-cours à minuit, site A",
+        "unit": "lignes"
+      },
+      {
+        "key": "backlog_eod.WH-B",
+        "label": "En-cours à minuit, site B",
+        "unit": "lignes"
+      }
+    ]
+  },
+  "chart": {
+    "primary": "otd_true.WH-B",
+    "secondary": "otd_true",
+    "default_variant": "b_vers_a",
+    "bars": [
+      "otd_true.WH-A",
+      "otd_true.WH-B",
+      "otd_true"
+    ],
+    "annotations": [
+      {
+        "x": "2026-05-04",
+        "label": "B décroche",
+        "variants": [
+          "b_vers_a"
+        ]
+      }
+    ]
+  },
+  "observe_md": "Dans le tableau des situations, comparez l'écart gagné par A et l'écart perdu par B : ils n'ont pas du tout la même taille. Regardez ensuite la courbe de B : la perte se creuse à mesure que l'en-cours s'accumule, et la bande p10–p90 s'élargit (certaines saisons, B décroche franchement). Enfin, le transfert inverse : il dégrade aussi l'OTD global.",
+  "explanation_md": "**Ce qui s'est passé.** Avec trois personnes de plus le soir, A passe de {{v:baseline:otd_true.WH-A}} à {{v:b_vers_a:otd_true.WH-A}} ({{d:b_vers_a:otd_true.WH-A}}) : objectif atteint pour son responsable. B, avec trois personnes de moins, passe de {{v:baseline:otd_true.WH-B}} à {{v:b_vers_a:otd_true.WH-B}} ({{d:b_vers_a:otd_true.WH-B}}), et son en-cours à minuit de {{v:baseline:backlog_eod.WH-B}} à {{v:b_vers_a:backlog_eod.WH-B}}. L'OTD global baisse de {{a:b_vers_a:otd_true}}.\n\n**Pourquoi l'asymétrie.** Deux raisons se combinent. D'abord, trois personnes ne pèsent pas pareil : c'est + 25 % pour l'équipe du soir de A, mais − 37,5 % pour celle de B. Ensuite, la relation entre capacité et retard n'est pas une droite : un site qui a de la marge gagne peu à en recevoir davantage (rendements décroissants), un site poussé vers la saturation perd beaucoup (la non-linéarité de l'expérience « Dix pour cent de trop »). Le pire décile de B tombe à {{p10:b_vers_a:otd_true.WH-B}}. Le transfert inverse coûte aussi au global ({{d:a_vers_b:otd_true}}) : A perd {{a:a_vers_b:otd_true.WH-A}} quand B gagne {{a:a_vers_b:otd_true.WH-B}}. La répartition de départ était proche du meilleur équilibre pour ce volume.\n\n**Pourquoi la décision semblait bonne.** Chaque responsable voit sa propre courbe, et seulement elle. L'indicateur par site est juste ; c'est son **usage comme objectif séparé** qui pousse à des décisions qui déplacent le retard au lieu de le réduire. L'information qui manque est la pente de la courbe de l'autre site.\n\n**Diagramme causal.** Objectif local de A → (+) pression pour obtenir des ressources → (+) capacité de A, (−) capacité de B. Capacité de A → (−) retards de A, faiblement (A a de la marge). Capacité de B → (−) retards de B, fortement (B est proche de la saturation). Retards globaux = retards de A + retards de B.",
+  "model_limits_md": "Le transfert est instantané et sans coût, les personnes sont interchangeables et aussi productives d'un site à l'autre : en réalité, un déplacement prend du temps et désorganise. Le volume de chaque site est fixé par la géographie des clients ; aucune commande ne se reporte de B vers A. L'équilibre optimal dépend du volume : à charge plus faible, les transferts auraient peu d'effet dans un sens comme dans l'autre. Une simulation n'est pas une prévision.",
+  "transfer_question_md": "Dans votre organisation, quel indicateur est suivi service par service alors que le résultat qui compte est commun (délai de bout en bout, satisfaction client, coût total) ? Qui arbitre quand un service demande des moyens à un autre, et avec quelle information sur la pente de chacun ?",
+  "seeds": [
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120
+  ],
+  "expected": [
+    {
+      "indicator": "otd_true.WH-A",
+      "variant": "b_vers_a",
+      "direction": "up",
+      "min_abs": 0.8
+    },
+    {
+      "indicator": "otd_true.WH-B",
+      "variant": "b_vers_a",
+      "direction": "down",
+      "min_abs": 3
+    },
+    {
+      "indicator": "otd_true",
+      "variant": "b_vers_a",
+      "direction": "down",
+      "min_abs": 1
+    },
+    {
+      "indicator": "otd_true",
+      "variant": "a_vers_b",
+      "direction": "down",
+      "min_abs": 0.2
+    }
+  ]
+}

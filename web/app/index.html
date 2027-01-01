@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data Arena</title>
+<meta name="color-scheme" content="light dark">
+<script>
+  // Thème appliqué avant le premier rendu (évite le flash). Partagé avec le portail : clé da.theme.
+  (function () {
+    var t = localStorage.getItem("da.theme") || "auto";
+    var dark = t === "dark" || (t === "auto" && matchMedia("(prefers-color-scheme: dark)").matches);
+    document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+  })();
+</script>
+<link rel="stylesheet" href="../shared/tokens.css">
+<link rel="stylesheet" href="../shared/base.css">
+<link rel="stylesheet" href="../shared/components.css">
+<link rel="stylesheet" href="./app.css">
+<script type="importmap">
+{ "imports": { "preact": "./vendor/preact.mjs", "preact/hooks": "./vendor/hooks.mjs", "htm": "./vendor/htm.mjs" } }
+</script>
+<script type="module" src="./js/main.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Aller au contenu</a>
+<div id="app">
+  <noscript><p style="padding:2rem">Data Arena a besoin de JavaScript pour fonctionner.</p></noscript>
+</div>
+</body>
+</html>

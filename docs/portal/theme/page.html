@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+<meta name="color-scheme" content="light dark">
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem("da.theme") || "auto";
+      var dark = t === "dark" || (t === "auto" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+      document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+      document.documentElement.setAttribute("data-level", localStorage.getItem("da.level") || "apprenant");
+    } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+  })();
+</script>
+<link rel="stylesheet" href="{{pre}}assets/shared/tokens.css">
+<link rel="stylesheet" href="{{pre}}assets/shared/base.css">
+<link rel="stylesheet" href="{{pre}}assets/shared/components.css">
+<link rel="stylesheet" href="{{pre}}assets/portal.css">
+</head>
+<body {{body_attrs}} data-root="{{pre}}">
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<header class="masthead">
+  <a class="masthead__brand" href="{{pre}}index.html"><span class="brand__mark" aria-hidden="true"></span>Data Arena <span class="masthead__sub">portail</span></a>
+  <div class="masthead__search" role="search">
+    <label class="visually-hidden" for="q">Rechercher dans le portail</label>
+    <input id="q" class="input" type="search" placeholder="Rechercher…  ( / )" autocomplete="off" aria-controls="search-results" aria-expanded="false">
+    <div id="search-results" class="search-results" role="listbox" hidden></div>
+  </div>
+  <nav class="masthead__links" aria-label="Outils">
+    <a href="{{pre}}glossaire.html">Glossaire</a>
+    <a href="{{pre}}evolutions.html">Évolutions</a>
+    <a href="{{pre}}../../">Application</a>
+    <button class="theme-toggle" type="button" aria-label="Basculer le thème clair / sombre"><span class="theme-toggle__l">Clair</span><span class="theme-toggle__d">Sombre</span></button>
+  </nav>
+  <button class="masthead__menu btn btn--ghost" type="button" aria-expanded="false" aria-controls="spaces-nav">Espaces</button>
+</header>
+<div class="layout">
+  <nav class="spaces-nav" id="spaces-nav" aria-label="Espaces du portail"><ol>{{nav}}</ol></nav>
+  <main id="contenu" tabindex="-1">{{main}}</main>
+  <aside class="layout__aside">{{aside}}</aside>
+</div>
+<footer class="colophon"><p>Data Arena · portail local, hors ligne · construit le {{build_date}} · données entièrement fictives</p></footer>
+<script src="{{pre}}assets/glossary-data.js"></script>
+<script src="{{pre}}assets/search-index.js"></script>
+<script src="{{pre}}assets/portal.js"></script>
+{{scripts}}
+</body>
+</html>

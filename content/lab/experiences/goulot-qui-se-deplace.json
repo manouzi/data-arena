@@ -1,0 +1,204 @@
+{
+  "id": "goulot-qui-se-deplace",
+  "order": 2,
+  "title": "Le goulot qui se déplace",
+  "question": "Que se passe-t-il quand on ajoute des ressources là où ça bloque ?",
+  "concepts": [
+    "goulot d'étranglement",
+    "théorie des contraintes",
+    "plafond",
+    "effets indirects"
+  ],
+  "duration_min": 12,
+  "model": "ecole",
+  "setup_md": "Pleine saison : le volume est **25 % au-dessus** du niveau habituel. Sur le site A, l'équipe du soir travaille au-delà de sa capacité nominale (heures supplémentaires comprises) et l'en-cours s'accumule : en moyenne {{v:baseline:backlog_eod.WH-A}} à minuit, contre {{v:baseline:backlog_eod.WH-B}} à B. C'est elle que tout le monde désigne comme le problème. La direction décide de **renforcer l'équipe du soir de A de six personnes** (de 12 à 18).\n\nL'expérience compare trois situations sur six mois, à conditions identiques : la situation de départ, le renfort de A, puis le renfort de A **et** de l'équipe du soir de B (de 8 à 12). Une quatrième situation sert de repère : le même entrepôt avec très peu de commandes (volume × 0,6), pour voir ce que vaut l'OTD quand la préparation n'est plus du tout une contrainte.",
+  "baseline_label": "Saison haute, sans renfort",
+  "baseline_overrides": {
+    "volume_multiplier": 1.25
+  },
+  "variants": [
+    {
+      "id": "renfort_a",
+      "label": "Renfort du soir à A (+ 6)",
+      "overrides": {
+        "headcount.WH-A.SOIR": 18
+      },
+      "description_md": "L'équipe du soir de A passe de 12 à 18 personnes."
+    },
+    {
+      "id": "renfort_a_b",
+      "label": "Renfort du soir à A (+ 6) et à B (+ 4)",
+      "overrides": {
+        "headcount.WH-A.SOIR": 18,
+        "headcount.WH-B.SOIR": 12
+      },
+      "description_md": "Les deux équipes du soir sont renforcées : A de 12 à 18, B de 8 à 12."
+    },
+    {
+      "id": "plafond",
+      "label": "Repère : très peu de commandes (× 0,6)",
+      "overrides": {
+        "volume_multiplier": 0.6
+      },
+      "description_md": "Même entrepôt, volume ramené à 60 % du niveau habituel : la préparation n'est plus une contrainte."
+    }
+  ],
+  "prediction": {
+    "type": "choice",
+    "prompt_md": "En saison haute, sans renfort, l'OTD réel moyen vaut **{{v:baseline:otd_true}}**. Site A : {{v:baseline:otd_true.WH-A}} ; site B : {{v:baseline:otd_true.WH-B}}. On renforce **seulement l'équipe du soir de A** (+ 6 personnes, + 50 %). De combien l'OTD **global** va-t-il monter ?",
+    "choices": [
+      {
+        "id": "peu",
+        "label": "De moins de 1,5 point",
+        "when": {
+          "variant": "renfort_a",
+          "indicator": "otd_true",
+          "max": 1.5
+        },
+        "feedback_md": "Le renfort de A a fait monter l'OTD global de {{a:renfort_a:otd_true}}."
+      },
+      {
+        "id": "moyen",
+        "label": "De 1,5 à 5 points",
+        "when": {
+          "variant": "renfort_a",
+          "indicator": "otd_true",
+          "min": 1.5,
+          "max": 5
+        },
+        "feedback_md": "Le renfort de A a fait monter l'OTD global de {{a:renfort_a:otd_true}}. Mais regardez où se concentrent maintenant les retards."
+      },
+      {
+        "id": "beaucoup",
+        "label": "De plus de 5 points",
+        "when": {
+          "variant": "renfort_a",
+          "indicator": "otd_true",
+          "min": 5
+        },
+        "feedback_md": "Le renfort de A a fait monter l'OTD global de {{a:renfort_a:otd_true}}."
+      }
+    ],
+    "indicators": [
+      {
+        "key": "otd_true",
+        "label": "OTD réel (tous sites)",
+        "unit": "%"
+      },
+      {
+        "key": "otd_true.WH-A",
+        "label": "OTD réel, site A",
+        "unit": "%"
+      },
+      {
+        "key": "otd_true.WH-B",
+        "label": "OTD réel, site B",
+        "unit": "%"
+      },
+      {
+        "key": "backlog_eod.WH-A",
+        "label": "En-cours à minuit, site A",
+        "unit": "lignes"
+      },
+      {
+        "key": "backlog_eod.WH-B",
+        "label": "En-cours à minuit, site B",
+        "unit": "lignes"
+      },
+      {
+        "key": "utilization.WH-A.MATIN",
+        "label": "Utilisation de l'équipe du matin, site A",
+        "unit": "ratio"
+      }
+    ]
+  },
+  "chart": {
+    "primary": "otd_true",
+    "secondary": "otd_true.WH-B",
+    "default_variant": "renfort_a",
+    "bars": [
+      "otd_true.WH-A",
+      "otd_true.WH-B",
+      "otd_true"
+    ],
+    "annotations": [
+      {
+        "x": "2026-05-04",
+        "label": "semaine difficile : le renfort amortit",
+        "variants": [
+          "renfort_a",
+          "renfort_a_b"
+        ]
+      }
+    ],
+    "highlight_min": [
+      "otd_true.WH-A",
+      "otd_true.WH-B"
+    ]
+  },
+  "observe_md": "Regardez d'abord le tableau des situations : dans chaque ligne, le site le plus en retard est signalé. Après le renfort de A, le site A passe en tête, le site B **ne bouge pas du tout**, et c'est désormais lui qui concentre les retards. Après le renfort des deux sites, l'OTD global se rapproche du repère « très peu de commandes » : ce qui reste de retard ne vient plus de la préparation. Dans la courbe, regardez aussi la bande : sans renfort, certaines saisons décrochent au printemps.",
+  "explanation_md": "**Premier déplacement : de A vers B.** Renforcer le soir de A fait passer ce site de {{v:baseline:otd_true.WH-A}} à {{v:renfort_a:otd_true.WH-A}}, et l'OTD global de {{v:baseline:otd_true}} à {{v:renfort_a:otd_true}}. Le site B reste exactement à {{v:renfort_a:otd_true.WH-B}} : il n'a rien reçu. Avant le renfort, les deux sites avaient un OTD médian voisin, mais c'est A dont l'en-cours se voyait ; après, B devient le site le plus en retard.\n\n**Le gain le plus important ne se voit pas dans la médiane.** Sans renfort, une saison sur dix finit sous {{p10:baseline:otd_true}} d'OTD global, parce que le site A s'effondre certaines saisons ; avec le renfort, le pire décile remonte à {{p10:renfort_a:otd_true}}. Le renfort achète surtout de la **robustesse** : il éloigne A du coude de saturation.\n\n**Un effet indirect à l'intérieur de A.** L'équipe du matin de A, qui n'a pas été renforcée, voit son utilisation passer de {{v:baseline:utilization.WH-A.MATIN}} à {{v:renfort_a:utilization.WH-A.MATIN}} : le soir finit son travail, et le matin ne commence plus la journée avec le reliquat de la veille.\n\n**Second déplacement : hors de l'entrepôt.** Avec les deux renforts, l'OTD global atteint {{v:renfort_a_b:otd_true}}. Le repère « très peu de commandes » plafonne à {{v:plafond:otd_true}} : il reste un peu à gagner côté préparation, mais les derniers points de retard viennent du transport (délais d'acheminement variables, tentatives de livraison manquées). Aucun renfort d'entrepôt ne les fera disparaître.\n\n**Diagramme causal.** Capacité du soir de A → (−) en-cours de A → (+) retards de A. Les retards globaux sont la somme des retards de A, de B et du transport : quand le premier terme diminue, le suivant devient le plus gros. C'est l'idée centrale de la théorie des contraintes (Goldratt, *The Goal*, 1984) : le débit d'un système est fixé par sa contrainte la plus serrée, et soulager celle-ci en révèle une autre.",
+  "model_limits_md": "Dans le modèle, les deux sites sont indépendants : aucune commande ne bascule de A vers B quand A est saturé, alors qu'un vrai réseau rééquilibrerait une partie des flux. Le transport n'a pas de capacité finie : le plafond qu'il impose vient seulement de la variabilité des délais et des échecs de livraison. Le coût du renfort (six salaires) n'est pas mis en regard d'un gain financier, car les clients du modèle ne partent pas quand ils sont livrés en retard. Une simulation n'est pas une prévision.",
+  "transfer_question_md": "Pensez à un projet où l'on a « mis du monde » sur l'étape la plus visible (le développement, la saisie, la production). Quelle étape est devenue la suivante à bloquer : la recette, la validation, la livraison, le client lui-même ? Qui l'avait anticipé ?",
+  "seeds": [
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120
+  ],
+  "expected": [
+    {
+      "indicator": "otd_true.WH-A",
+      "variant": "renfort_a",
+      "direction": "up",
+      "min_abs": 2
+    },
+    {
+      "indicator": "otd_true.WH-B",
+      "variant": "renfort_a",
+      "direction": "flat",
+      "max_abs": 0.05
+    },
+    {
+      "indicator": "otd_true",
+      "variant": "renfort_a",
+      "direction": "up",
+      "min_abs": 1.5
+    },
+    {
+      "indicator": "otd_true.WH-B",
+      "variant": "renfort_a_b",
+      "direction": "up",
+      "min_abs": 1.5
+    },
+    {
+      "indicator": "utilization.WH-A.MATIN",
+      "variant": "renfort_a",
+      "direction": "down",
+      "min_abs": 0.05
+    },
+    {
+      "indicator": "otd_true",
+      "variant": "renfort_a",
+      "direction": "up",
+      "min_abs": 3,
+      "stat": "p10"
+    }
+  ]
+}

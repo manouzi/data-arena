@@ -1,0 +1,332 @@
+{
+  "id": "orvane-otd",
+  "world": "orvane",
+  "title": "Treize points de moins",
+  "subtitle": "Pourquoi Orvane ne livre plus à l'heure, et que faire d'ici l'été",
+  "sector": "Logistique",
+  "difficulty": 3,
+  "duration_estimate_min": 300,
+  "duration_note": "Entre 3 et 6 heures, à répartir sur plusieurs séances. Votre journal d'investigation, vos hypothèses et vos notes sont conservés d'une séance à l'autre.",
+  "role": "Consultant data indépendant, missionné par le directeur général",
+  "today": "2026-06-03",
+  "deadline": "2026-06-15",
+  "skills": [
+    "business",
+    "sql",
+    "data_quality",
+    "kpi",
+    "investigation",
+    "root_cause",
+    "systems",
+    "decision",
+    "communication"
+  ],
+  "technologies": [
+    "SQL (DuckDB)",
+    "Fonctions de fenêtrage",
+    "Agrégations et segmentation",
+    "Lecture de vues SQL"
+  ],
+  "prerequisites": [
+    "Savoir écrire une requête SELECT avec jointures, GROUP BY et filtres de dates",
+    "Avoir lu la page « Comment fonctionne une entreprise logistique » (recommandé)",
+    "Avoir lu la page « Construire un KPI » (recommandé)"
+  ],
+  "briefing_md": "**De** : Bastien Morand, directeur général\n**À** : vous\n**Date** : mercredi 3 juin 2026, 8 h 12\n**Objet** : Taux de livraison — j'ai besoin de comprendre avant le 15\n\nBonjour,\n\nMerci d'avoir accepté si vite. Je vais être direct.\n\nEn 2025, nous livrions à l'heure plus de 93 commandes sur 100 en dehors du pic de fin d'année. Le tableau de bord de mai, publié hier, affiche à peu près **80 %**. Treize points en quatre mois. Deux grands comptes ont demandé une revue de service, les pénalités ont triplé, et je présente ce chiffre au conseil à la fin du mois.\n\nTout le monde a une explication. Le commercial accuse les transporteurs. Les opérations accusent le commercial et veulent des intérimaires partout. Les achats disent que les transporteurs respectent leurs contrats. J'entends aussi que le nouveau responsable de Saint-Aubrac a désorganisé son site. Chacun a peut-être un peu raison, et je ne peux pas tout financer.\n\nCe que j'attends de vous, pour le **comité de direction du lundi 15 juin** :\n\n1. **Est-ce que le chiffre est juste ?** Je veux savoir ce que mesure vraiment notre indicateur et ce qu'il vaut réellement.\n2. **Qu'est-ce qui s'est passé ?** Les causes, où elles agissent, depuis quand, et combien chacune pèse. Je préfère trois causes bien chiffrées à dix impressions.\n3. **Qu'est-ce que je fais ?** Des décisions applicables dès juin. J'ai obtenu une enveloppe supplémentaire de **45 000 € par mois** au maximum, pas un euro de plus. Je veux savoir ce que chaque décision coûte et ce qu'elle rapporte d'ici la fin de l'été.\n4. **Une page pour le comité.** Pas plus de 300 mots. Mes directeurs liront chaque phrase pour savoir si on les met en cause : soyez précis et juste.\n\nVous avez accès en lecture aux extractions de nos systèmes (ERP, entrepôts, transport, RH, tableau de bord), à nos documents internes, et vous pouvez interroger les personnes de l'équipe. Elles sont prévenues. Elles vous diront ce qu'elles pensent ; à vous de faire la part des choses.\n\nBastien Morand",
+  "objectives": [
+    {
+      "id": "O1",
+      "text": "Vérifier le calcul de l'indicateur officiel de livraison à temps, en expliciter la définition et proposer une définition corrigée si nécessaire, avec sa valeur pour mai 2026."
+    },
+    {
+      "id": "O2",
+      "text": "Identifier les causes de la baisse entre janvier et mai 2026 : catégorie, périmètre (entrepôt, transporteur, région, segment, niveau de service), mois de début et impact estimé en points."
+    },
+    {
+      "id": "O3",
+      "text": "Écarter, preuves à l'appui, les explications qui ne tiennent pas."
+    },
+    {
+      "id": "O4",
+      "text": "Recommander un ensemble de décisions applicables en juin, dans l'enveloppe budgétaire, et en expliquer les effets attendus et les compromis."
+    },
+    {
+      "id": "O5",
+      "text": "Rédiger un mémo de 300 mots au plus pour le comité de direction."
+    }
+  ],
+  "constraints": [
+    {
+      "id": "K1",
+      "text": "Enveloppe supplémentaire de 45 000 € par mois au maximum pour l'ensemble des décisions (coûts directs et marge perdue compris)."
+    },
+    {
+      "id": "K2",
+      "text": "Comité de direction le lundi 15 juin 2026 : les décisions sont évaluées sur juin, juillet et août 2026."
+    },
+    {
+      "id": "K3",
+      "text": "Accès en lecture seule aux données. Les extractions couvrent du 1er janvier 2025 au 31 mai 2026."
+    },
+    {
+      "id": "K4",
+      "text": "Les interlocuteurs ont leur propre point de vue. Une affirmation n'est pas une preuve."
+    },
+    {
+      "id": "K5",
+      "text": "Les indices sont disponibles mais leur utilisation est tracée et apparaît dans l'évaluation."
+    }
+  ],
+  "deliverable": {
+    "format": "Formulaire structuré, soumis une seule fois par tentative. Vous pouvez enregistrer un brouillon et vérifier chaque jalon avant de soumettre.",
+    "sections": [
+      {
+        "id": "kpi",
+        "title": "1. L'indicateur",
+        "prompt_md": "Reconstituez la valeur officielle de mai 2026 à partir des données. Décrivez la définition que vous jugez correcte (numérateur, dénominateur, date de livraison retenue, mois de rattachement, traitement des commandes non livrées) et donnez sa valeur pour mai 2026. Identifiez votre définition par un identifiant court.",
+        "fields": [
+          "definition_id",
+          "definition_md",
+          "official_value_check",
+          "corrected_value",
+          "month"
+        ]
+      },
+      {
+        "id": "causes",
+        "title": "2. Les causes",
+        "prompt_md": "Pour chaque cause retenue : catégorie (dans la liste), périmètre le plus précis que vos données justifient, mois de début, impact estimé en points sur mai 2026 selon **votre** définition, niveau de confiance, preuves et requêtes associées. La somme des impacts n'a pas à être exactement égale à la baisse totale, mais expliquez l'écart.",
+        "fields": [
+          "category",
+          "scope",
+          "start_month",
+          "impact_pts",
+          "confidence",
+          "evidence_md",
+          "query_ids"
+        ]
+      },
+      {
+        "id": "rejected",
+        "title": "3. Les pistes écartées",
+        "prompt_md": "Les explications plausibles que vous avez vérifiées et écartées, avec la raison.",
+        "fields": [
+          "category",
+          "scope",
+          "reason_md"
+        ]
+      },
+      {
+        "id": "decisions",
+        "title": "4. Les décisions",
+        "prompt_md": "Choisissez un ensemble de décisions dans la liste. Justifiez : quelle cause chacune traite, quel effet vous en attendez, quel compromis elle implique, et comment elle tient dans l'enveloppe. Vos décisions seront rejouées dans le simulateur sur juin, juillet et août 2026.",
+        "fields": [
+          "selected",
+          "justification_md"
+        ]
+      },
+      {
+        "id": "memo",
+        "title": "5. Le mémo au comité",
+        "prompt_md": "300 mots au plus. Le constat, les causes et leur poids, ce qu'il faut décider, ce que cela coûte, ce qu'on ne sait pas encore.",
+        "fields": [
+          "memo_md"
+        ]
+      },
+      {
+        "id": "self_assessment",
+        "title": "6. Votre auto-évaluation",
+        "prompt_md": "Après soumission, évaluez votre mémo selon la grille proposée, en vous appuyant sur les exemples fournis.",
+        "fields": [
+          "self_assessment"
+        ]
+      }
+    ]
+  },
+  "milestones": [
+    {
+      "id": "M1",
+      "title": "Indicateur vérifié",
+      "summary": "Vous avez reconstitué la valeur officielle de mai 2026 à partir des tables sources et explicité ce que mesure la vue officielle.",
+      "checks": "Votre valeur officielle recalculée est comparée à celle du tableau de bord.",
+      "deliverable_section": "kpi"
+    },
+    {
+      "id": "M2",
+      "title": "Baisse localisée",
+      "summary": "Vous savez où la baisse se concentre : par quels entrepôts, transporteurs, régions, segments ou niveaux de service elle passe.",
+      "checks": "Vos causes déclarées sont examinées sur leur périmètre uniquement (sans catégorie ni impact) : le message indique combien de périmètres correspondent à une zone de dégradation réelle.",
+      "deliverable_section": "causes"
+    },
+    {
+      "id": "M3",
+      "title": "Causes expliquées",
+      "summary": "Chaque cause a une catégorie, une date de début et un impact chiffré.",
+      "checks": "Le message indique combien de causes sont reconnues et si vos impacts sont dans le bon ordre de grandeur, sans dire lesquelles.",
+      "deliverable_section": "causes"
+    },
+    {
+      "id": "M4",
+      "title": "Décisions préparées",
+      "summary": "Votre ensemble de décisions tient dans l'enveloppe et chaque décision est reliée à une cause.",
+      "checks": "Contrôle du budget et de la présence d'une justification par décision. Le résultat simulé n'est révélé qu'après soumission.",
+      "deliverable_section": "decisions"
+    },
+    {
+      "id": "M5",
+      "title": "Mémo prêt",
+      "summary": "Le mémo respecte la longueur et contient les éléments attendus par un comité.",
+      "checks": "Contrôle de longueur et de présence des rubriques (constat, causes chiffrées, décisions, coût, incertitudes). Le fond reste à votre jugement.",
+      "deliverable_section": "memo"
+    }
+  ],
+  "cause_categories": [
+    {
+      "id": "capacite_preparation",
+      "label": "Capacité de préparation (effectifs, horaires, équipes)"
+    },
+    {
+      "id": "regles_ordonnancement",
+      "label": "Règles de priorité et d'ordonnancement en entrepôt"
+    },
+    {
+      "id": "absenteisme_rh",
+      "label": "Absentéisme et ressources humaines"
+    },
+    {
+      "id": "management_site",
+      "label": "Organisation ou management d'un site"
+    },
+    {
+      "id": "mix_demande",
+      "label": "Composition de la demande (clients, segments, niveaux de service)"
+    },
+    {
+      "id": "promesse_commerciale",
+      "label": "Promesse de délai et conditions commerciales"
+    },
+    {
+      "id": "volume_saisonnalite",
+      "label": "Volume global et saisonnalité"
+    },
+    {
+      "id": "transporteur",
+      "label": "Performance d'un transporteur"
+    },
+    {
+      "id": "geographie_acces",
+      "label": "Accessibilité d'une zone de livraison"
+    },
+    {
+      "id": "evenement_externe",
+      "label": "Événement externe ponctuel (météo, route, grève)"
+    },
+    {
+      "id": "incident_si",
+      "label": "Incident ou évolution d'un système d'information"
+    },
+    {
+      "id": "mesure_donnees",
+      "label": "Qualité des données ou calcul de l'indicateur"
+    },
+    {
+      "id": "stock_approvisionnement",
+      "label": "Disponibilité du stock et approvisionnement"
+    },
+    {
+      "id": "retours_qualite",
+      "label": "Retours et qualité des produits"
+    }
+  ],
+  "decision_options": [
+    {
+      "id": "D1",
+      "label": "Renforcer l'équipe du soir de Ferlac",
+      "description": "Recruter six préparateurs permanents affectés à l'équipe du soir de WH-NOR. Opérationnels après environ deux semaines de recrutement et de formation.",
+      "cost_hint": "≈ 14 000 € par mois"
+    },
+    {
+      "id": "D2",
+      "label": "Avancer l'heure limite de l'offre EXPRESS à 15 h",
+      "description": "Les commandes EXPRESS doivent être reçues avant 15 h au lieu de 17 h. Certains grands comptes utiliseront moins l'offre.",
+      "cost_hint": "≈ 10 000 € de marge perdue par mois"
+    },
+    {
+      "id": "D3",
+      "label": "Ajouter un enlèvement transporteur à 21 h à Ferlac",
+      "description": "Négocier un départ supplémentaire à 21 h avec les transporteurs desservant WH-NOR.",
+      "cost_hint": "≈ 11 500 € par mois"
+    },
+    {
+      "id": "D4",
+      "label": "Revenir à Celer Fret pour les Hautes-Terres",
+      "description": "Réaffecter les envois vers REG-HTR au transporteur utilisé jusqu'en février 2026.",
+      "cost_hint": "≈ 20 000 € par mois (perte de l'économie réalisée)"
+    },
+    {
+      "id": "D5",
+      "label": "Changer la règle de priorité en entrepôt : date promise la plus proche",
+      "description": "Remplacer la règle « niveau de service d'abord » par un ordonnancement sur la date promise la plus proche, tous niveaux confondus.",
+      "cost_hint": "≈ 0 € (paramétrage)"
+    },
+    {
+      "id": "D6",
+      "label": "Corriger le calcul de l'indicateur et les flux de suivi",
+      "description": "Revoir la définition de l'indicateur de direction et ajouter des contrôles de qualité sur les flux de suivi des transporteurs.",
+      "cost_hint": "≈ 1 000 € (une fois)"
+    },
+    {
+      "id": "D7",
+      "label": "Renégocier le contrat Brume Transports",
+      "description": "Ajouter au contrat un engagement sur la régularité des délais (90e centile) et des pénalités associées. Effet attendu après une période de mise en place.",
+      "cost_hint": "≈ 4 000 € par mois"
+    },
+    {
+      "id": "D8",
+      "label": "Intérimaires dans les quatre entrepôts",
+      "description": "Renfort d'intérimaires équivalent à environ +10 % de capacité de préparation sur chaque site, matin et soir.",
+      "cost_hint": "≈ 66 000 € par mois"
+    },
+    {
+      "id": "D9",
+      "label": "Suspendre l'offre EXPRESS",
+      "description": "Suspendre l'offre « Engagement J+1 » jusqu'à nouvel ordre. Tous les flux reviennent au niveau STANDARD.",
+      "cost_hint": "≈ 42 000 € de marge perdue par mois, plus un risque commercial"
+    },
+    {
+      "id": "D10",
+      "label": "Transférer des grands comptes de Ferlac vers Morvel",
+      "description": "Déplacer la préparation d'une partie des grands comptes de WH-NOR vers WH-EST.",
+      "cost_hint": "≈ 22 000 € par mois, variable (transfert de stock, transport inter-sites)"
+    }
+  ],
+  "budget_envelope_eur_month": 45000,
+  "budget_note": "Les coûts indiqués sont des estimations de la finance (médianes). Le simulateur calcule le coût réel de votre combinaison sur juin-août : coûts directs et marge perdue ; les économies de pénalités et d'heures supplémentaires sont affichées à part.",
+  "interlocutors": [
+    "bastien-morand",
+    "claire-vasseur",
+    "hugo-lemaire",
+    "nadia-ferhat",
+    "julien-baret",
+    "sofia-almeida",
+    "marc-dupuis"
+  ],
+  "documents": "all",
+  "unlock": {
+    "system_view_level_1": {
+      "after_queries": 8
+    },
+    "system_view_level_2": "after_submit",
+    "hints": {
+      "available_from": "start",
+      "cost_note": "Chaque indice utilisé est visible dans l'évaluation. Les indices de niveau 3 réduisent le crédit de la cause concernée."
+    },
+    "debrief": "after_submit",
+    "decision_options": {
+      "after_hypotheses": 3,
+      "or_after_milestone": "M2",
+      "note": "Les options de décision sont visibles une fois que vous avez formulé trois hypothèses ou localisé la baisse : leur libellé ne doit pas orienter l'enquête."
+    }
+  },
+  "evaluation_summary_md": "Votre livrable est évalué en deux parties.\n\n- **Vérifié automatiquement (`auto`)** : recalcul de l'indicateur, causes appariées à la vérité de la simulation (catégorie, périmètre, date, ordre de grandeur de l'impact), pistes écartées à juste titre, résultat de vos décisions rejouées dans le simulateur sur juin-août 2026 comparé à « ne rien faire » et au budget.\n- **Jugement humain guidé (`self`)** : qualité du mémo et du raisonnement, selon une grille de critères observables, avec un exemple de bon et de mauvais mémo.\n\nPlusieurs approches sont acceptées : définitions de l'indicateur différentes si elles sont explicitées, périmètres plus ou moins précis, combinaisons de décisions différentes."
+}

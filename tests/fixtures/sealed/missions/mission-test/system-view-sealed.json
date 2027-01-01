@@ -1,0 +1,2 @@
+{"nodes": [{"id": "n-boucle", "label": "Boucle CANARI-VUE2", "kind": "process", "level": 2, "summary": "…"}],
+ "edges": [{"from": "n-boucle", "to": "n-prep", "label": "CANARI-VUE2", "kind": "causal", "level": 2}]}

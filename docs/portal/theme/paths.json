@@ -1,0 +1,38 @@
+[
+ {
+  "title": "Découvrir en dix minutes",
+  "audience": "Directeur",
+  "level": "directeur",
+  "intro": "L'essentiel : ce qu'est Data Arena, à quoi il sert, ce qu'on peut y faire aujourd'hui.",
+  "pages": [
+   "01-commencer/bienvenue",
+   "02-carte/carte-systeme"
+  ]
+ },
+ {
+  "title": "Comprendre comment c'est construit",
+  "audience": "Architecte",
+  "level": "architecte",
+  "intro": "Le moteur causal, la vérité scellée, l'API, l'interface et leurs compromis.",
+  "pages": [
+   "06-architecture/vue-ensemble",
+   "06-architecture/moteur-simulation",
+   "06-architecture/api",
+   "06-architecture/design-system",
+   "08-decisions/index-decisions"
+  ]
+ },
+ {
+  "title": "Apprendre en jouant",
+  "audience": "Apprenant",
+  "level": "apprenant",
+  "intro": "Préparer sa première mission et tirer le meilleur des corrigés.",
+  "pages": [
+   "01-commencer/bienvenue",
+   "03-entreprises/orvane",
+   "05-data-analysis/indicateurs",
+   "07-systemique/introduction",
+   "10-laboratoire/premiere-experience"
+  ]
+ }
+]

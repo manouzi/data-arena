@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Direction C — Revue · Data Arena</title>
+<link rel="stylesheet" href="../../shared/fonts/fonts.css">
+<style>
+/* Direction C — « Revue » : un magazine d'enquête. Contraste maximal, très grands titres,
+   mise en page asymétrique, aplats de couleur pleine (vermillon) pour structurer, chiffres héros. */
+:root{ --w:#FFFFFF; --k:#0A0A0A; --g:#5E5E5E; --l:#E4E1DC; --v:#D23A12; --v-soft:#FBE7DF; --blue:#1740C9;
+  --disp:"Newsreader", Georgia, serif; --ui:"Space Grotesk", system-ui, sans-serif; --mono:"JetBrains Mono", monospace; }
+.night{ --w:#0B0B0C; --k:#F3F1EC; --g:#A3A09A; --l:#2B2A28; --v:#FF6A3D; --v-soft:#3A1A10; --blue:#8EA6FF; }
+*{box-sizing:border-box} body{margin:0;background:#BDBAB5;font-family:var(--ui)}
+.sheet{width:1440px;margin:0 auto;background:var(--w);color:var(--k)}
+.cover{display:grid;grid-template-columns:7fr 5fr;min-height:520px}
+.cover .l{padding:56px 64px}
+.cover .r{background:var(--v);color:#fff;padding:56px 48px;display:flex;flex-direction:column;justify-content:space-between}
+.issue{font-family:var(--mono);font-size:13px;letter-spacing:.1em;text-transform:uppercase}
+.cover h1{font-family:var(--disp);font-weight:500;font-size:132px;line-height:.9;letter-spacing:-.035em;margin:40px 0 24px}
+.cover p{font-size:21px;line-height:1.45;max-width:30em;color:var(--g)}
+.big{font-family:var(--disp);font-size:160px;line-height:.85;letter-spacing:-.04em}
+.cover .r p{color:#fff;opacity:.92;font-size:18px}
+.band{padding:48px 64px;border-top:1px solid var(--k)}
+.band h2{font-family:var(--ui);font-size:14px;letter-spacing:.14em;text-transform:uppercase;margin:0 0 24px;font-weight:600}
+.cols{display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
+.sp4{grid-column:span 4}.sp5{grid-column:span 5}.sp7{grid-column:span 7}.sp8{grid-column:span 8}.sp6{grid-column:span 6}.sp3{grid-column:span 3}
+.pal{display:grid;grid-template-columns:1fr 1fr}
+.pal>div{padding:28px;background:var(--w);color:var(--k);display:flex;gap:0}
+.pal span{flex:1;height:80px;display:flex;align-items:flex-end;padding:6px;font:11px var(--mono)}
+/* écran */
+.ws{border:2px solid var(--k);display:grid;grid-template-columns:1fr 1fr;min-height:600px}
+.ws .brief{padding:36px;border-right:2px solid var(--k)}
+.ws .brief h3{font-family:var(--disp);font-size:54px;line-height:.98;letter-spacing:-.02em;margin:12px 0 20px;font-weight:500}
+.ws .brief .q{font-family:var(--disp);font-style:italic;font-size:24px;line-height:1.35;border-top:2px solid var(--v);padding-top:16px;margin-top:24px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
+.chip{font:600 13px var(--ui);padding:6px 12px;border-radius:999px;background:var(--k);color:var(--w)}
+.chip.o{background:transparent;color:var(--k);border:1.5px solid var(--k)}
+.ws .sql{padding:0;display:grid;grid-template-rows:auto auto 1fr}
+.ws .sql .tabs{display:flex;border-bottom:2px solid var(--k)}
+.ws .sql .tabs div{padding:14px 20px;font-weight:600;font-size:15px;border-right:1px solid var(--l)}
+.ws .sql .tabs div.on{background:var(--v);color:#fff}
+.code{font-family:var(--mono);font-size:15px;line-height:1.7;padding:20px 24px;background:var(--v-soft)}
+.code b{color:var(--v)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{text-align:left;padding:10px 24px;border-bottom:2px solid var(--k);font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+td{padding:10px 24px;border-bottom:1px solid var(--l);font-variant-numeric:tabular-nums}
+.r{text-align:right}
+/* doc */
+.doc h3{font-family:var(--disp);font-size:72px;line-height:.95;letter-spacing:-.03em;margin:0;font-weight:500}
+.doc .dek{font-size:22px;line-height:1.45;color:var(--g);margin-top:20px}
+.doc .body{font-family:var(--disp);font-size:21px;line-height:1.6;columns:2;column-gap:40px}
+.doc .body p:first-child::first-letter{font-size:84px;float:left;line-height:.8;padding:6px 8px 0 0;color:var(--v)}
+.pull{font-family:var(--disp);font-size:34px;line-height:1.15;border-left:6px solid var(--v);padding-left:20px}
+</style>
+</head>
+<body>
+<div class="sheet">
+  <section class="cover">
+    <div class="l">
+      <div class="issue">Direction C · Data Arena · Numéro 01</div>
+      <h1>La Revue</h1>
+      <p>Chaque mission est un dossier d'enquête que l'on feuillette : très grands titres, chiffres héros, aplats de couleur franche pour séparer les temps du récit. Une expérience éditoriale d'abord, un outil ensuite.</p>
+    </div>
+    <div class="r">
+      <div class="issue">Le chiffre du mois</div>
+      <div><div class="big">−4,1</div><p>points de taux de livraison à temps en cinq mois (données de démonstration). Pourquoi ?</p></div>
+    </div>
+  </section>
+
+  <section class="band">
+    <h2>Typographie</h2>
+    <div class="cols">
+      <div class="sp7"><div style="font-family:var(--disp);font-size:80px;line-height:.95;letter-spacing:-.03em">Ce que les données ne disent pas d'elles-mêmes</div><div style="font:12px var(--mono);color:var(--g);margin-top:8px">Newsreader 500, 80/76</div></div>
+      <div class="sp5"><p style="font-size:19px;line-height:1.5;margin-top:0">Space Grotesk pour l'interface : géométrique, un peu d'aspérité, lisible à 15 px. Les données passent en JetBrains Mono.</p><div style="font:16px/1.7 var(--mono)">WH-NOR · 12 408 · 0,913</div></div>
+    </div>
+  </section>
+
+  <section class="band" style="padding:0;border-top:2px solid var(--k)">
+    <div class="pal">
+      <div><span style="background:var(--w);border:1px solid var(--l)">blanc</span><span style="background:var(--k);color:var(--w)">noir</span><span style="background:var(--v);color:#fff">vermillon</span><span style="background:var(--v-soft)">vermillon pâle</span><span style="background:var(--blue);color:#fff">bleu</span><span style="background:var(--l)">filet</span></div>
+      <div class="night"><span style="background:var(--w);border:1px solid var(--l);color:var(--k)">fond</span><span style="background:var(--k);color:var(--w)">texte</span><span style="background:var(--v);color:#111">vermillon</span><span style="background:var(--v-soft);color:var(--k)">pâle</span><span style="background:var(--blue);color:#111">bleu</span><span style="background:var(--l);color:var(--k)">filet</span></div>
+    </div>
+  </section>
+
+  <section class="band">
+    <h2>Espace de mission</h2>
+    <div class="ws">
+      <div class="brief">
+        <div class="issue" style="color:var(--v)">Dossier · Démonstration</div>
+        <h3>Les livraisons arrivent-elles vraiment en retard ?</h3>
+        <div class="chips"><span class="chip">Briefing</span><span class="chip o">Messagerie · 3</span><span class="chip o">Documents · 6</span><span class="chip o">Hypothèses · 2</span></div>
+        <p style="font-size:17px;line-height:1.55;color:var(--g)">La direction voit l'indicateur baisser depuis plusieurs mois. Elle attend un diagnostic chiffré et une recommandation dans l'enveloppe budgétaire.</p>
+        <div class="q">« Je veux savoir sur quoi agir, pas un rapport de cinquante pages. » — la directrice des opérations</div>
+      </div>
+      <div class="sql">
+        <div class="tabs"><div class="on">SQL</div><div>Journal</div><div>Livrable</div></div>
+        <div class="code"><b>SELECT</b> date_trunc('month', order_date) <b>AS</b> mois,<br>&nbsp;&nbsp;count(*) <b>AS</b> commandes<br><b>FROM</b> erp.orders <b>GROUP BY</b> 1 <b>ORDER BY</b> 1;</div>
+        <table><thead><tr><th>Mois</th><th class="r">Commandes</th></tr></thead><tbody><tr><td>2026-01</td><td class="r">7 912</td></tr><tr><td>2026-02</td><td class="r">7 488</td></tr><tr><td>2026-03</td><td class="r">8 304</td></tr><tr><td>2026-04</td><td class="r">8 120</td></tr><tr><td>2026-05</td><td class="r">8 650</td></tr></tbody></table>
+      </div>
+    </div>
+  </section>
+
+  <section class="band doc">
+    <h2>Documentation</h2>
+    <div class="cols">
+      <div class="sp5"><h3>Une entreprise dont on connaît la vérité</h3><p class="dek">Pourquoi Data Arena simule au lieu de raconter.</p><div class="pull" style="margin-top:40px">Rejouer le futur avec vos décisions, à tirages identiques.</div></div>
+      <div class="sp7 body"><p>Dans une vraie entreprise, on ne sait presque jamais si un diagnostic était juste : les causes se mélangent, les données mentent un peu, et personne ne rejoue le passé.</p><p>Ici, l'entreprise est un modèle causal exécutable. Le même moteur produit l'historique, évalue vos décisions par contrefactuel et alimente le laboratoire. C'est ce qui rend possible un retour fiable sur la qualité d'un raisonnement.</p></div>
+    </div>
+  </section>
+
+  <section class="band">
+    <h2>Graphique</h2>
+    <svg viewBox="0 0 1312 320" width="1312" height="320" role="img" aria-label="Graphique de démonstration">
+      <rect x="880" y="20" width="420" height="260" fill="var(--v-soft)"/>
+      <text x="896" y="48" font-family="Space Grotesk" font-weight="600" font-size="15" fill="var(--v)">Les cinq derniers mois</text>
+      <g font-family="JetBrains Mono" font-size="13" fill="var(--g)"><text x="0" y="64">95 %</text><text x="0" y="164">90 %</text><text x="0" y="264">85 %</text></g>
+      <line x1="60" x2="1300" y1="280" y2="280" stroke="var(--k)" stroke-width="2"/>
+      <polyline fill="none" stroke="var(--k)" stroke-width="4" points="60,80 137,86 215,78 292,90 370,84 447,92 525,88 602,94 680,100 757,98 835,112 912,130 990,124 1067,160 1145,190 1222,216 1300,234"/>
+      <circle cx="1300" cy="234" r="8" fill="var(--v)"/>
+    </svg>
+  </section>
+</div>
+</body>
+</html>

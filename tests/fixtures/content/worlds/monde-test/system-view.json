@@ -1,0 +1,9 @@
+{"nodes": [
+  {"id": "n-cmd", "label": "Commandes", "kind": "flow", "level": 0, "summary": "Flux de commandes", "inputs": [], "outputs": ["n-prep"], "depends_on": [], "if_changed": "…"},
+  {"id": "n-prep", "label": "Préparation", "kind": "process", "level": 0, "summary": "Préparation en entrepôt", "inputs": ["n-cmd"], "outputs": [], "depends_on": [], "if_changed": "…"},
+  {"id": "n-effectifs", "label": "Effectifs", "kind": "stock", "level": 1, "summary": "NIVEAU1-VISIBLE", "inputs": [], "outputs": ["n-prep"], "depends_on": [], "if_changed": "…"}
+ ],
+ "edges": [
+  {"from": "n-cmd", "to": "n-prep", "label": "alimente", "kind": "material", "level": 0},
+  {"from": "n-effectifs", "to": "n-prep", "label": "capacité", "kind": "causal", "polarity": "+", "level": 1}
+ ]}

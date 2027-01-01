@@ -1,0 +1,201 @@
+<!--meta {"title":"Le moteur de simulation","space":"04-data-engineering","order":20,"summary":"Pourquoi les données de Data Arena sont produites par un moteur causal, comment il fonctionne (stocks, flux, files d'attente, nombres aléatoires communs) et ce qu'il ne sait pas faire.","owner":"agent1","updated":"2027-01-01","tags":["simulation","causalité","files d'attente","contrefactuel","reproductibilité","DuckDB"],"levels":true} -->
+
+<section data-level="directeur">
+  <h2>En une minute</h2>
+  <p>Les chiffres que vous analysez dans Data Arena ne sont pas tirés au hasard ligne par ligne : ils sont
+  <strong>fabriqués par une petite entreprise simulée</strong>. Des clients passent des commandes, des équipes les
+  préparent, des transporteurs les livrent, des logiciels enregistrent ce qu'ils voient. Les tableaux de bord
+  sont le reflet de ce fonctionnement, avec ses imperfections.</p>
+
+  <h3>Le problème</h3>
+  <p>Pour apprendre à expliquer un indicateur qui se dégrade, il faut des données où <em>il existe une vraie
+  explication</em>, connue de quelqu'un, et où les décisions ont des conséquences mesurables. Des données
+  réelles posent des problèmes de confidentialité et n'offrent jamais la réponse ; des données aléatoires
+  n'ont pas de causes.</p>
+
+  <h3>À quoi sert le moteur</h3>
+  <ul>
+    <li>Produire des systèmes sources crédibles (ventes, entrepôt, transport, ressources humaines).</li>
+    <li>Savoir, pour chaque écart, <strong>ce qui l'a réellement causé</strong> et dans quelle proportion.</li>
+    <li>Répondre à « et si ? » : rejouer le même monde avec une décision différente et comparer.</li>
+  </ul>
+
+  <h3>Ce qu'il faut retenir</h3>
+  <ul>
+    <li>Un monde simulé est un <strong>modèle</strong>, pas la réalité : il est utile parce qu'il est cohérent
+    et vérifiable, pas parce qu'il est exhaustif.</li>
+    <li>La même graine redonne exactement les mêmes données : un résultat peut être rejoué et contrôlé.</li>
+    <li>Près de la saturation, un petit surcroît de charge fait exploser les délais. C'est une propriété des
+    files d'attente, pas une bizarrerie des données.</li>
+  </ul>
+
+  <h3>Ailleurs</h3>
+  <p>La même démarche sert à dimensionner un centre d'appels, un service d'urgences ou un guichet : on simule
+  avant d'embaucher, d'investir ou de changer une règle.</p>
+</section>
+
+<section data-level="apprenant">
+  <h2>Comment le moteur fabrique vos données</h2>
+
+  <h3>Pourquoi ce problème existe</h3>
+  <p>Une analyse de données n'a de valeur que si l'on peut <strong>vérifier</strong> qu'elle a trouvé la bonne
+  cause. Dans une vraie entreprise, personne ne connaît la vérité avec certitude. Le moteur inverse la
+  situation : la vérité est connue (et scellée), vos conclusions peuvent donc être comparées à elle.</p>
+
+  <h3>Un moteur causal plutôt qu'un générateur de lignes</h3>
+  <p>Un générateur classique tire chaque colonne d'une distribution : « 93 % de livraisons à l'heure ». Le
+  taux est alors une <em>entrée</em>. Dans un moteur causal, le taux est une <em>sortie</em> : il résulte de
+  l'arrivée des commandes, du nombre de préparateurs présents, des horaires d'enlèvement et du transit.
+  Changer une de ces causes change l'indicateur, et seulement à travers ces mécanismes.</p>
+
+  <h3>Stocks et flux</h3>
+  <p>Tout le monde simulé se décrit avec deux notions de <dfn data-term="dynamique des systèmes">dynamique des
+  systèmes</dfn> :</p>
+  <ul>
+    <li>un <dfn data-term="stock (système)">stock</dfn> est une quantité qui s'accumule : articles en rayon,
+    lignes en attente de préparation, colis en transit ;</li>
+    <li>un <dfn data-term="flux">flux</dfn> remplit ou vide un stock : commandes qui arrivent, lignes préparées
+    par heure, colis remis au transporteur.</li>
+  </ul>
+  <p>Un stock ne change que par ses flux : l'en-cours de préparation de ce soir est celui de ce matin, plus les
+  lignes arrivées, moins les lignes préparées. Cette comptabilité est vérifiée par les tests du moteur.</p>
+
+  <h3>L'entrepôt école</h3>
+  <p>Le scénario <code>ecole</code>, utilisé par le laboratoire, ne contient <strong>aucune cause cachée</strong> :
+  deux entrepôts (A et B), deux équipes (matin 6 h–14 h, soir 14 h–22 h), deux transporteurs, deux zones de
+  livraison. On y fait varier un seul curseur, le volume de commandes, et on mesure l'attente moyenne avant
+  préparation à l'entrepôt A (six mois simulés, graine de référence) :</p>
+  <table>
+    <thead><tr><th>Volume</th><th>Utilisation des préparateurs</th><th>Attente moyenne d'une ligne</th></tr></thead>
+    <tbody>
+      <tr><td>× 0,8</td><td>56 %</td><td>2,4 h</td></tr>
+      <tr><td>× 1,0</td><td>69 %</td><td>3,2 h</td></tr>
+      <tr><td>× 1,2</td><td>86 %</td><td>6,7 h</td></tr>
+      <tr><td>× 1,3</td><td>94 %</td><td>11,9 h</td></tr>
+      <tr><td>× 1,4</td><td>98 %</td><td>51,7 h</td></tr>
+    </tbody>
+  </table>
+  <p>Entre × 0,8 et × 1,0, un quart de charge en plus ajoute moins d'une heure d'attente. Entre × 1,3 et × 1,4,
+  8 % de charge en plus multiplie l'attente par quatre : c'est la <dfn data-term="non-linéarité près de la saturation">non-linéarité près de la saturation</dfn>.</p>
+
+  <h3>Files d'attente : pourquoi l'attente explose</h3>
+  <p>Quand l'utilisation ρ approche 1, la moindre irrégularité (un pic d'arrivées, une absence) crée un retard
+  que la capacité restante met très longtemps à résorber. Dans les modèles simples, l'attente moyenne croît comme
+  ρ / (1 − ρ) : elle double entre 80 % et 89 %, puis double encore entre 89 % et 94 %. Le moteur n'impose pas
+  cette formule ; elle émerge de la simulation heure par heure.</p>
+  <p>La <dfn data-term="loi de Little">loi de Little</dfn> relie trois grandeurs mesurables : en-cours moyen =
+  débit × délai moyen. Sur l'entrepôt école, l'en-cours mesuré et le produit débit × délai concordent à 1 à 7 %
+  près tant que le système n'est pas saturé. C'est un test de plausibilité du moteur, et un outil de tous les
+  jours : si deux des trois grandeurs sont connues, la troisième l'est aussi.</p>
+
+  <h3>« Et si ? » : les contrefactuels</h3>
+  <p>Un <dfn data-term="contrefactuel">contrefactuel</dfn> répond à la question « que se serait-il passé si… ».
+  Le moteur rejoue le monde en changeant un levier (une équipe plus nombreuse, une règle de priorité) et compare.
+  Pour que la comparaison soit juste, il utilise des <dfn data-term="nombres aléatoires communs">nombres aléatoires
+  communs</dfn> : le même client passe la même commande à la même heure dans les deux versions, seul le levier
+  diffère. Sans cela, l'écart mesuré mélangerait l'effet de la décision et le hasard.</p>
+
+  <h3>Reproductibilité</h3>
+  <p>Même profil, même scénario, même graine, mêmes leviers : mêmes données, à l'octet logique près. Une
+  <dfn data-term="empreinte">empreinte</dfn> (hachage des tableaux triés) le vérifie automatiquement.</p>
+
+  <h3>Que se passerait-il sans moteur ?</h3>
+  <p>Sans moteur causal, il n'y aurait ni vraie cause à découvrir, ni décision évaluable : les missions se
+  réduiraient à des devinettes sur des chiffres arbitraires.</p>
+
+  <h3>À retenir</h3>
+  <ul>
+    <li>Un indicateur est la sortie d'un système de stocks et de flux.</li>
+    <li>Près de la saturation, les délais réagissent de façon très non linéaire à la charge.</li>
+    <li>Comparer deux scénarios exige les mêmes tirages aléatoires.</li>
+  </ul>
+</section>
+
+<section data-level="architecte">
+  <h2>Architecture du moteur</h2>
+
+  <h3>Place dans le système</h3>
+  <p>Le module Python <code>arena.sim</code> est en amont de tout le reste. Il écrit une base DuckDB par profil
+  (schémas <code>erp</code>, <code>wms</code>, <code>tms</code>, <code>hr</code>, <code>ref</code>, <code>bi</code>,
+  chaque table et chaque colonne commentée), un <code>manifest.json</code> (version du moteur, empreinte, temps,
+  volumes) et une vérité scellée que seule la correction lit. Le laboratoire appelle le mode <code>series</code>,
+  qui renvoie des agrégats journaliers et mensuels sans écrire de tables.</p>
+
+  <h3>Chaîne d'exécution</h3>
+  <ol>
+    <li><strong>Tirages en amont</strong> : un générateur <code>numpy</code> par (graine, famille, jour) —
+    arrivées, attributs de commande, lignes, transport, retours, défauts, RH. Les commandes sont tirées au volume
+    maximal puis amincies (processus de Poisson non homogène par amincissement).</li>
+    <li><strong>Commandes</strong> : profils horaires, hebdomadaires et saisonniers, jours fériés fictifs, pas de
+    livraison le dimanche ; date promise en jours ouvrés.</li>
+    <li><strong>Stocks</strong> : politique (s, S) adaptative par article et entrepôt ; une rupture retarde la
+    libération de la commande (courbes cumulées offre/demande).</li>
+    <li><strong>Effectifs</strong> : planifiés, intérimaires, présents ; absences tirées par poste.</li>
+    <li><strong>File de préparation</strong> : modèle fluide par classes (date promise × rang), capacité horaire =
+    présents × productivité, heures supplémentaires bornées ; l'heure de fin de chaque commande est retrouvée par
+    <code>searchsorted</code> sur les courbes cumulées servies.</li>
+    <li><strong>Transport</strong> : enlèvements à heures fixes, transit lognormal paramétré par (p50, p90),
+    exceptions, échecs et nouvelles tentatives.</li>
+    <li><strong>Mesure</strong> : événements de suivi tels que les systèmes les enregistrent (horodatages UTC),
+    défauts modérés (valeurs manquantes, casse hétérogène, fuseaux mélangés), censure à la date d'observation.</li>
+  </ol>
+  <p>La boucle jour × heure de la file reste en Python (environ 1 s pour 17 mois au profil demo) ; tout le reste
+  est vectorisé. L'écriture DuckDB passe par des tableaux <code>numpy</code> enregistrés directement, sans
+  intermédiaire ligne à ligne.</p>
+
+  <h3>Profils et mesures réelles</h3>
+  <p>Les profils changent l'échelle du volume, pas la structure : <code>demo</code> 0,15, <code>normal</code> 1,0,
+  <code>avance</code> 3,0. Les effectifs affichés restent réels ; la productivité est multipliée par l'échelle pour
+  que l'utilisation ne dépende pas du profil. Mesures au profil demo sur la station : simulation complète 1,3 s,
+  écriture DuckDB 4,9 s pour 43 Mio, mode <code>series</code> de six mois 0,16 s sur l'entrepôt école.</p>
+
+  <h3>Attribution</h3>
+  <p>Quand plusieurs mécanismes interagissent, « la part de chacun » n'a pas de sens unique. Le moteur utilise la
+  <dfn data-term="valeur de Shapley">valeur de Shapley</dfn> : moyenne de l'effet marginal d'un mécanisme sur tous
+  les ordres d'entrée possibles (2ⁿ simulations aux mêmes tirages). Propriété testée : la somme des contributions
+  est exactement l'écart entre le scénario et le monde sans ces mécanismes. Une décomposition séquentielle est
+  donnée à côté : elle attribue toute l'interaction au dernier entré, ce qui illustre pourquoi la convention doit
+  être annoncée.</p>
+
+  <h3>Évaluation des décisions</h3>
+  <p>Chaque ensemble de décisions est rejoué sur 20 graines et comparé, <strong>graine par graine</strong>, à
+  « ne rien faire » (<dfn data-term="comparaison appariée">comparaison appariée</dfn>). On publie la médiane et
+  l'intervalle p10–p90 : une décision n'est pas « +2 points », elle est « entre +1,5 et +2,6 points dans 80 % des
+  mondes possibles ».</p>
+
+  <h3>Pourquoi cette approche, et les alternatives</h3>
+  <ul>
+    <li><strong>Simulation à événements discrets</strong> (chaque colis, chaque préparateur) : plus fine, mais dix à
+    cent fois plus lente ; incompatible avec un laboratoire interactif et des centaines de contrefactuels.</li>
+    <li><strong>Générateur statistique</strong> (copules, modèles génératifs) : reproduit des distributions, pas des
+    causes ; impossible d'en tirer un contrefactuel crédible.</li>
+    <li><strong>Modèle fluide heure par heure</strong> (choix retenu) : assez fin pour les files d'attente, les heures
+    d'enlèvement et la saturation, assez rapide pour être rejoué des milliers de fois.</li>
+  </ul>
+
+  <h3>Compromis</h3>
+  <ul>
+    <li>Rapidité contre finesse : pas de tournées de préparation ni de compétences individuelles.</li>
+    <li>Réalisme contre lisibilité : des défauts de données modérés, jamais au point de masquer les mécanismes.</li>
+    <li>Évaluation au profil demo : bruit plus fort, compensé par plusieurs graines et des intervalles.</li>
+  </ul>
+
+  <h3>Limites</h3>
+  <ul>
+    <li>Pas de réaction des clients au retard, pas de capacité finie des transporteurs.</li>
+    <li>Un entrepôt durablement saturé accumule un arriéré sans rejet de commandes.</li>
+    <li>Les paramètres sont calibrés sur des ordres de grandeur plausibles, pas sur une entreprise réelle.</li>
+  </ul>
+
+  <h3>Améliorations possibles</h3>
+  <ul>
+    <li>Réécrire la boucle de la file en code compilé pour les gros profils.</li>
+    <li>Attrition endogène des clients et capacité des transporteurs.</li>
+    <li>Évaluation des décisions au profil normal en tâche de fond.</li>
+  </ul>
+
+  <h3>Application ailleurs</h3>
+  <p>Même architecture pour un centre d'appels (appels, agents, temps de traitement), un hôpital (patients, lits,
+  durée de séjour) ou une usine (ordres de fabrication, machines, pannes) : tirages communs en amont, stocks et flux,
+  mesure séparée de la physique, vérité calculée par contrefactuel.</p>
+</section>

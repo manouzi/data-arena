@@ -1,0 +1,36 @@
+<!--meta {"title":"Bienvenue dans Data Arena","space":"01-commencer","order":10,"summary":"Ce que vous trouverez ici, comment lire ce portail, et par où commencer selon le temps dont vous disposez.","owner":"agent4","updated":"2027-01-01","tags":["prise en main","niveaux de lecture"],"levels":true} -->
+<section data-level="directeur">
+  <p class="lead">Data Arena simule des entreprises dont on connaît la vérité. Vous y menez des enquêtes data réalistes, et la plateforme vous dit ce que votre raisonnement a trouvé, manqué ou affirmé à tort.</p>
+  <ul>
+    <li><strong>Pour jouer</strong> : ouvrez l'application, lisez le briefing de la mission, enquêtez en SQL, remettez un livrable.</li>
+    <li><strong>Pour comprendre</strong> : ce portail explique chaque composant, à trois profondeurs au choix.</li>
+    
+  </ul>
+</section>
+
+<section data-level="apprenant">
+  <p class="lead">Ce portail est un livre que l'on peut lire dans le désordre. Chaque page existe en plusieurs <dfn data-term="niveau de lecture">niveaux de lecture</dfn> : choisissez le vôtre en haut de page, il est mémorisé d'une page à l'autre.</p>
+  <h2>Comment lire une page</h2>
+  <p>Les termes soulignés en pointillés ont une définition : survolez-les, ou placez le focus dessus au clavier. La table des matières à droite suit votre lecture. En bas de page, les pages liées prolongent l'idée dans un autre espace.</p>
+  <div class="callout callout-retenir"><p>Trois profondeurs : <b>Directeur</b> pour décider en deux minutes, <b>Apprenant</b> pour comprendre avec des exemples, <b>Architecte</b> pour les mécanismes et les compromis.</p></div>
+  <h2>Par où commencer</h2>
+  <ol>
+    
+    <li>Ouvrez l'application et lisez le briefing de la première mission, sans chercher à tout comprendre.</li>
+    <li>Revenez ici quand une question se pose : la recherche (touche <kbd>/</kbd>) trouve les pages et les définitions.</li>
+  </ol>
+  <div class="callout callout-exercice"><p>Avant d'ouvrir la première mission, écrivez en une phrase ce que vous pensez être la cause la plus probable d'une baisse de qualité de service dans une entreprise logistique. Vous comparerez cette intuition à ce que vos données diront.</p></div>
+</section>
+
+<section data-level="architecte">
+  <p class="lead">Le portail est un site statique produit par <code>docs/portal/build.py</code> (Python standard) à partir de fragments HTML. Il s'ouvre aussi bien servi par l'application qu'en double-cliquant sur un fichier.</p>
+  <h2>Ce qui rend le portail lisible hors ligne</h2>
+  <ul>
+    <li>Aucune ressource réseau : polices sous licence libre et scripts copiés dans <code>site/assets</code>.</li>
+    <li>Scripts classiques plutôt que modules ES : les navigateurs refusent les modules chargés depuis <code>file://</code>.</li>
+    <li>Index de recherche et glossaire publiés en fichiers <code>.js</code> (variables globales) plutôt qu'en JSON lu par <code>fetch</code>, pour la même raison.</li>
+  </ul>
+  <h2>Contrat d'une page</h2>
+  <p>Chaque source commence par une méta JSON (titre, espace, ordre, résumé, propriétaire, date, notions). Les sections <code>data-level</code> sont facultatives : une page sans section « directeur » reçoit automatiquement un encadré « En deux minutes » tiré de son résumé. Le temps de lecture est calculé par niveau (220 mots par minute).</p>
+  <div class="callout callout-attention"><p>Une page du portail ne doit jamais révéler une cause cachée de mission : le constructeur ne le vérifie pas, c'est une responsabilité de chaque auteur.</p></div>
+</section>

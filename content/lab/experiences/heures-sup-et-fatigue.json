@@ -1,0 +1,189 @@
+{
+  "id": "heures-sup-et-fatigue",
+  "order": 5,
+  "title": "Les heures supplémentaires, sur six mois",
+  "question": "Une décision efficace les premières semaines l'est-elle encore quelques mois plus tard ?",
+  "concepts": [
+    "délai",
+    "boucle de renforcement",
+    "boucle d'équilibrage",
+    "transitoire",
+    "stock"
+  ],
+  "duration_min": 15,
+  "model": "ecole",
+  "setup_md": "Saison chargée : le volume est **20 % au-dessus** du niveau habituel pendant six mois. Sur le site A, aucune heure supplémentaire n'est autorisée jusqu'ici. Pour résorber l'en-cours, la direction autorise **jusqu'à deux heures supplémentaires par soir** pour l'équipe du soir (14 h–22 h, prolongée jusqu'à minuit au plus).\n\nL'expérience compare trois situations à conditions identiques : sans heures supplémentaires ; avec ; et avec heures supplémentaires **dans un monde où la fatigue n'aurait aucun effet sur l'absentéisme**. Cette troisième situation n'existe pas en vrai : c'est une expérience de pensée, que seul un modèle permet, pour isoler le mécanisme.",
+  "baseline_label": "Sans heures supplémentaires",
+  "baseline_overrides": {
+    "volume_multiplier": 1.2,
+    "ot_max_hours": 0
+  },
+  "variants": [
+    {
+      "id": "hs",
+      "label": "Heures supplémentaires autorisées (2 h/soir)",
+      "overrides": {
+        "ot_max_hours": 2
+      },
+      "description_md": "L'équipe du soir de A peut prolonger de deux heures."
+    },
+    {
+      "id": "hs_sans_fatigue",
+      "label": "Idem, si la fatigue n'avait aucun effet",
+      "overrides": {
+        "ot_max_hours": 2,
+        "fatigue_gain": 0
+      },
+      "description_md": "Expérience de pensée : mêmes heures supplémentaires, mais la fatigue accumulée ne fait pas monter l'absentéisme."
+    }
+  ],
+  "prediction": {
+    "type": "choice",
+    "prompt_md": "Le premier mois, autoriser les heures supplémentaires réduit l'en-cours du site A de {{a:hs:backlog_eod.WH-A:m1}} en moyenne. Sur les **mois 4 à 6**, que reste-t-il de l'effet sur l'**OTD du site A** ?",
+    "choices": [
+      {
+        "id": "maintenu",
+        "label": "Il se maintient : plus de capacité, c'est plus de commandes à l'heure (gain de plus de 0,5 point)",
+        "when": {
+          "variant": "hs",
+          "indicator": "otd_true.WH-A",
+          "window": "m4-6",
+          "min": 0.5
+        },
+        "feedback_md": "Sur les mois 4 à 6, l'effet sur l'OTD de A est de {{d:hs:otd_true.WH-A:m4-6}}."
+      },
+      {
+        "id": "evapore",
+        "label": "Il s'évapore : moins de 0,5 point dans un sens ou dans l'autre",
+        "when": {
+          "variant": "hs",
+          "indicator": "otd_true.WH-A",
+          "window": "m4-6",
+          "min": -0.5,
+          "max": 0.5
+        },
+        "feedback_md": "Sur les mois 4 à 6, l'effet sur l'OTD de A n'est plus que de {{d:hs:otd_true.WH-A:m4-6}}, contre {{d:hs:otd_true.WH-A:m1}} le premier mois."
+      },
+      {
+        "id": "inverse",
+        "label": "Il s'inverse : les heures supplémentaires finissent par dégrader l'OTD (plus de 0,5 point)",
+        "when": {
+          "variant": "hs",
+          "indicator": "otd_true.WH-A",
+          "window": "m4-6",
+          "max": -0.5
+        },
+        "feedback_md": "Sur les mois 4 à 6, l'effet sur l'OTD de A est de {{d:hs:otd_true.WH-A:m4-6}}."
+      }
+    ],
+    "indicators": [
+      {
+        "key": "backlog_eod.WH-A",
+        "label": "En-cours à minuit, site A",
+        "unit": "lignes"
+      },
+      {
+        "key": "absenteeism_rate.WH-A.SOIR",
+        "label": "Taux d'absence, équipe du soir de A",
+        "unit": "%"
+      },
+      {
+        "key": "otd_true.WH-A",
+        "label": "OTD réel, site A",
+        "unit": "%"
+      },
+      {
+        "key": "overtime_hours.WH-A",
+        "label": "Heures supplémentaires, site A",
+        "unit": "h/mois",
+        "chart": false
+      }
+    ]
+  },
+  "chart": {
+    "primary": "absenteeism_rate.WH-A.SOIR",
+    "secondary": "backlog_eod.WH-A",
+    "default_variant": "hs",
+    "annotate_lag_days": 18,
+    "annotations": [
+      {
+        "x": "2026-01-05",
+        "label": "janvier : les heures sup. résorbent l'en-cours",
+        "variants": [
+          "hs",
+          "hs_sans_fatigue"
+        ]
+      },
+      {
+        "x": "2026-02-09",
+        "label": "≈ 5 semaines après : les absences décollent",
+        "variants": [
+          "hs"
+        ]
+      }
+    ]
+  },
+  "observe_md": "Suivez deux courbes dans le temps. L'**en-cours** de A : l'écart entre « sans » et « avec » heures supplémentaires est net en janvier, puis se réduit. L'**absentéisme** du soir : identique pendant plusieurs semaines, puis il décolle. Le décalage entre la décision et la réaction est le point clé. Comparez enfin avec la troisième courbe, sans effet de la fatigue : l'écart initial, lui, se maintient et même se creuse.",
+  "explanation_md": "**Ce qui s'est passé.** Le premier mois, les heures supplémentaires réduisent l'en-cours de A de {{a:hs:backlog_eod.WH-A:m1}} et font gagner {{d:hs:otd_true.WH-A:m1}} d'OTD. Sur les mois 4 à 6, l'absentéisme du soir est passé de {{v:baseline:absenteeism_rate.WH-A.SOIR:m4-6}} à {{v:hs:absenteeism_rate.WH-A.SOIR:m4-6}}, l'écart d'en-cours n'est plus que de {{d:hs:backlog_eod.WH-A:m4-6}} et l'effet sur l'OTD de {{d:hs:otd_true.WH-A:m4-6}}. Les heures supplémentaires continuent d'être payées : {{v:hs:overtime_hours.WH-A}} en moyenne.\n\n**Le mécanisme.** La fatigue est un **stock** : elle se remplit avec la charge (heures supplémentaires, utilisation au-delà de 95 %) et se vide lentement. L'absentéisme réagit à ce stock avec un **délai**. Tant que la fatigue monte, rien ne se voit ; quand les absences arrivent, la capacité présente baisse, ce qui rappelle des heures supplémentaires, qui entretiennent la fatigue. Sans l'effet de la fatigue, l'écart d'en-cours atteint {{d:hs_sans_fatigue:backlog_eod.WH-A:m4-6}} sur les mois 4 à 6 et l'OTD gagne {{d:hs_sans_fatigue:otd_true.WH-A:m4-6}} : c'est bien la boucle, et non les heures supplémentaires en elles-mêmes, qui mange le bénéfice.\n\n**Deux boucles en compétition.** La décision crée une **boucle d'équilibrage** voulue (en-cours élevé → heures supplémentaires → en-cours résorbé) et active une **boucle de renforcement** non voulue (heures supplémentaires → fatigue → absences → capacité réduite → en-cours → heures supplémentaires). La première agit tout de suite ; la seconde agit avec plusieurs semaines de retard. Juger la décision au premier bilan mensuel, c'est ne voir que la première.\n\n**Diagramme causal.** En-cours → (+) heures supplémentaires → (−) en-cours [équilibrage, rapide]. Heures supplémentaires → (+) fatigue → (+) absences [délai ≈ 18 jours] → (−) présents → (+) en-cours → (+) heures supplémentaires [renforcement, lent].",
+  "model_limits_md": "La boucle de fatigue est une **hypothèse de modélisation** : lissage exponentiel de la charge sur douze jours, effet sur l'absentéisme décalé de dix-huit jours, plafonné à quinze points. Sa forme est plausible et documentée qualitativement dans la littérature sur le travail posté, mais ses paramètres n'ont pas été estimés sur des données réelles. Le modèle ne contient pas de départs, de recrutements, ni de renfort intérimaire déclenché par l'en-cours (le moteur le sait faire, mais le levier n'est pas exposé dans le laboratoire). Les heures supplémentaires ne peuvent pas dépasser minuit. Une simulation n'est pas une prévision.",
+  "transfer_question_md": "Citez une décision de votre environnement jugée sur ses premiers résultats alors que son coût arrivait plus tard : un sprint de rattrapage, une astreinte prolongée, une campagne de promotion, un report de maintenance. Quel était le stock qui se remplissait sans se voir ?",
+  "seeds": [
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120
+  ],
+  "expected": [
+    {
+      "indicator": "backlog_eod.WH-A",
+      "variant": "hs",
+      "direction": "down",
+      "min_abs": 50,
+      "window": "m1"
+    },
+    {
+      "indicator": "absenteeism_rate.WH-A.SOIR",
+      "variant": "hs",
+      "direction": "flat",
+      "max_abs": 3,
+      "window": "m1"
+    },
+    {
+      "indicator": "absenteeism_rate.WH-A.SOIR",
+      "variant": "hs",
+      "direction": "up",
+      "min_abs": 8,
+      "window": "m4-6"
+    },
+    {
+      "indicator": "otd_true.WH-A",
+      "variant": "hs",
+      "direction": "flat",
+      "max_abs": 0.5,
+      "window": "m4-6"
+    },
+    {
+      "indicator": "backlog_eod.WH-A",
+      "variant": "hs_sans_fatigue",
+      "direction": "down",
+      "min_abs": 50,
+      "window": "m4-6"
+    }
+  ]
+}

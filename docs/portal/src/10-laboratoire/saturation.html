@@ -1,0 +1,76 @@
+<!--meta {"title": "Expérience 1 · Dix pour cent de trop", "space": "10-laboratoire", "order": 20, "summary": "On ajoute 10 %, 20 %, puis 30 % de commandes à un entrepôt. Son service va-t-il se dégrader en proportion ? Prédisez, puis comparez sur vingt saisons simulées.", "owner": "agent6", "updated": "2027-01-01", "tags": ["laboratoire", "saturation", "loi de Little", "files d'attente", "non-linéarité"], "levels": true} -->
+
+<section data-level="directeur">
+<p class="lede">Une organisation qui tient sans peine une hausse de charge de 10 % peut décrocher à 30 %. La dégradation n'est pas proportionnelle : <strong>les derniers points de charge coûtent beaucoup plus que les premiers</strong>, et la variabilité d'une saison à l'autre explose près du point de rupture.</p>
+<ul>
+<li><strong>Mesuré dans le modèle école</strong> (vingt saisons de six mois) : + 10 % de volume fait perdre 0,9 point d'OTD ; + 20 %, 2,3 points ; + 30 %, 8,8 points en médiane, et une saison sur dix tombe sous 62 %.</li>
+<li><strong>Conséquence pour décider :</strong> une marge de capacité n'est pas du gaspillage. Avant une campagne commerciale, la bonne question n'est pas « combien de commandes en plus ? » mais « à quelle distance sommes-nous du coude ? ».</li>
+<li><strong>Limite :</strong> l'emplacement du coude dépend du modèle ; la forme de la courbe, elle, se retrouve dans toute file d'attente.</li>
+</ul>
+<p>Pour l'éprouver plutôt que le lire, passez au niveau <em>Apprenant</em> : l'expérience vous demande une prédiction avant de montrer le résultat.</p>
+</section>
+
+<section data-level="apprenant">
+<div data-lab="saturation"></div>
+
+<figure class="diagram" data-lab-reveal>
+<svg viewBox="0 0 720 300" role="img" aria-labelledby="sat-dg-t">
+<title id="sat-dg-t">Diagramme causal : le volume augmente l'utilisation, donc l'attente et l'en-cours ; l'utilisation augmente aussi les heures supplémentaires, la fatigue et les absences, qui réduisent la capacité et augmentent encore l'utilisation (boucle de renforcement).</title>
+<defs><marker id="sat-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--fg-2)"/></marker></defs>
+<g class="dg-nodes">
+<rect class="dg-box" x="20" y="40" width="120" height="44" rx="6"/><text class="dg-text" x="80" y="67" text-anchor="middle">Volume</text>
+<rect class="dg-box dg-box--accent" x="230" y="40" width="140" height="44" rx="6"/><text class="dg-text" x="300" y="67" text-anchor="middle">Utilisation</text>
+<rect class="dg-box" x="460" y="40" width="120" height="44" rx="6"/><text class="dg-text" x="520" y="67" text-anchor="middle">Attente</text>
+<rect class="dg-box" x="600" y="120" width="110" height="44" rx="6"/><text class="dg-text" x="655" y="147" text-anchor="middle">En-cours</text>
+<rect class="dg-box" x="230" y="220" width="140" height="44" rx="6"/><text class="dg-text" x="300" y="247" text-anchor="middle">Fatigue</text>
+<rect class="dg-box" x="20" y="220" width="120" height="44" rx="6"/><text class="dg-text" x="80" y="247" text-anchor="middle">Absences</text>
+<rect class="dg-box" x="460" y="150" width="130" height="44" rx="6"/><text class="dg-text" x="525" y="177" text-anchor="middle">Heures sup.</text>
+<rect class="dg-box" x="20" y="130" width="120" height="44" rx="6"/><text class="dg-text" x="80" y="157" text-anchor="middle">Capacité</text>
+</g>
+<g>
+<path class="dg-arrow" d="M140,62 L228,62" marker-end="url(#sat-ah)"/><text class="dg-label" x="210" y="54" style="font-size:18px;font-weight:700;fill:var(--fg)">+</text>
+<path class="dg-arrow" d="M370,62 L458,62" marker-end="url(#sat-ah)"/><text class="dg-label" x="440" y="54" style="font-size:18px;font-weight:700;fill:var(--fg)">+</text>
+<path class="dg-arrow" d="M580,70 Q640,80 650,118" marker-end="url(#sat-ah)"/><text class="dg-label" x="640" y="100" style="font-size:18px;font-weight:700;fill:var(--fg)">+</text>
+<path class="dg-arrow" d="M350,84 Q420,140 458,166" marker-end="url(#sat-ah)"/><text class="dg-label" x="440" y="150" style="font-size:18px;font-weight:700;fill:var(--fg)">+</text>
+<path class="dg-arrow" d="M480,194 Q420,230 372,240" marker-end="url(#sat-ah)"/><text class="dg-label" x="385" y="228" style="font-size:18px;font-weight:700;fill:var(--fg)">+</text>
+<path class="dg-arrow dg-arrow--accent" d="M230,242 L142,242" marker-end="url(#sat-ah)"/><text class="dg-label" x="158" y="234" style="font-size:18px;font-weight:700;fill:var(--fg)">+</text><text class="dg-sub" x="160" y="262">délai</text>
+<path class="dg-arrow" d="M80,220 L80,176" marker-end="url(#sat-ah)"/><text class="dg-label" x="88" y="204" style="font-size:18px;font-weight:700;fill:var(--fg)">−</text>
+<path class="dg-arrow" d="M140,140 Q200,110 236,86" marker-end="url(#sat-ah)"/><text class="dg-label" x="196" y="112" style="font-size:18px;font-weight:700;fill:var(--fg)">−</text>
+</g>
+<text class="dg-text" x="215" y="180" style="fill:var(--accent)">R</text><text class="dg-sub" x="232" y="180">fatigue</text>
+</svg>
+<figcaption><b>Diagramme causal.</b> Chaque flèche se lit « quand la cause augmente, l'effet augmente (+) ou diminue (−) ». La boucle utilisation → heures supplémentaires → fatigue → absences → capacité → utilisation compte deux signes « − » : c'est une boucle de renforcement (R). Elle dort à faible charge et se réveille près de la saturation.</figcaption>
+</figure>
+
+<div class="callout-retenir" data-lab-reveal>
+<p>Près de la saturation, la relation entre charge et attente est <strong>convexe</strong> : chaque point de charge supplémentaire coûte plus que le précédent. Deux conséquences pratiques : une moyenne de charge acceptable peut cacher des semaines inacceptables, et la même hausse de volume n'a pas le même effet selon le point de départ.</p>
+</div>
+
+<p>Pour aller plus loin : <a href="../07-systemique/goulots-et-saturation.html">Goulots, loi de Little et saturation</a> explique pourquoi la courbe a cette forme ; <a href="goulot-qui-se-deplace.html">l'expérience suivante</a> montre ce qui se passe quand on renforce l'endroit qui bloque.</p>
+</section>
+
+<section data-level="architecte">
+<h2>Protocole</h2>
+<table>
+<thead><tr><th>Élément</th><th>Valeur</th></tr></thead>
+<tbody>
+<tr><td>Modèle</td><td>scénario <code>ecole</code>, profil <code>demo</code> (échelle 0,15), 1<sup>er</sup> janvier – 30 juin 2026</td></tr>
+<tr><td>Référence</td><td>aucun levier modifié (volume × 1,0)</td></tr>
+<tr><td>Variantes</td><td><code>volume_multiplier</code> = 1,1 ; 1,2 ; 1,3 ; balayage de 0,6 à 1,6 (15 valeurs)</td></tr>
+<tr><td>Graines</td><td>101 à 120 (vingt saisons), les mêmes pour chaque variante (nombres aléatoires communs)</td></tr>
+<tr><td>Statistiques</td><td>médiane et p10–p90 de la moyenne mensuelle sur six mois ; écart apparié graine par graine</td></tr>
+<tr><td>Reproduire</td><td><code>uv run python tools/lab_precompute.py saturation</code> (≈ 15 s), vérifié par <code>uv run pytest -q tests/lab</code></td></tr>
+</tbody>
+</table>
+<h2>Ce que le moteur fait, et pourquoi la courbe plie</h2>
+<p>Le volume agit par <a class="term" data-term="amincissement">amincissement</a> : les commandes sont tirées au volume maximal puis gardées avec une probabilité proportionnelle au multiplicateur. Les commandes présentes à + 10 % le sont donc aussi à + 30 % : l'écart mesuré vient du surcroît, pas d'un autre tirage. La préparation est une <a class="term" data-term="file fluide">file fluide</a> heure par heure, de capacité « présents × productivité » ; les heures supplémentaires prolongent l'équipe du soir jusqu'à deux heures. L'en-cours non servi passe à la journée suivante : c'est ce report qui rend la réponse non linéaire. À + 30 %, l'en-cours croît encore en fin de période : le système n'est plus stationnaire, et la <a class="term" data-term="loi de Little">loi de Little</a> ne s'applique plus qu'aux moyennes de la période, sans régime établi.</p>
+<p>L'indicateur « utilisation » du moteur rapporte les lignes servies à la capacité nominale de l'équipe : il dépasse 100 % quand des heures supplémentaires sont faites.</p>
+<h2>Ce qu'il faudrait ajouter au moteur</h2>
+<ul>
+<li>Une série de <strong>débit</strong> (lignes préparées par jour) et de <strong>temps de séjour</strong> moyen en file, pour vérifier la loi de Little directement dans le laboratoire au lieu de la déduire.</li>
+<li>Un mécanisme de <strong>rejet ou de report de commandes</strong> au-delà d'un en-cours donné, sans lequel les états saturés divergent sans limite.</li>
+</ul>
+</section>
+
+<script src="../assets/lab-data/saturation.js"></script>
+<script src="../assets/widgets/sim-experience.js"></script>

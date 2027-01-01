@@ -1,0 +1,13 @@
+{"messages": [
+  {"id": "M1", "from": "Camille Test", "role": "Directrice", "subject": "Bienvenue", "body_md": "Bienvenue.", "trigger": {"at": "start"}},
+  {"id": "M2", "from": "Analyste", "role": "BI", "subject": "Après requêtes", "body_md": "MSG-APRES-REQUETES", "trigger": {"after_queries": 2}},
+  {"id": "M3", "from": "Camille Test", "role": "Directrice", "subject": "Suite", "body_md": "MSG-SUITE-M1", "trigger": {"after_message": "M1"}},
+  {"id": "M4", "from": "Chef d'équipe", "role": "Entrepôt", "subject": "Suite question", "body_md": "MSG-APRES-Q1", "trigger": {"after_question": "Q1"}},
+  {"id": "M5", "from": "Qualité", "role": "Qualité", "subject": "Document lu", "body_md": "MSG-APRES-DOC", "trigger": {"after_document": "doc-a"}},
+  {"id": "M6", "from": "Finance", "role": "DAF", "subject": "Lendemain", "body_md": "MSG-JOUR-1", "trigger": {"day": 1}},
+  {"id": "M7", "from": "Commercial", "role": "Ventes", "subject": "Hypothèse", "body_md": "MSG-APRES-HYP", "trigger": {"after_hypotheses": 1}}
+ ],
+ "questions": [
+  {"id": "Q1", "to": "Chef d'équipe", "text": "Combien de préparateurs ?", "answer_md": "REPONSE-Q1", "trigger": {"at": "start"}},
+  {"id": "Q2", "to": "Analyste", "text": "Comment est calculé le KPI ?", "answer_md": "REPONSE-Q2", "trigger": {"after_queries": 3}}
+ ]}

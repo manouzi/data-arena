@@ -1,0 +1,191 @@
+{
+  "mission": "orvane-otd",
+  "sealed": true,
+  "notes_md": "Indices révélés un par un via POST /api/runs/{run_id}/hints. Chaque appel révèle l'indice suivant de `recommended_order` dont les prérequis (`requires`) sont déjà révélés ; si aucun n'est éligible, le suivant dans l'ordre. Les niveaux 1 sont des conseils de méthode, les niveaux 2 des directions, les niveaux 3 des quasi-réponses (pénalisent le crédit de la cause concernée, voir answer-key.hints_penalty). L'interface affiche le niveau avant la révélation.",
+  "tiers": {
+    "1": "Méthode",
+    "2": "Direction",
+    "3": "Quasi-réponse"
+  },
+  "recommended_order": [
+    "H01",
+    "H02",
+    "H03",
+    "H04",
+    "H05",
+    "H07",
+    "H08",
+    "H11",
+    "H13",
+    "H09",
+    "H15",
+    "H16",
+    "H17",
+    "H06",
+    "H10",
+    "H12",
+    "H14"
+  ],
+  "hints": [
+    {
+      "id": "H01",
+      "tier": 1,
+      "cause": null,
+      "title": "Reproduire avant de critiquer",
+      "text_md": "Avant de chercher des causes, reproduisez le chiffre du tableau de bord **à partir des tables sources**. Lisez la définition SQL de `bi.v_otd_orders` ligne par ligne : quelle date de livraison retient-elle ? à quel mois rattache-t-elle une commande ? que fait-elle des commandes non livrées ? Tant que vous ne savez pas refaire le chiffre, vous ne savez pas ce qu'il mesure.",
+      "requires": []
+    },
+    {
+      "id": "H02",
+      "tier": 1,
+      "cause": null,
+      "title": "Segmenter avant de conclure",
+      "text_md": "Une moyenne qui baisse peut cacher un seul segment qui s'effondre, ou plusieurs qui baissent un peu, ou un changement de composition sans aucune dégradation. Calculez l'indicateur par mois **et** par entrepôt, transporteur, région, segment, niveau de service. Cherchez où la courbe casse, et où elle ne casse pas : les segments stables sont aussi des preuves.",
+      "requires": []
+    },
+    {
+      "id": "H03",
+      "tier": 1,
+      "cause": null,
+      "title": "Transitoire ou tendance ?",
+      "text_md": "Passez à la maille hebdomadaire. Un événement ponctuel laisse un creux suivi d'un rattrapage ; une cause durable laisse une marche ou une pente. Comparez aussi avec la même période de 2025 et avec le pic de fin d'année.",
+      "requires": []
+    },
+    {
+      "id": "H04",
+      "tier": 1,
+      "cause": null,
+      "title": "Dater le début",
+      "text_md": "Pour chaque dégradation repérée, cherchez la semaine où elle commence, puis cherchez dans les documents internes ce qui a changé cette semaine-là (offre, contrat, système, organisation). Une coïncidence de date est une hypothèse, pas une preuve : vérifiez que le périmètre touché correspond au périmètre du changement.",
+      "requires": []
+    },
+    {
+      "id": "H05",
+      "tier": 2,
+      "cause": "tracking_duplicates",
+      "title": "Plusieurs livraisons pour un colis ?",
+      "text_md": "Comptez les événements `DELIVERED` par expédition, par transporteur et par mois. Regardez `source_event_id` et `ingested_at` quand il y en a plusieurs. Puis recalculez l'indicateur en retenant le **premier** événement de livraison au lieu du dernier, et comparez.",
+      "requires": [
+        "H01"
+      ]
+    },
+    {
+      "id": "H06",
+      "tier": 3,
+      "cause": "tracking_duplicates",
+      "title": "Artefact de mesure Courlis",
+      "text_md": "Depuis le 7 avril 2026 (migration du connecteur de suivi Courlis, journal des changements), une partie des colis Courlis reçoivent un second `DELIVERED` plusieurs jours après le premier, avec le même `source_event_id`. La vue officielle retient le `MAX` : ces colis livrés à temps comptent en retard. L'effet porte sur l'indicateur officiel, pas sur le service réel : Courlis ne s'est pas dégradé.",
+      "requires": [
+        "H05"
+      ]
+    },
+    {
+      "id": "H07",
+      "tier": 2,
+      "cause": null,
+      "title": "Les commandes qui ne sont jamais comptées",
+      "text_md": "Listez les commandes dont la date promise est dépassée au 31 mai et qui n'ont pas d'événement de livraison. Dans quel mois l'indicateur officiel les compte-t-il ? Qu'arrive-t-il à l'indicateur d'un mois où beaucoup de commandes restent en souffrance ? Essayez de rattacher chaque commande au mois de sa **date promise**.",
+      "requires": [
+        "H01"
+      ]
+    },
+    {
+      "id": "H08",
+      "tier": 2,
+      "cause": "cutoff_capacity",
+      "title": "L'heure de la commande",
+      "text_md": "Calculez, pour chaque entrepôt, la répartition des commandes par **heure de création** avant et après février 2026, puis la ponctualité par tranche horaire et par niveau de service. Pour les commandes reçues l'après-midi, quelle part part le jour même ? (Attention : le TMS horodate en UTC, l'ERP en heure locale ; `ref.calendar.utc_offset_min` donne le décalage.)",
+      "requires": [
+        "H02"
+      ]
+    },
+    {
+      "id": "H09",
+      "tier": 2,
+      "cause": "cutoff_capacity",
+      "title": "Les équipes, pas les sites",
+      "text_md": "Comparez les effectifs planifiés et présents et les absences **par équipe** (matin / soir), pas seulement par site. Une moyenne de site peut diluer une équipe en difficulté. Observez la chronologie : qu'est-ce qui monte d'abord, les heures supplémentaires ou les absences ?",
+      "requires": [
+        "H02"
+      ]
+    },
+    {
+      "id": "H10",
+      "tier": 3,
+      "cause": "cutoff_capacity",
+      "title": "Le soir de Ferlac",
+      "text_md": "Depuis le 2 février, les commandes EXPRESS reçues entre 14 h et 17 h doivent partir à l'enlèvement de 19 h, préparées par une équipe du soir de Ferlac dont l'effectif planifié n'a pas changé. La part de ces commandes qui part le jour même s'effondre entre mars et mai ; l'EXPRESS de Ferlac tombe autour de 60 %. Le STANDARD de l'après-midi est reporté au lendemain mais reste à l'heure grâce à sa promesse à J+2. Les heures supplémentaires puis les absences du soir montent : boucle de renforcement. Cet effet n'existe qu'avec le volume EXPRESS : il est indissociable de l'effet de mix, et son poids dépend de la méthode de décomposition.",
+      "requires": [
+        "H08"
+      ]
+    },
+    {
+      "id": "H11",
+      "tier": 2,
+      "cause": "express_mix",
+      "title": "Même exécution, autre promesse",
+      "text_md": "Calculez la ponctualité par niveau de service, et la part de chaque niveau dans les commandes, mois par mois. Puis posez la question : si chaque niveau gardait une ponctualité de référence, combien l'indicateur global aurait-il baissé du seul fait de sa composition ? Regardez l'EXPRESS **hors** Ferlac : est-il bon ?",
+      "requires": [
+        "H02"
+      ]
+    },
+    {
+      "id": "H12",
+      "tier": 3,
+      "cause": "express_mix",
+      "title": "Un effet de composition",
+      "text_md": "La part d'EXPRESS passe de 0 à près de 30 % des commandes entre février et mai (environ trois quarts des commandes des grands comptes). Même hors Ferlac, l'EXPRESS n'est tenu qu'à 65–78 % : la moyenne baisse mécaniquement. Comme cet effet et la saturation du soir de Ferlac interagissent, leur répartition dépend de l'ordre de retrait : dites quelle méthode vous utilisez (composition à performance de référence, contrefactuel, moyenne des ordres), ou présentez-les ensemble en expliquant pourquoi.",
+      "requires": [
+        "H11"
+      ]
+    },
+    {
+      "id": "H13",
+      "tier": 2,
+      "cause": "carrier_switch_htr",
+      "title": "La moyenne ne dit pas tout",
+      "text_md": "Pour chaque transporteur et chaque région, calculez le délai entre la remise au transporteur et la première livraison : médiane **et 90e centile**, avant et après mars 2026. Comptez aussi les `DELIVERY_FAILED`. Relisez ensuite la clause de délai de chaque contrat : que mesure-t-elle exactement ?",
+      "requires": [
+        "H02"
+      ]
+    },
+    {
+      "id": "H14",
+      "tier": 3,
+      "cause": "carrier_switch_htr",
+      "title": "Hautes-Terres",
+      "text_md": "Avant mars, environ 60 % des colis vers REG-HTR partaient chez Celer et 40 % chez Brume ; depuis le 2 mars, 100 % chez Brume (mémo achats). Le délai médian de Brume reste proche de l'engagement moyen, mais son 90e centile et son taux d'échec de livraison en montagne sont bien plus élevés que ceux de Celer. Le coût par colis baisse, l'OTD des Hautes-Terres (y compris pour Saint-Aubrac et Morvel) et les pénalités montent : une optimisation locale.",
+      "requires": [
+        "H13"
+      ]
+    },
+    {
+      "id": "H15",
+      "tier": 2,
+      "cause": null,
+      "title": "Écarter proprement",
+      "text_md": "Pour une piste que vous pensez fausse (un site, un événement, une catégorie de produits), montrez sa courbe avant / après à la maille hebdomadaire et comparez-la à un groupe témoin. Si un site baisse, vérifiez d'abord si la baisse vient de ses destinations ou de son mix plutôt que de son fonctionnement. Une piste écartée avec une preuve vaut autant qu'une cause trouvée.",
+      "requires": [
+        "H03"
+      ]
+    },
+    {
+      "id": "H16",
+      "tier": 1,
+      "cause": null,
+      "title": "Décider sur les causes, pas sur les symptômes",
+      "text_md": "Pour chaque décision envisagée, demandez-vous : quelle cause traite-t-elle ? agit-elle sur ce qui limite réellement (une heure de départ, une capacité, une promesse, un transporteur) ? au bout de combien de temps ? que déplace-t-elle ? Une ressource ajoutée hors du goulot ne produit presque rien ; un problème déplacé réapparaît ailleurs ; une règle changée ne sert que si la règle était la contrainte.",
+      "requires": []
+    },
+    {
+      "id": "H17",
+      "tier": 2,
+      "cause": null,
+      "title": "Le budget en entier",
+      "text_md": "Additionnez les coûts mensuels de votre combinaison, marge perdue comprise, et comparez à l'enveloppe. Puis cherchez les décisions qui agissent sur la cause plutôt que sur ses symptômes : modifier la promesse faite au client coûte parfois moins cher que d'ajouter des moyens pour la tenir.",
+      "requires": [
+        "H16"
+      ]
+    }
+  ]
+}

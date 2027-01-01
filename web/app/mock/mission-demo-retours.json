@@ -1,0 +1,113 @@
+{
+ "id": "demo-retours",
+ "world": "belvent",
+ "title": "Pourquoi les retours augmentent-ils ?",
+ "sector": "Distribution",
+ "difficulty": 2,
+ "duration_estimate_min": 90,
+ "skills": [
+  "business",
+  "sql",
+  "data_quality",
+  "kpi",
+  "investigation",
+  "communication"
+ ],
+ "technologies": [
+  "SQL",
+  "DuckDB"
+ ],
+ "prerequisites": [],
+ "objectives": [
+  "Vérifier le taux de retour publié et sa définition",
+  "Identifier et quantifier les facteurs de la hausse",
+  "Recommander une ou plusieurs décisions dans l'enveloppe"
+ ],
+ "constraints": [
+  "Enveloppe : 40 000 € par mois",
+  "Mémo de 300 mots au plus",
+  "Les données sont en lecture seule"
+ ],
+ "briefing_md": "Vous êtes consultant·e data, appelé·e par **Inès Calvet**, directrice générale de Belvent Distribution.\n\nLe taux de retour publié au tableau de bord est passé de **6,1 %** à **8,4 %** en quatre mois. Chacun a son explication ; personne n'a de chiffre.\n\nVotre mission : établir ce qui se passe réellement, avec quelle ampleur, et ce qu'il faut faire. Les données de l'ERP et de l'entrepôt sont à votre disposition, défauts compris.",
+ "deliverable": {
+  "sections": [
+   "kpi",
+   "causes",
+   "rejected",
+   "decisions",
+   "memo",
+   "self_assessment"
+  ]
+ },
+ "cause_categories": [
+  "Qualité produit",
+  "Emballage",
+  "Transport",
+  "Erreur de préparation",
+  "Comportement client",
+  "Définition de l'indicateur",
+  "Saisonnalité",
+  "Fraude"
+ ],
+ "decision_options": [
+  {
+   "id": "D1",
+   "label": "Renforcer le contrôle qualité à réception",
+   "description": "Deux contrôleurs supplémentaires par entrepôt.",
+   "cost_hint": "≈ 18 000 €/mois"
+  },
+  {
+   "id": "D2",
+   "label": "Revenir à l'ancien emballage",
+   "description": "Sur toutes les gammes fragiles.",
+   "cost_hint": "≈ 25 000 €/mois"
+  },
+  {
+   "id": "D3",
+   "label": "Corriger la définition de l'indicateur",
+   "description": "Aligner numérateur et dénominateur.",
+   "cost_hint": "≈ 2 000 € une fois"
+  },
+  {
+   "id": "D4",
+   "label": "Campagne d'information client",
+   "description": "Guide des tailles et photos enrichies.",
+   "cost_hint": "≈ 12 000 €/mois"
+  }
+ ],
+ "budget_envelope_eur_month": 40000,
+ "milestones": [
+  {
+   "id": "M1",
+   "title": "Recalcul du taux publié",
+   "section": "kpi",
+   "check": "official_value_check"
+  },
+  {
+   "id": "M2",
+   "title": "Cohérence de la valeur corrigée",
+   "section": "kpi",
+   "check": "corrected_value"
+  },
+  {
+   "id": "M3",
+   "title": "Dates de début plausibles",
+   "section": "localisation",
+   "check": "start_months"
+  }
+ ],
+ "self_assessment_criteria": [
+  {
+   "id": "clarte",
+   "label": "Le mémo est compréhensible en deux minutes"
+  },
+  {
+   "id": "preuves",
+   "label": "Chaque affirmation renvoie à une requête"
+  },
+  {
+   "id": "limites",
+   "label": "Les limites de l'analyse sont dites"
+  }
+ ]
+}

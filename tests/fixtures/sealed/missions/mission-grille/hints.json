@@ -1,0 +1,33 @@
+{
+ "mission": "mission-grille",
+ "sealed": true,
+ "hints": [
+  {
+   "id": "GH1",
+   "tier": 1,
+   "title": "…",
+   "text_md": "CANARI-INDICE-1"
+  },
+  {
+   "id": "GH3",
+   "tier": 3,
+   "cause": "g-c1",
+   "title": "…",
+   "text_md": "CANARI-INDICE-3",
+   "requires": [
+    "GH2"
+   ]
+  },
+  {
+   "id": "GH2",
+   "tier": 2,
+   "title": "…",
+   "text_md": "CANARI-INDICE-2"
+  }
+ ],
+ "recommended_order": [
+  "GH1",
+  "GH3",
+  "GH2"
+ ]
+}

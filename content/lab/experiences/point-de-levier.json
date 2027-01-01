@@ -1,0 +1,180 @@
+{
+  "id": "point-de-levier",
+  "order": 6,
+  "title": "Où pousser ?",
+  "question": "Comment reconnaître un vrai point de levier parmi des interventions qui se ressemblent ?",
+  "concepts": [
+    "point de levier",
+    "paramètre",
+    "règle",
+    "boucle de renforcement",
+    "robustesse"
+  ],
+  "duration_min": 15,
+  "model": "ecole",
+  "setup_md": "Saison chargée : volume **20 % au-dessus** du niveau habituel, aucune autre modification. Cinq interventions sont sur la table. Elles n'agissent pas au même endroit du système :\n\n- **+ 2 au soir de A** : un nombre (l'effectif) change, là où l'en-cours se voit le plus.\n- **+ 1 au soir de A, + 1 au soir de B** : le même nombre total, réparti.\n- **Un enlèvement de plus à 21 h à A** : la structure des flux change (ce qui est prêt le soir part le jour même).\n- **Interdire les heures supplémentaires à A** : une règle change.\n- **Couper le lien entre fatigue et absences** : le gain d'une boucle de renforcement change. En pratique, cela correspondrait à une organisation du travail qui empêche la fatigue de s'accumuler (repos compensateur, rotation des soirées) ; dans le modèle, c'est un seul paramètre, mis à zéro.\n\nL'expérience compare chacune à la situation sans intervention, sur vingt saisons simulées, en regardant la médiane **et** la saison difficile (p10 : une saison sur dix fait pire).",
+  "baseline_label": "Saison chargée, sans intervention",
+  "baseline_overrides": {
+    "volume_multiplier": 1.2
+  },
+  "variants": [
+    {
+      "id": "plus2_a",
+      "label": "+ 2 au soir de A",
+      "overrides": {
+        "headcount.WH-A.SOIR": 14
+      },
+      "description_md": "Paramètre : l'effectif du soir de A passe de 12 à 14."
+    },
+    {
+      "id": "plus1_a_b",
+      "label": "+ 1 au soir de A, + 1 au soir de B",
+      "overrides": {
+        "headcount.WH-A.SOIR": 13,
+        "headcount.WH-B.SOIR": 9
+      },
+      "description_md": "Même paramètre, même total, réparti entre les deux sites."
+    },
+    {
+      "id": "enlevement_21h",
+      "label": "Enlèvement supplémentaire à 21 h (A)",
+      "overrides": {
+        "pickup_hours.WH-A": [
+          12,
+          19,
+          21
+        ]
+      },
+      "description_md": "Structure des flux : ce qui est prêt entre 19 h et 21 h part le jour même."
+    },
+    {
+      "id": "sans_hs",
+      "label": "Interdire les heures supplémentaires (A)",
+      "overrides": {
+        "ot_max_hours": 0
+      },
+      "description_md": "Règle : plus aucune heure supplémentaire le soir à A."
+    },
+    {
+      "id": "boucle_coupee",
+      "label": "Fatigue sans effet sur les absences",
+      "overrides": {
+        "fatigue_gain": 0
+      },
+      "description_md": "Gain de boucle : la fatigue accumulée ne fait plus monter l'absentéisme, sur les deux sites."
+    }
+  ],
+  "prediction": {
+    "type": "pick_variant",
+    "prompt_md": "Sans intervention, l'OTD réel moyen vaut **{{v:baseline:otd_true}}**, et une saison sur dix fait pire que **{{p10:baseline:otd_true}}**. Quelle intervention, selon vous, **relève le plus la saison difficile** (p10 de l'OTD) ?",
+    "criterion": {
+      "indicator": "otd_true",
+      "stat": "p10"
+    },
+    "indicators": [
+      {
+        "key": "otd_true",
+        "label": "OTD réel (tous sites)",
+        "unit": "%"
+      },
+      {
+        "key": "otd_true.WH-A",
+        "label": "OTD réel, site A",
+        "unit": "%"
+      },
+      {
+        "key": "otd_true.WH-B",
+        "label": "OTD réel, site B",
+        "unit": "%"
+      },
+      {
+        "key": "absenteeism_rate",
+        "label": "Taux d'absence",
+        "unit": "%"
+      },
+      {
+        "key": "cost_total",
+        "label": "Coût total (par mois)",
+        "unit": "€/mois",
+        "chart": false
+      }
+    ]
+  },
+  "chart": {
+    "primary": "otd_true",
+    "secondary": "absenteeism_rate",
+    "default_variant": "boucle_coupee",
+    "ranking": {
+      "indicator": "otd_true"
+    },
+    "annotations": [
+      {
+        "x": "2026-02-16",
+        "label": "les courbes se séparent quand la fatigue agirait",
+        "variants": [
+          "boucle_coupee"
+        ]
+      }
+    ]
+  },
+  "observe_md": "Regardez le classement sous deux angles : le gain médian, et le gain sur la saison difficile (p10). Les deux classements ne sont pas les mêmes. Regardez ensuite le coût : les interventions les plus efficaces ne sont pas toutes les plus chères.",
+  "explanation_md": "**Ce qui s'est passé.** Gains médians d'OTD : + 2 au soir de A {{d:plus2_a:otd_true}} ; + 1 / + 1 réparti {{d:plus1_a_b:otd_true}} ; enlèvement à 21 h {{d:enlevement_21h:otd_true}} ; sans heures supplémentaires {{d:sans_hs:otd_true}} ; fatigue sans effet {{d:boucle_coupee:otd_true}}. Saison difficile (p10) : sans intervention {{p10:baseline:otd_true}} ; + 2 à A {{p10:plus2_a:otd_true}} ; réparti {{p10:plus1_a_b:otd_true}} ; enlèvement {{p10:enlevement_21h:otd_true}} ; sans heures supplémentaires {{p10:sans_hs:otd_true}} ; fatigue sans effet {{p10:boucle_coupee:otd_true}}.\n\n**Même nombre, autre endroit.** Deux personnes de plus coûtent la même chose qu'elles soient à A ou réparties ; mais la saison difficile vient souvent de B, que le renfort de A ne touche pas. **Où** l'on agit compte plus que **combien**.\n\n**La règle qui ne fait rien.** Interdire les heures supplémentaires change une règle, et pourtant l'effet sur l'OTD est nul à la précision près : la capacité perdue le soir est compensée par une fatigue moindre quelques semaines plus tard (voir « Les heures supplémentaires, sur six mois »). Une règle n'est pas un levier puissant par nature : elle l'est si elle change la structure de rétroaction.\n\n**La boucle.** Couper le lien fatigue → absences relève surtout la saison difficile, sur les deux sites à la fois, parce qu'il empêche l'emballement qui transforme une mauvaise semaine en mauvais trimestre. Il ne coûte pas en salaires supplémentaires de manière directe ; il coûte en organisation du travail, que le modèle ne chiffre pas (ses {{d:boucle_coupee:cost_total}} par mois viennent des heures payées aux présents qui ne sont plus absents).\n\n**Meadows.** Dans *Leverage Points: Places to Intervene in a System* (1999), Donella Meadows classe douze types de leviers, des moins puissants aux plus puissants : les nombres et paramètres en bas de la liste, puis les tampons, la structure des stocks et des flux, les délais, la force des boucles d'équilibrage, le gain des boucles de renforcement, les flux d'information, les règles, l'auto-organisation, les objectifs, les paradigmes. Cette expérience illustre un point précis de cette hiérarchie, sans la démontrer : agir sur le gain d'une boucle de renforcement protège contre les emballements mieux qu'un ajustement de paramètre au même coût, et une règle qui ne touche à aucune boucle ne vaut pas mieux qu'un paramètre.",
+  "model_limits_md": "« Couper la boucle » n'est pas une décision que l'on prend d'un geste : c'est un paramètre du modèle qui résume des pratiques (charge répartie, repos, rotation) dont l'effet réel est incertain. Le coût de ces pratiques n'est pas modélisé. Le moteur ne propose pas encore de renfort intérimaire déclenché par l'en-cours (une boucle d'équilibrage) comme levier du laboratoire, ni d'objectif ou de flux d'information modifiables : les leviers les plus hauts de la hiérarchie de Meadows ne sont pas testables ici. L'expérience « L'objectif d'utilisation » montre, elle, ce que fait un objectif. Une simulation n'est pas une prévision.",
+  "transfer_question_md": "Dans un problème récurrent de votre travail, listez les interventions déjà essayées et placez chacune dans la hiérarchie : paramètre, tampon, délai, boucle, information, règle, objectif. Où se trouvent-elles presque toutes ? Laquelle n'a jamais été essayée ?",
+  "seeds": [
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120
+  ],
+  "expected": [
+    {
+      "indicator": "otd_true",
+      "variant": "plus2_a",
+      "direction": "up",
+      "min_abs": 0.3
+    },
+    {
+      "indicator": "otd_true",
+      "variant": "sans_hs",
+      "direction": "flat",
+      "max_abs": 0.5
+    },
+    {
+      "indicator": "absenteeism_rate",
+      "variant": "boucle_coupee",
+      "direction": "down",
+      "min_abs": 2
+    },
+    {
+      "indicator": "otd_true",
+      "variant": "boucle_coupee",
+      "direction": "up",
+      "min_abs": 1.0,
+      "stat": "p10"
+    },
+    {
+      "indicator": "otd_true",
+      "variant": "plus1_a_b",
+      "direction": "up",
+      "min_abs": 1.0,
+      "stat": "p10"
+    }
+  ]
+}

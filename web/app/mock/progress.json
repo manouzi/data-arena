@@ -1,0 +1,118 @@
+{
+ "skills": [
+  {
+   "id": "business",
+   "label": "Compréhension métier",
+   "evidence": [
+    {
+     "date": "2026-06-03",
+     "run_id": "demo",
+     "nature": "auto",
+     "label": "Enveloppe budgétaire respectée"
+    }
+   ]
+  },
+  {
+   "id": "sql",
+   "label": "SQL",
+   "evidence": [
+    {
+     "date": "2026-06-03",
+     "run_id": "demo",
+     "nature": "auto",
+     "label": "Recalcul exact du taux publié"
+    }
+   ]
+  },
+  {
+   "id": "data_quality",
+   "label": "Qualité des données",
+   "evidence": []
+  },
+  {
+   "id": "kpi",
+   "label": "Indicateurs",
+   "evidence": [
+    {
+     "date": "2026-06-03",
+     "run_id": "demo",
+     "nature": "auto",
+     "label": "Définition corrigée cohérente"
+    }
+   ]
+  },
+  {
+   "id": "investigation",
+   "label": "Investigation",
+   "evidence": [
+    {
+     "date": "2026-06-03",
+     "run_id": "demo",
+     "nature": "auto",
+     "label": "Une cause trouvée sur deux"
+    }
+   ]
+  },
+  {
+   "id": "root_cause",
+   "label": "Analyse des causes",
+   "evidence": []
+  },
+  {
+   "id": "systems",
+   "label": "Pensée systémique",
+   "evidence": []
+  },
+  {
+   "id": "decision",
+   "label": "Décision",
+   "evidence": [
+    {
+     "date": "2026-06-03",
+     "run_id": "demo",
+     "nature": "auto",
+     "label": "Décisions dans l'enveloppe, effet partiel"
+    }
+   ]
+  },
+  {
+   "id": "communication",
+   "label": "Communication",
+   "evidence": [
+    {
+     "date": "2026-06-03",
+     "run_id": "demo",
+     "nature": "self",
+     "label": "Mémo auto-évalué 3/4"
+    }
+   ]
+  },
+  {
+   "id": "modeling",
+   "label": "Modélisation",
+   "evidence": []
+  }
+ ],
+ "history": [
+  {
+   "date": "2026-06-03",
+   "run_id": "demo",
+   "mission_id": "demo-retours",
+   "title": "Pourquoi les retours augmentent-ils ?",
+   "mode": "evaluated",
+   "auto_score": 62
+  }
+ ],
+ "recommendations": [
+  {
+   "title": "Comparer des motifs contrôlés par segment",
+   "why": "La cause manquée se voyait en croisant motif et entrepôt.",
+   "href": "#/lab"
+  },
+  {
+   "title": "Rejouer la mission en entraînement",
+   "why": "Les tentatives suivantes ne modifient pas la carte des compétences.",
+   "href": "#/missions/demo-retours"
+  }
+ ]
+}

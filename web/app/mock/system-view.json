@@ -1,0 +1,242 @@
+{
+ "nodes": [
+  {
+   "id": "client",
+   "label": "Clients",
+   "kind": "external",
+   "level": 0,
+   "summary": "Particuliers et hôtels qui commandent et retournent.",
+   "inputs": [
+    "produits livrés"
+   ],
+   "outputs": [
+    "commandes",
+    "retours"
+   ],
+   "depends_on": [],
+   "if_changed": "Un changement de comportement client modifie à la fois les volumes et les retours."
+  },
+  {
+   "id": "web",
+   "label": "Site web",
+   "kind": "system",
+   "level": 0,
+   "summary": "Prend les commandes et les déclarations de retour.",
+   "inputs": [
+    "commandes"
+   ],
+   "outputs": [
+    "ordres de préparation"
+   ],
+   "depends_on": [
+    "erp"
+   ],
+   "if_changed": "Une panne bloque commandes et retours."
+  },
+  {
+   "id": "erp",
+   "label": "ERP",
+   "kind": "system",
+   "level": 0,
+   "summary": "Référentiel des commandes et des retours.",
+   "inputs": [
+    "commandes",
+    "retours"
+   ],
+   "outputs": [
+    "données de vente"
+   ],
+   "depends_on": [],
+   "if_changed": "Tous les indicateurs en dépendent."
+  },
+  {
+   "id": "entrepot",
+   "label": "Entrepôts",
+   "kind": "department",
+   "level": 0,
+   "summary": "Préparent, expédient, contrôlent les retours.",
+   "inputs": [
+    "ordres de préparation",
+    "retours physiques"
+   ],
+   "outputs": [
+    "colis",
+    "contrôles"
+   ],
+   "depends_on": [
+    "wms"
+   ],
+   "if_changed": "La capacité de contrôle conditionne le délai de remboursement."
+  },
+  {
+   "id": "wms",
+   "label": "WMS",
+   "kind": "system",
+   "level": 1,
+   "summary": "Pilote les stocks et la préparation.",
+   "inputs": [
+    "ordres"
+   ],
+   "outputs": [
+    "mouvements de stock"
+   ],
+   "depends_on": [
+    "erp"
+   ],
+   "if_changed": "Une erreur de stock provoque des substitutions de produits."
+  },
+  {
+   "id": "stock",
+   "label": "Stock",
+   "kind": "stock",
+   "level": 1,
+   "summary": "Produits disponibles par entrepôt.",
+   "inputs": [
+    "réceptions fournisseurs",
+    "retours remis en stock"
+   ],
+   "outputs": [
+    "préparations"
+   ],
+   "depends_on": [
+    "achats"
+   ],
+   "if_changed": "Un stock bas allonge les délais."
+  },
+  {
+   "id": "achats",
+   "label": "Achats & qualité",
+   "kind": "department",
+   "level": 1,
+   "summary": "Choisit fournisseurs et emballages.",
+   "inputs": [
+    "retours contrôlés"
+   ],
+   "outputs": [
+    "commandes fournisseurs"
+   ],
+   "depends_on": [],
+   "if_changed": "Agit sur la qualité perçue, avec plusieurs semaines de délai."
+  },
+  {
+   "id": "bi",
+   "label": "Tableau de bord",
+   "kind": "system",
+   "level": 0,
+   "summary": "Indicateurs mensuels de la direction.",
+   "inputs": [
+    "données de vente"
+   ],
+   "outputs": [
+    "taux de retour publié"
+   ],
+   "depends_on": [
+    "erp"
+   ],
+   "if_changed": "Une définition modifiée change la perception du problème sans changer la réalité."
+  },
+  {
+   "id": "direction",
+   "label": "Direction",
+   "kind": "actor",
+   "level": 0,
+   "summary": "Décide et arbitre le budget.",
+   "inputs": [
+    "taux de retour publié"
+   ],
+   "outputs": [
+    "décisions"
+   ],
+   "depends_on": [
+    "bi"
+   ],
+   "if_changed": "Décide sur ce qu'elle voit."
+  }
+ ],
+ "edges": [
+  {
+   "from": "client",
+   "to": "web",
+   "label": "commandes",
+   "kind": "information",
+   "level": 0
+  },
+  {
+   "from": "web",
+   "to": "erp",
+   "label": "enregistre",
+   "kind": "data",
+   "level": 0
+  },
+  {
+   "from": "erp",
+   "to": "entrepot",
+   "label": "ordres de préparation",
+   "kind": "information",
+   "level": 0
+  },
+  {
+   "from": "entrepot",
+   "to": "client",
+   "label": "colis",
+   "kind": "material",
+   "level": 0
+  },
+  {
+   "from": "client",
+   "to": "entrepot",
+   "label": "retours physiques",
+   "kind": "material",
+   "level": 0
+  },
+  {
+   "from": "erp",
+   "to": "bi",
+   "label": "extraction nocturne",
+   "kind": "data",
+   "level": 0
+  },
+  {
+   "from": "bi",
+   "to": "direction",
+   "label": "taux publié",
+   "kind": "information",
+   "level": 0
+  },
+  {
+   "from": "direction",
+   "to": "achats",
+   "label": "budget",
+   "kind": "money",
+   "level": 1
+  },
+  {
+   "from": "wms",
+   "to": "entrepot",
+   "label": "pilote",
+   "kind": "information",
+   "level": 1
+  },
+  {
+   "from": "stock",
+   "to": "entrepot",
+   "label": "alimente",
+   "kind": "material",
+   "level": 1
+  },
+  {
+   "from": "achats",
+   "to": "stock",
+   "label": "réceptions",
+   "kind": "material",
+   "level": 1
+  },
+  {
+   "from": "entrepot",
+   "to": "achats",
+   "label": "motifs contrôlés",
+   "kind": "information",
+   "level": 1
+  }
+ ]
+}

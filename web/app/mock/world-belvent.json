@@ -1,0 +1,160 @@
+{
+ "id": "belvent",
+ "name": "Belvent Distribution",
+ "tagline": "Distributeur fictif d'articles de maison (univers de maquette)",
+ "summary_md": "Belvent vend du linge de maison et des petits meubles à des particuliers et à des hôtels. Trois entrepôts, un site web, un service client de 40 personnes. L'entreprise a grandi vite et ses outils n'ont pas suivi.",
+ "key_figures": [
+  {
+   "label": "Salariés",
+   "value": "320"
+  },
+  {
+   "label": "Commandes / jour",
+   "value": "≈ 2 400"
+  },
+  {
+   "label": "Entrepôts",
+   "value": "3"
+  },
+  {
+   "label": "Chiffre d'affaires",
+   "value": "84 M€"
+  }
+ ],
+ "departments": [
+  {
+   "id": "dg",
+   "name": "Direction générale",
+   "head": "Inès Calvet",
+   "mission": "Arbitrer les priorités et l'enveloppe budgétaire.",
+   "headcount": 6
+  },
+  {
+   "id": "ops",
+   "name": "Opérations & entrepôts",
+   "head": "Karim Douhet",
+   "mission": "Préparer, expédier, réceptionner les retours.",
+   "headcount": 190,
+   "parent": "dg"
+  },
+  {
+   "id": "client",
+   "name": "Service client",
+   "head": "Léa Morand",
+   "mission": "Répondre aux clients, enregistrer les retours.",
+   "headcount": 40,
+   "parent": "dg"
+  },
+  {
+   "id": "achats",
+   "name": "Achats & qualité",
+   "head": "Paul Ferrand",
+   "mission": "Choisir fournisseurs et emballages, suivre la qualité.",
+   "headcount": 18,
+   "parent": "dg"
+  },
+  {
+   "id": "data",
+   "name": "Données & BI",
+   "head": "Sami Aubert",
+   "mission": "Maintenir l'entrepôt de données et le tableau de bord.",
+   "headcount": 5,
+   "parent": "dg"
+  }
+ ],
+ "people": [
+  {
+   "id": "icalvet",
+   "name": "Inès Calvet",
+   "role": "Directrice générale",
+   "department": "dg",
+   "stance": "Veut une décision claire, se méfie des rapports longs."
+  },
+  {
+   "id": "kdouhet",
+   "name": "Karim Douhet",
+   "role": "Directeur des opérations",
+   "department": "ops",
+   "stance": "Défend ses équipes ; pense que le problème vient des fournisseurs."
+  },
+  {
+   "id": "lmorand",
+   "name": "Léa Morand",
+   "role": "Responsable service client",
+   "department": "client",
+   "stance": "Voit les plaintes au quotidien ; intuitions fortes, peu chiffrées."
+  },
+  {
+   "id": "pferrand",
+   "name": "Paul Ferrand",
+   "role": "Responsable achats & qualité",
+   "department": "achats",
+   "stance": "A piloté le changement d'emballage ; le défend."
+  },
+  {
+   "id": "saubert",
+   "name": "Sami Aubert",
+   "role": "Responsable BI",
+   "department": "data",
+   "stance": "Connaît les défauts des données ; prudent."
+  }
+ ],
+ "processes": [
+  {
+   "id": "p-commande",
+   "name": "De la commande à la livraison",
+   "owner": "ops",
+   "steps": [
+    "Commande web",
+    "Préparation",
+    "Expédition",
+    "Livraison"
+   ]
+  },
+  {
+   "id": "p-retour",
+   "name": "Traitement d'un retour",
+   "owner": "client",
+   "steps": [
+    "Déclaration",
+    "Réception",
+    "Contrôle",
+    "Remboursement"
+   ]
+  }
+ ],
+ "systems": [
+  {
+   "id": "erp",
+   "name": "ERP",
+   "kind": "système",
+   "description": "Commandes, clients, retours."
+  },
+  {
+   "id": "wms",
+   "name": "WMS",
+   "kind": "système",
+   "description": "Stocks et préparation en entrepôt."
+  },
+  {
+   "id": "bi",
+   "name": "Tableau de bord BI",
+   "kind": "système",
+   "description": "Indicateurs mensuels vus par la direction."
+  }
+ ],
+ "history": [
+  {
+   "date": "2024-03",
+   "event": "Ouverture du troisième entrepôt"
+  },
+  {
+   "date": "2025-09",
+   "event": "Nouvelle procédure de retours"
+  },
+  {
+   "date": "2026-01",
+   "event": "Refonte du tableau de bord"
+  }
+ ]
+}

@@ -1,0 +1,677 @@
+{
+  "id": "orvane",
+  "name": "Orvane Logistique",
+  "tagline": "Prestataire logistique B2B et B2C, quatre entrepôts, un pays à desservir",
+  "sector": "Logistique et transport (prestation logistique pour compte de tiers)",
+  "fictional_notice": "Entreprise, personnes, pays, villes et chiffres entièrement fictifs. Toute ressemblance avec une organisation réelle serait fortuite.",
+  "country": {
+    "name": "Esterre",
+    "currency": "EUR",
+    "summary_md": "L'Esterre est un pays fictif d'environ 14 millions d'habitants, au climat tempéré. Une grande plaine agricole et industrielle au nord, un littoral touristique à l'ouest, une vallée centrale dense, un massif montagneux au sud (les Hautes-Terres) et un bassin industriel à l'est. Le réseau autoroutier relie bien le nord, la vallée et l'est ; le littoral est desservi par une seule autoroute côtière ; les Hautes-Terres n'ont que des routes nationales et départementales, souvent fermées ou ralenties en hiver.",
+    "regions": [
+      {
+        "id": "REG-PLN",
+        "name": "Plaine du Nord",
+        "population_m": 4.1,
+        "main_cities": [
+          "Ferlac",
+          "Ostrange",
+          "Bellerive-sur-Aume"
+        ],
+        "profile": "Région la plus peuplée, zones industrielles et logistiques, nombreux sièges de grands comptes. Réseau routier dense, trajets courts.",
+        "constraints": [
+          "Congestion aux abords de Ferlac aux heures de pointe",
+          "Peu de contraintes météo"
+        ]
+      },
+      {
+        "id": "REG-LIT",
+        "name": "Littoral",
+        "population_m": 2.6,
+        "main_cities": [
+          "Port-Ilien",
+          "Sablons",
+          "Cap-Vermeil"
+        ],
+        "profile": "Côte touristique, forte saisonnalité estivale de la consommation, beaucoup de livraisons à domicile (B2C).",
+        "constraints": [
+          "Une seule autoroute côtière : un accident ou une tempête coupe une partie de la région",
+          "Tempêtes d'hiver occasionnelles",
+          "Population doublée en juillet-août dans les stations"
+        ]
+      },
+      {
+        "id": "REG-VAL",
+        "name": "Vallée centrale",
+        "population_m": 3.4,
+        "main_cities": [
+          "Saint-Aubrac",
+          "Lunel-le-Haut",
+          "Varenne"
+        ],
+        "profile": "Axe de passage entre le nord et le sud, villes moyennes, mélange de commerce de détail et d'industrie légère.",
+        "constraints": [
+          "Travaux autoroutiers récurrents l'été"
+        ]
+      },
+      {
+        "id": "REG-HTR",
+        "name": "Hautes-Terres",
+        "population_m": 1.1,
+        "main_cities": [
+          "Corbières-Hautes",
+          "Vaux-de-Rime",
+          "Alzon"
+        ],
+        "profile": "Massif montagneux peu dense : stations, coopératives, hôpitaux et industries isolées. Peu de clients mais plusieurs grands comptes exigeants (santé, maintenance industrielle).",
+        "constraints": [
+          "Routes de montagne, cols fermés certains jours d'hiver",
+          "Adresses dispersées, tournées longues",
+          "Peu de relais et de points de dépôt : plus d'échecs de livraison qu'ailleurs quand le destinataire est absent"
+        ]
+      },
+      {
+        "id": "REG-BAS",
+        "name": "Bassin Est",
+        "population_m": 2.8,
+        "main_cities": [
+          "Morvel",
+          "Grandpré",
+          "Haute-Seille"
+        ],
+        "profile": "Ancien bassin industriel en reconversion, nombreux entrepôts de e-commerce, forte part de B2C.",
+        "constraints": [
+          "Hiver plus froid, verglas occasionnel",
+          "Bonne desserte ferroviaire mais peu utilisée pour le colis"
+        ]
+      }
+    ]
+  },
+  "history": [
+    {
+      "year": 1998,
+      "event": "Création à Ferlac par trois anciens cadres d'un transporteur régional, sous le nom « Orvane Stockage ». Un entrepôt de 12 000 m², deux clients industriels."
+    },
+    {
+      "year": 2006,
+      "event": "Ouverture de l'entrepôt de Saint-Aubrac pour servir la vallée et le sud. Premier contrat de distribution pour une enseigne de bricolage."
+    },
+    {
+      "year": 2011,
+      "event": "L'entreprise devient « Orvane Logistique ». Agrandissement de Ferlac (38 000 m²), premiers clients e-commerce."
+    },
+    {
+      "year": 2015,
+      "event": "Ouverture de Morvel (Bassin Est), dédié au colis B2C pour des e-commerçants. Mise en service du WMS actuel."
+    },
+    {
+      "year": 2018,
+      "event": "Ouverture de Port-Ilien, le plus petit site, pour le littoral et la saisonnalité estivale."
+    },
+    {
+      "year": 2021,
+      "event": "Entrée d'un fonds d'investissement minoritaire (30 %). Plan stratégique « Orvane 2026 » : croissance sur les grands comptes, objectif de marge opérationnelle de 6 %."
+    },
+    {
+      "year": 2024,
+      "event": "Arrivée de Bastien Morand comme directeur général. Création d'une cellule BI et d'un tableau de bord de direction unique."
+    },
+    {
+      "year": 2025,
+      "event": "Année de croissance (+7 % de volume). Pic de fin d'année difficile mais absorbé. Préparation d'offres premium pour les grands comptes."
+    },
+    {
+      "year": 2026,
+      "event": "Lancement de nouvelles offres de service au premier trimestre. Le taux de livraison à temps du tableau de bord se dégrade au printemps."
+    }
+  ],
+  "key_figures": {
+    "as_of": "2026-05-31",
+    "revenue_meur_2025": 118.4,
+    "operating_margin_pct_2025": 4.1,
+    "operating_margin_target_pct": 6.0,
+    "employees": 905,
+    "employees_breakdown": {
+      "entrepots_permanents": 690,
+      "transport_et_quais": 45,
+      "siege_et_fonctions_support": 170
+    },
+    "interim_fte_average_2025": 85,
+    "warehouses": 4,
+    "warehouse_surface_m2_total": 104000,
+    "orders_per_day_avg_2025": 1750,
+    "orders_per_day_peak_2025": 2450,
+    "active_b2b_clients": 940,
+    "key_accounts": 40,
+    "b2c_orders_share_pct": 43,
+    "carriers": 4,
+    "transport_spend_meur_2025": 31.2,
+    "transport_spend_share_of_costs_pct": 27,
+    "contractual_penalties_keur_2025": 410,
+    "notes": "Chiffres de gestion arrondis, issus du rapport annuel interne 2025, exprimés pour l'activité complète. Selon le profil de données choisi, les extractions fournies au consultant peuvent être un échantillon représentatif des commandes (par exemple environ 15 % en démonstration) : les volumes y sont proportionnellement plus faibles, les taux et les structures sont les mêmes."
+  },
+  "business_model_md": "Orvane stocke, prépare et expédie des marchandises **pour le compte de ses clients** (on parle de logistique pour compte de tiers). Trois familles de clients :\n\n- **Grands comptes (B2B-KEY)** : une quarantaine d'industriels, distributeurs et établissements de santé qui confient à Orvane une partie de leur distribution. Contrats pluriannuels, niveaux de service négociés, **pénalités** en cas de retard au-delà d'un seuil mensuel.\n- **Clients professionnels (B2B)** : environ 900 PME, artisans et enseignes. Tarifs standard, peu de pénalités, forte sensibilité au prix.\n- **E-commerçants (B2C)** : Orvane livre directement les consommateurs finaux de ses clients e-commerçants. Petits colis, volumes très saisonniers.\n\nOrvane facture au client un prix par commande préparée et expédiée, un loyer de stockage et refacture une partie du transport. Le transport est sous-traité à quatre transporteurs ; Orvane en porte le coût et la responsabilité vis-à-vis de ses clients. La marge se joue sur trois choses : la **productivité** des entrepôts (commandes préparées par heure travaillée), le **coût du transport** (prix par colis négocié) et la **qualité de service** (pénalités, fidélité des grands comptes).",
+  "departments": [
+    {
+      "id": "DG",
+      "name": "Direction générale",
+      "head": "bastien-morand",
+      "mission": "Fixer le cap, arbitrer entre croissance, marge et qualité de service, rendre compte au conseil et au fonds actionnaire.",
+      "kpis": [
+        "Marge opérationnelle",
+        "Croissance du chiffre d'affaires",
+        "Taux de livraison à temps (tableau de direction)",
+        "Fidélisation des grands comptes"
+      ],
+      "incentive_md": "Le DG est jugé par le conseil sur la marge et sur la croissance. Le taux de livraison à temps est le seul indicateur de service présenté au conseil."
+    },
+    {
+      "id": "COM",
+      "name": "Direction commerciale",
+      "head": "claire-vasseur",
+      "mission": "Gagner et conserver des clients, concevoir les offres de service, négocier les contrats.",
+      "kpis": [
+        "Chiffre d'affaires signé",
+        "Nombre de nouveaux contrats",
+        "Taux de renouvellement des grands comptes",
+        "Revenu des offres premium"
+      ],
+      "incentive_md": "La part variable de l'équipe commerciale dépend du chiffre d'affaires signé et des offres premium vendues. Elle ne dépend ni du coût de préparation ni du taux de livraison à temps."
+    },
+    {
+      "id": "OPS",
+      "name": "Direction des opérations",
+      "head": "hugo-lemaire",
+      "mission": "Faire fonctionner les quatre entrepôts : réception, stockage, préparation, expédition. Planifier les effectifs avec les RH.",
+      "kpis": [
+        "Productivité (lignes préparées par heure)",
+        "Coût de préparation par commande",
+        "Taux de commandes expédiées le jour prévu",
+        "Heures supplémentaires",
+        "Accidents du travail"
+      ],
+      "incentive_md": "Les responsables de site sont primés sur la productivité et le coût par commande, mesurés par site. Un site qui embauche pour absorber un pic dégrade sa productivité du mois."
+    },
+    {
+      "id": "ACH",
+      "name": "Achats transport",
+      "head": "nadia-ferhat",
+      "mission": "Sélectionner les transporteurs, négocier les contrats et les tarifs, suivre le respect des engagements contractuels.",
+      "kpis": [
+        "Coût moyen par colis",
+        "Économies annuelles réalisées",
+        "Conformité des transporteurs aux SLA contractuels"
+      ],
+      "incentive_md": "Objectif 2026 : −8 % sur le coût moyen par colis à périmètre constant. Les contrats transporteurs engagent un délai moyen trimestriel ; la conformité est mesurée sur ces termes, pas sur la satisfaction des clients d'Orvane."
+    },
+    {
+      "id": "BI",
+      "name": "Cellule BI et données",
+      "head": "julien-baret",
+      "mission": "Consolider les données des systèmes, produire le tableau de bord de direction et les analyses à la demande.",
+      "kpis": [
+        "Disponibilité du tableau de bord le 3e jour ouvré du mois",
+        "Nombre de demandes d'analyse traitées"
+      ],
+      "incentive_md": "Petite équipe (2 personnes) jugée sur la ponctualité des rapports. Peu de temps pour contrôler la qualité des flux entrants."
+    },
+    {
+      "id": "DSI",
+      "name": "Systèmes d'information",
+      "head": "laurent-py",
+      "mission": "Maintenir l'ERP, le WMS, le TMS et les interfaces avec les clients et les transporteurs.",
+      "kpis": [
+        "Disponibilité des applications",
+        "Nombre d'incidents majeurs",
+        "Respect du calendrier des projets"
+      ],
+      "incentive_md": "La DSI mesure ses changements à l'absence d'incident bloquant. Un changement qui fonctionne techniquement est considéré comme réussi."
+    },
+    {
+      "id": "RH",
+      "name": "Ressources humaines",
+      "head": "rachid-haddad",
+      "mission": "Recruter, former, gérer l'intérim, suivre l'absentéisme et le climat social.",
+      "kpis": [
+        "Taux d'absentéisme",
+        "Coût de l'intérim",
+        "Délai de recrutement",
+        "Turnover des préparateurs"
+      ],
+      "incentive_md": "Budget intérim plafonné par trimestre. Le recrutement d'un préparateur formé prend 2 à 4 semaines."
+    },
+    {
+      "id": "FIN",
+      "name": "Finance et contrôle de gestion",
+      "head": "elise-garnier",
+      "mission": "Budget, suivi des coûts, facturation, pénalités, reporting au conseil.",
+      "kpis": [
+        "Respect du budget",
+        "Délai de clôture mensuelle",
+        "Marge par client"
+      ],
+      "incentive_md": "Les pénalités clients sont comptabilisées en réduction du chiffre d'affaires, pas dans les coûts de transport : elles n'apparaissent pas dans le coût par colis suivi par les achats."
+    },
+    {
+      "id": "SC",
+      "name": "Service client",
+      "head": "amelie-costa",
+      "mission": "Répondre aux clients et aux destinataires, traiter les réclamations, déclencher les retours.",
+      "kpis": [
+        "Délai de réponse",
+        "Nombre de réclamations",
+        "Taux de résolution au premier contact"
+      ],
+      "incentive_md": "Le service client voit les plaintes avant tout le monde, mais ses données (tickets) ne sont pas reliées au tableau de direction."
+    }
+  ],
+  "people": [
+    {
+      "id": "bastien-morand",
+      "name": "Bastien Morand",
+      "role": "Directeur général",
+      "department": "DG",
+      "reports_to": null,
+      "since": "2024-03",
+      "profile_md": "Ancien directeur des opérations d'un groupe de distribution. Direct, pressé, veut des chiffres et une recommandation, pas un exposé de méthode. A promis au conseil une amélioration du service en 2026.",
+      "interlocutor": true
+    },
+    {
+      "id": "claire-vasseur",
+      "name": "Claire Vasseur",
+      "role": "Directrice commerciale",
+      "department": "COM",
+      "reports_to": "bastien-morand",
+      "since": "2019-09",
+      "profile_md": "Excellente négociatrice, très proche des grands comptes. A porté les nouvelles offres de 2026 et les considère comme sa réussite de l'année. Pense que la logistique « doit suivre le marché ».",
+      "interlocutor": true
+    },
+    {
+      "id": "romain-delorme",
+      "name": "Romain Delorme",
+      "role": "Responsable grands comptes",
+      "department": "COM",
+      "reports_to": "claire-vasseur",
+      "since": "2021-01",
+      "profile_md": "Gère au quotidien une dizaine de grands comptes. Reçoit les plaintes avant qu'elles ne remontent. Pragmatique, moins politique que sa directrice.",
+      "interlocutor": false
+    },
+    {
+      "id": "hugo-lemaire",
+      "name": "Hugo Lemaire",
+      "role": "Directeur des opérations",
+      "department": "OPS",
+      "reports_to": "bastien-morand",
+      "since": "2016-05",
+      "profile_md": "Vingt ans de terrain, respecté par les équipes. Méfiant envers le commercial et les « tableaux Excel ». Sa réponse habituelle à une crise : plus de bras.",
+      "interlocutor": true
+    },
+    {
+      "id": "thomas-kervella",
+      "name": "Thomas Kervella",
+      "role": "Responsable de l'entrepôt de Ferlac (WH-NOR)",
+      "department": "OPS",
+      "reports_to": "hugo-lemaire",
+      "since": "2019-09",
+      "profile_md": "Gère le plus gros site (environ 320 personnes). Très attaché à sa productivité, qui est la meilleure du groupe. Rapports hebdomadaires soignés, ton toujours rassurant.",
+      "interlocutor": false
+    },
+    {
+      "id": "sofia-almeida",
+      "name": "Sofia Almeida",
+      "role": "Cheffe d'équipe du soir, Ferlac",
+      "department": "OPS",
+      "reports_to": "thomas-kervella",
+      "since": "2020-10",
+      "profile_md": "Ancienne préparatrice devenue cheffe d'équipe. Connaît chaque préparateur. Loyale envers sa hiérarchie, peu à l'aise pour remonter une difficulté sans qu'on le lui demande.",
+      "interlocutor": true
+    },
+    {
+      "id": "marc-dupuis",
+      "name": "Marc Dupuis",
+      "role": "Responsable de l'entrepôt de Saint-Aubrac (WH-SUD)",
+      "department": "OPS",
+      "reports_to": "hugo-lemaire",
+      "since": "2026-03",
+      "profile_md": "Arrivé en mars 2026 d'un concurrent. A changé quelques habitudes (implantation, horaires de réunion), ce qui a fait grincer des dents. Rigoureux, susceptible quand on le met en cause.",
+      "interlocutor": true
+    },
+    {
+      "id": "helene-dufresne",
+      "name": "Hélène Dufresne",
+      "role": "Responsable de l'entrepôt de Morvel (WH-EST)",
+      "department": "OPS",
+      "reports_to": "hugo-lemaire",
+      "since": "2019-09",
+      "profile_md": "Dirige Morvel depuis 2019. Spécialiste du colis B2C à fort volume. Prudente, n'aime pas qu'on lui transfère des clients sans moyens : son équipe du soir est la plus petite du groupe.",
+      "interlocutor": false
+    },
+    {
+      "id": "paul-menard",
+      "name": "Paul Ménard",
+      "role": "Responsable de l'entrepôt de Port-Ilien (WH-OUE)",
+      "department": "OPS",
+      "reports_to": "hugo-lemaire",
+      "since": "2019-09",
+      "profile_md": "Petit site, très dépendant de la saison estivale et de l'autoroute côtière. Habitué à improviser.",
+      "interlocutor": false
+    },
+    {
+      "id": "nadia-ferhat",
+      "name": "Nadia Ferhat",
+      "role": "Responsable achats transport",
+      "department": "ACH",
+      "reports_to": "elise-garnier",
+      "since": "2022-11",
+      "profile_md": "Acheteuse rigoureuse, maîtrise les contrats et les grilles tarifaires. Sous pression pour atteindre son objectif d'économies 2026. Raisonne en conformité contractuelle.",
+      "interlocutor": true
+    },
+    {
+      "id": "julien-baret",
+      "name": "Julien Baret",
+      "role": "Responsable BI",
+      "department": "BI",
+      "reports_to": "bastien-morand",
+      "since": "2024-06",
+      "profile_md": "A construit seul le tableau de bord de direction en 2024. Compétent, débordé, un peu défensif sur ses choix de calcul. Change d'avis devant une preuve.",
+      "interlocutor": true
+    },
+    {
+      "id": "laurent-py",
+      "name": "Laurent Py",
+      "role": "Directeur des systèmes d'information",
+      "department": "DSI",
+      "reports_to": "elise-garnier",
+      "since": "2012-01",
+      "profile_md": "Gère une équipe de six personnes et beaucoup d'interfaces. Tient un journal des changements à jour, que personne d'autre ne lit.",
+      "interlocutor": false
+    },
+    {
+      "id": "rachid-haddad",
+      "name": "Rachid Haddad",
+      "role": "Directeur des ressources humaines",
+      "department": "RH",
+      "reports_to": "bastien-morand",
+      "since": "2019-03",
+      "profile_md": "Attentif au climat social. Suit l'absentéisme par site chaque mois, rarement par équipe.",
+      "interlocutor": false
+    },
+    {
+      "id": "elise-garnier",
+      "name": "Élise Garnier",
+      "role": "Directrice administrative et financière",
+      "department": "FIN",
+      "reports_to": "bastien-morand",
+      "since": "2018-09",
+      "profile_md": "Garante du budget. Exigera un chiffrage de toute décision et rappellera l'enveloppe disponible.",
+      "interlocutor": false
+    },
+    {
+      "id": "amelie-costa",
+      "name": "Amélie Costa",
+      "role": "Responsable du service client",
+      "department": "SC",
+      "reports_to": "claire-vasseur",
+      "since": "2020-02",
+      "profile_md": "Voit remonter les plaintes de destinataires et de clients. Ses impressions sont précieuses mais non chiffrées.",
+      "interlocutor": false
+    },
+    {
+      "id": "lea-fontaine",
+      "name": "Léa Fontaine",
+      "role": "Contrôleuse de gestion",
+      "department": "FIN",
+      "reports_to": "elise-garnier",
+      "since": "2023-04",
+      "profile_md": "Prépare les marges par client et le suivi des pénalités. Connaît bien les chiffres, moins le terrain.",
+      "interlocutor": false
+    }
+  ],
+  "sites": [
+    {
+      "id": "WH-NOR",
+      "name": "Ferlac",
+      "city": "Ferlac",
+      "region": "REG-PLN",
+      "surface_m2": 38000,
+      "opened": 1998,
+      "staff_permanent": 320,
+      "role": "Plus grand site, généraliste. Sert la Plaine du Nord, une partie de la Vallée centrale et la majorité des grands comptes.",
+      "shifts": "Équipe du matin 6 h–14 h, équipe du soir 14 h–22 h, du lundi au vendredi ; samedi matin en période de pic.",
+      "carrier_pickups": "Enlèvements quotidiens à 12 h 30 et 19 h."
+    },
+    {
+      "id": "WH-SUD",
+      "name": "Saint-Aubrac",
+      "city": "Saint-Aubrac",
+      "region": "REG-VAL",
+      "surface_m2": 26000,
+      "opened": 2006,
+      "staff_permanent": 170,
+      "role": "Sert la Vallée centrale et les Hautes-Terres ; clients de bricolage, d'industrie et de santé.",
+      "shifts": "Matin 6 h–14 h, soir 14 h–22 h.",
+      "carrier_pickups": "Enlèvements quotidiens à 12 h 30 et 19 h."
+    },
+    {
+      "id": "WH-EST",
+      "name": "Morvel",
+      "city": "Morvel",
+      "region": "REG-BAS",
+      "surface_m2": 24000,
+      "opened": 2015,
+      "staff_permanent": 140,
+      "role": "Spécialisé dans le petit colis B2C pour les e-commerçants ; sert le Bassin Est, une partie des Hautes-Terres et du pays en B2C.",
+      "shifts": "Matin 6 h–14 h (équipe principale), soir 14 h–22 h (équipe réduite).",
+      "carrier_pickups": "Enlèvements quotidiens à 12 h 30 et 19 h."
+    },
+    {
+      "id": "WH-OUE",
+      "name": "Port-Ilien",
+      "city": "Port-Ilien",
+      "region": "REG-LIT",
+      "surface_m2": 16000,
+      "opened": 2018,
+      "staff_permanent": 60,
+      "role": "Petit site saisonnier pour le Littoral.",
+      "shifts": "Matin 6 h–14 h, soir 14 h–22 h.",
+      "carrier_pickups": "Enlèvements quotidiens à 12 h 30 et 19 h."
+    }
+  ],
+  "carriers": [
+    {
+      "id": "CAR-CELER",
+      "name": "Celer Fret",
+      "positioning": "Messagerie premium nationale, réputée fiable, la plus chère.",
+      "typical_use": "Grands comptes, régions difficiles, envois urgents."
+    },
+    {
+      "id": "CAR-BRUME",
+      "name": "Brume Transports",
+      "positioning": "Messagerie économique nationale, réseau de sous-traitants locaux.",
+      "typical_use": "Envois B2B standard vers les grandes agglomérations."
+    },
+    {
+      "id": "CAR-AXE",
+      "name": "Axe Route",
+      "positioning": "Transporteur régional, solide sur la Vallée centrale et le Bassin Est.",
+      "typical_use": "Palettes et colis B2B régionaux."
+    },
+    {
+      "id": "CAR-COURLIS",
+      "name": "Courlis Express",
+      "positioning": "Spécialiste du colis léger et de la livraison à domicile.",
+      "typical_use": "B2C, surtout Littoral et Bassin Est."
+    }
+  ],
+  "segments": [
+    {
+      "id": "B2B-KEY",
+      "name": "Grands comptes",
+      "summary": "Contrats négociés, SLA et pénalités, commandes régulières de taille moyenne."
+    },
+    {
+      "id": "B2B",
+      "name": "Professionnels",
+      "summary": "PME et enseignes, tarifs standard, commandes de toutes tailles."
+    },
+    {
+      "id": "B2C",
+      "name": "Consommateurs (pour le compte d'e-commerçants)",
+      "summary": "Petits colis, livraison à domicile, forte saisonnalité."
+    }
+  ],
+  "service_levels": [
+    {
+      "id": "STANDARD",
+      "name": "Standard",
+      "summary": "Niveau de service historique. Heure limite de commande et délai promis selon la grille commerciale en vigueur."
+    },
+    {
+      "id": "EXPRESS",
+      "name": "Express",
+      "summary": "Niveau de service premium réservé à certains clients, introduit en 2026. Voir la note commerciale de lancement."
+    }
+  ],
+  "processes": [
+    {
+      "id": "P1",
+      "name": "Prise de commande",
+      "steps_md": "Le client transmet sa commande par échange de données informatisé (EDI), par le portail client ou par l'interface de sa boutique en ligne. L'ERP la contrôle (client, références, stock disponible), calcule la **date promise** selon le niveau de service et l'heure de réception, puis la met en attente de libération.",
+      "owner": "COM / DSI",
+      "systems": [
+        "ERP"
+      ]
+    },
+    {
+      "id": "P2",
+      "name": "Libération et ordonnancement",
+      "steps_md": "Plusieurs fois par jour, le WMS regroupe les commandes libérées en **vagues de préparation** par zone et par heure d'enlèvement visée. Une règle de priorité décide quelles commandes passent en premier quand la capacité ne suffit pas.",
+      "owner": "OPS",
+      "systems": [
+        "ERP",
+        "WMS"
+      ]
+    },
+    {
+      "id": "P3",
+      "name": "Préparation (picking) et emballage",
+      "steps_md": "Les préparateurs prélèvent les articles dans les allées, les contrôlent et les emballent. La capacité d'une équipe dépend du nombre de personnes présentes, de leur expérience et de la taille des commandes. Une commande non terminée avant l'enlèvement attend le suivant.",
+      "owner": "OPS",
+      "systems": [
+        "WMS",
+        "SIRH"
+      ]
+    },
+    {
+      "id": "P4",
+      "name": "Expédition et remise au transporteur",
+      "steps_md": "Les colis sont regroupés sur les quais par transporteur et remis lors des **enlèvements** à heure fixe. La remise crée l'expédition dans le TMS.",
+      "owner": "OPS",
+      "systems": [
+        "WMS",
+        "TMS"
+      ]
+    },
+    {
+      "id": "P5",
+      "name": "Transport et livraison",
+      "steps_md": "Le transporteur achemine le colis via ses plateformes puis le livre. Il renvoie des **événements de suivi** (pris en charge, en transit, en cours de livraison, échec, livré) par des connecteurs informatiques. Un échec de livraison entraîne une nouvelle présentation, souvent le lendemain.",
+      "owner": "ACH (contrat) / transporteurs",
+      "systems": [
+        "TMS"
+      ]
+    },
+    {
+      "id": "P6",
+      "name": "Retours",
+      "steps_md": "Le destinataire ou le client déclenche un retour via le service client. Le colis revient à l'entrepôt, est contrôlé puis remis en stock ou détruit. Le motif du retour est enregistré dans l'ERP.",
+      "owner": "SC / OPS",
+      "systems": [
+        "ERP",
+        "TMS",
+        "WMS"
+      ]
+    },
+    {
+      "id": "P7",
+      "name": "Planification des effectifs",
+      "steps_md": "Chaque semaine, les responsables de site estiment le volume attendu et planifient les effectifs par équipe avec les RH : permanents, heures supplémentaires, intérimaires. L'absentéisme est suivi dans le SIRH.",
+      "owner": "OPS / RH",
+      "systems": [
+        "SIRH",
+        "WMS"
+      ]
+    },
+    {
+      "id": "P8",
+      "name": "Facturation, pénalités et pilotage",
+      "steps_md": "La finance facture les clients chaque mois et calcule les pénalités contractuelles des grands comptes à partir des retards constatés. La cellule BI consolide les données et publie le tableau de bord de direction le 3e jour ouvré du mois.",
+      "owner": "FIN / BI",
+      "systems": [
+        "ERP",
+        "BI"
+      ]
+    }
+  ],
+  "systems": [
+    {
+      "id": "ERP",
+      "name": "ERP de gestion",
+      "schema": "erp",
+      "knows_md": "Les clients et leur segment, les produits, les commandes (heure de réception, entrepôt affecté, niveau de service, date promise, statut, annulation), les lignes de commande, les retours et leur motif.",
+      "does_not_know_md": "Ce qui se passe physiquement dans l'entrepôt ou chez le transporteur, au-delà du statut final.",
+      "known_defects_md": "La date promise est recalculée si une commande est modifiée ; quelques commandes de test subsistent."
+    },
+    {
+      "id": "WMS",
+      "name": "Système de gestion d'entrepôt",
+      "schema": "wms",
+      "knows_md": "Les entrepôts, le stock quotidien par référence, les vagues de préparation (début, fin, nombre de commandes, équipe), les équipes et leurs horaires.",
+      "does_not_know_md": "Les promesses faites au client, les effectifs réellement présents (il ne voit que les connexions des terminaux).",
+      "known_defects_md": "Les horodatages sont en heure locale ; une vague interrompue peut apparaître deux fois."
+    },
+    {
+      "id": "TMS",
+      "name": "Système de gestion du transport",
+      "schema": "tms",
+      "knows_md": "Les transporteurs, leurs contrats et tarifs, les expéditions (transporteur, région, date de remise), les événements de suivi reçus des transporteurs avec leur horodatage et leur date d'intégration.",
+      "does_not_know_md": "La date promise au client (elle vient de l'ERP) ; la qualité des données envoyées par chaque transporteur.",
+      "known_defects_md": "Chaque transporteur a son propre connecteur ; les événements arrivent parfois en retard, en désordre ou en double."
+    },
+    {
+      "id": "SIRH",
+      "name": "Système d'information RH",
+      "schema": "hr",
+      "knows_md": "Les effectifs planifiés et présents par entrepôt, jour et équipe ; les absences et leur motif.",
+      "does_not_know_md": "La charge de travail réelle de chaque équipe.",
+      "known_defects_md": "Les intérimaires sont saisis avec quelques jours de retard."
+    },
+    {
+      "id": "REF",
+      "name": "Référentiels",
+      "schema": "ref",
+      "knows_md": "Le calendrier (jours ouvrés, jours fériés de l'Esterre), les régions et les villes.",
+      "does_not_know_md": "—",
+      "known_defects_md": "—"
+    },
+    {
+      "id": "BI",
+      "name": "Tableau de bord de direction",
+      "schema": "bi",
+      "knows_md": "Le taux de livraison à temps mensuel tel que présenté à la direction, et la vue SQL qui le calcule à partir de l'ERP et du TMS.",
+      "does_not_know_md": "Tout ce qui n'est pas dans sa vue de calcul : il hérite des choix de définition et des défauts des sources.",
+      "known_defects_md": "Définition documentée de façon succincte dans le dictionnaire des KPI."
+    }
+  ],
+  "calendar_notes_md": "Jours ouvrés du lundi au vendredi. Jours fériés de l'Esterre : 1er janvier, lundi de Pâques, 1er mai, 8 mai, Ascension, lundi de Pentecôte, 14 juillet (fête de la Fédération), 15 août, 1er novembre, 11 novembre, 25 décembre. Saisonnalité : pic de novembre-décembre (achats de fin d'année), creux en août pour le B2B, pointe estivale du B2C sur le Littoral. Les lundis concentrent le volume du week-end pour le B2C.",
+  "glossary_refs": [
+    "OTD",
+    "SLA",
+    "vague de préparation",
+    "enlèvement",
+    "heure limite de commande",
+    "date promise",
+    "grand compte",
+    "intérim"
+  ]
+}

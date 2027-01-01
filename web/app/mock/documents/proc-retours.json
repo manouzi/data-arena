@@ -1,0 +1,8 @@
+{
+ "id": "proc-retours",
+ "title": "Procédure de traitement des retours clients",
+ "author": "Service client",
+ "date": "2025-09-15",
+ "kind": "procédure",
+ "body_md": "# Traitement des retours\n\nUn retour est **créé** lorsque le client le déclare en ligne, puis **reçu** à l'entrepôt, puis **contrôlé**.\n\n| Étape | Système | Délai cible |\n|---|---|---|\n| Déclaration | site web | — |\n| Réception | entrepôt | 5 jours |\n| Contrôle | entrepôt | 2 jours |\n\nLe motif saisi par le client est libre ; le motif contrôlé est codifié."
+}

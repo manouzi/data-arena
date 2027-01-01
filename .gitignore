@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+/data/
+var/
+docs/portal/site/
+.claude/worktrees/
+node_modules/

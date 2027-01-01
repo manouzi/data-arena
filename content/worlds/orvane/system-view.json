@@ -1,0 +1,839 @@
+{
+ "world": "orvane",
+ "notes": "Niveaux 0 et 1 seulement (visibles par le joueur). Aucune relation causale n'est affirmée ici : les liens décrivent des flux de données, de matière, d'argent et d'information. Le niveau 2 est scellé.",
+ "nodes": [
+  {
+   "id": "ext-clients",
+   "label": "Clients (grands comptes, professionnels, e-commerçants)",
+   "kind": "external",
+   "level": 0,
+   "summary": "Passent les commandes, paient le service, appliquent des pénalités contractuelles (grands comptes).",
+   "inputs": [
+    "Livraisons",
+    "Factures",
+    "Offres de service"
+   ],
+   "outputs": [
+    "Commandes",
+    "Paiements",
+    "Pénalités",
+    "Réclamations"
+   ],
+   "depends_on": [],
+   "if_changed": "Un client qui part emporte du volume et de la marge ; un client gagné ajoute du volume que les entrepôts doivent absorber."
+  },
+  {
+   "id": "ext-transporteurs",
+   "label": "Transporteurs (Celer, Brume, Axe, Courlis)",
+   "kind": "external",
+   "level": 0,
+   "summary": "Acheminent et livrent les colis, envoient les événements de suivi.",
+   "inputs": [
+    "Colis remis aux enlèvements",
+    "Contrats et tarifs"
+   ],
+   "outputs": [
+    "Livraisons",
+    "Événements de suivi",
+    "Factures transport"
+   ],
+   "depends_on": [
+    "sys-tms"
+   ],
+   "if_changed": "Changer de transporteur modifie le coût, le délai et la régularité, et l'origine des données de suivi."
+  },
+  {
+   "id": "dep-dg",
+   "label": "Direction générale",
+   "kind": "department",
+   "level": 0,
+   "summary": "Arbitre entre croissance, marge et service ; présente le tableau de bord au conseil.",
+   "inputs": [
+    "Tableau de bord de direction",
+    "Propositions des directions"
+   ],
+   "outputs": [
+    "Objectifs",
+    "Budget",
+    "Décisions"
+   ],
+   "depends_on": [
+    "sys-bi"
+   ],
+   "if_changed": "Ce que la direction regarde oriente ce que les directions optimisent."
+  },
+  {
+   "id": "dep-com",
+   "label": "Direction commerciale",
+   "kind": "department",
+   "level": 0,
+   "summary": "Conçoit les offres, signe les contrats, fixe les promesses de service faites aux clients.",
+   "inputs": [
+    "Demandes des clients",
+    "Objectifs de chiffre d'affaires"
+   ],
+   "outputs": [
+    "Contrats",
+    "Offres et niveaux de service",
+    "Paramètres de promesse"
+   ],
+   "depends_on": [
+    "ext-clients"
+   ],
+   "if_changed": "Une promesse plus exigeante attire des clients et augmente ce qu'il faut tenir."
+  },
+  {
+   "id": "dep-ops",
+   "label": "Direction des opérations (4 entrepôts)",
+   "kind": "department",
+   "level": 0,
+   "summary": "Réceptionne, stocke, prépare et expédie. Planifie les équipes avec les RH.",
+   "inputs": [
+    "Commandes libérées",
+    "Effectifs",
+    "Règles de priorité"
+   ],
+   "outputs": [
+    "Colis prêts aux enlèvements",
+    "Heures travaillées"
+   ],
+   "depends_on": [
+    "sys-wms",
+    "dep-rh"
+   ],
+   "if_changed": "Modifier capacité, horaires ou règles change ce qui part à temps, et où s'accumulent les retards."
+  },
+  {
+   "id": "dep-ach",
+   "label": "Achats transport",
+   "kind": "department",
+   "level": 0,
+   "summary": "Choisit les transporteurs et négocie les contrats.",
+   "inputs": [
+    "Offres des transporteurs",
+    "Objectif d'économies"
+   ],
+   "outputs": [
+    "Contrats transporteur",
+    "Affectation transporteur par région"
+   ],
+   "depends_on": [
+    "ext-transporteurs"
+   ],
+   "if_changed": "Un choix optimisé sur le coût par colis peut avoir des effets hors de ce que mesurent les achats."
+  },
+  {
+   "id": "dep-bi",
+   "label": "Cellule BI",
+   "kind": "department",
+   "level": 0,
+   "summary": "Consolide les données et publie le tableau de bord de direction.",
+   "inputs": [
+    "Données ERP, WMS, TMS, SIRH"
+   ],
+   "outputs": [
+    "Tableau de bord",
+    "Analyses"
+   ],
+   "depends_on": [
+    "sys-erp",
+    "sys-tms",
+    "sys-bi"
+   ],
+   "if_changed": "Une règle de calcul changée modifie le chiffre vu par tous, sans que la réalité ait bougé."
+  },
+  {
+   "id": "dep-dsi",
+   "label": "Systèmes d'information",
+   "kind": "department",
+   "level": 0,
+   "summary": "Maintient les applications et les connecteurs avec clients et transporteurs.",
+   "inputs": [
+    "Demandes de changement"
+   ],
+   "outputs": [
+    "Applications",
+    "Connecteurs",
+    "Journal des changements"
+   ],
+   "depends_on": [],
+   "if_changed": "Tout changement technique peut altérer la donnée en aval, même s'il « fonctionne »."
+  },
+  {
+   "id": "dep-rh",
+   "label": "Ressources humaines",
+   "kind": "department",
+   "level": 0,
+   "summary": "Recrute, gère l'intérim, suit l'absentéisme.",
+   "inputs": [
+    "Besoins des sites",
+    "Budget intérim"
+   ],
+   "outputs": [
+    "Effectifs planifiés",
+    "Intérimaires",
+    "Suivi des absences"
+   ],
+   "depends_on": [
+    "sys-sirh"
+   ],
+   "if_changed": "Le délai de recrutement fixe la vitesse à laquelle la capacité peut suivre la demande."
+  },
+  {
+   "id": "dep-fin",
+   "label": "Finance et contrôle de gestion",
+   "kind": "department",
+   "level": 0,
+   "summary": "Budget, facturation, pénalités, marge par client.",
+   "inputs": [
+    "Volumes facturés",
+    "Factures transport",
+    "Retards constatés"
+   ],
+   "outputs": [
+    "Factures clients",
+    "Pénalités",
+    "Budget"
+   ],
+   "depends_on": [
+    "sys-erp"
+   ],
+   "if_changed": "La manière de comptabiliser un coût décide de qui le voit."
+  },
+  {
+   "id": "dep-sc",
+   "label": "Service client",
+   "kind": "department",
+   "level": 0,
+   "summary": "Répond aux clients et destinataires, traite réclamations et retours.",
+   "inputs": [
+    "Réclamations",
+    "Demandes de retour"
+   ],
+   "outputs": [
+    "Retours déclenchés",
+    "Signalements"
+   ],
+   "depends_on": [
+    "sys-erp"
+   ],
+   "if_changed": "Signal précoce des problèmes, mais non relié au tableau de direction."
+  },
+  {
+   "id": "sys-erp",
+   "label": "ERP (schéma erp)",
+   "kind": "system",
+   "level": 0,
+   "summary": "Clients, produits, commandes, lignes, retours ; calcule la date promise.",
+   "inputs": [
+    "Commandes clients",
+    "Paramètres d'offre"
+   ],
+   "outputs": [
+    "Commandes à libérer",
+    "Dates promises",
+    "Statuts"
+   ],
+   "depends_on": [],
+   "if_changed": "La date promise est la référence de tout calcul de ponctualité."
+  },
+  {
+   "id": "sys-wms",
+   "label": "WMS (schéma wms)",
+   "kind": "system",
+   "level": 0,
+   "summary": "Stock, vagues de préparation, équipes.",
+   "inputs": [
+    "Commandes libérées"
+   ],
+   "outputs": [
+    "Vagues",
+    "Colis prêts"
+   ],
+   "depends_on": [
+    "sys-erp"
+   ],
+   "if_changed": "Les règles d'ordonnancement du WMS décident de qui passe en premier."
+  },
+  {
+   "id": "sys-tms",
+   "label": "TMS (schéma tms)",
+   "kind": "system",
+   "level": 0,
+   "summary": "Transporteurs, contrats, expéditions, événements de suivi.",
+   "inputs": [
+    "Remises transporteur",
+    "Flux de suivi des transporteurs"
+   ],
+   "outputs": [
+    "Expéditions",
+    "Événements de suivi"
+   ],
+   "depends_on": [
+    "sys-wms",
+    "ext-transporteurs"
+   ],
+   "if_changed": "Le TMS ne fait que recevoir ce que les connecteurs lui envoient."
+  },
+  {
+   "id": "sys-sirh",
+   "label": "SIRH (schéma hr)",
+   "kind": "system",
+   "level": 0,
+   "summary": "Effectifs planifiés et présents, absences.",
+   "inputs": [
+    "Plannings",
+    "Déclarations d'absence"
+   ],
+   "outputs": [
+    "Effectifs par équipe"
+   ],
+   "depends_on": [],
+   "if_changed": "—"
+  },
+  {
+   "id": "sys-ref",
+   "label": "Référentiels (schéma ref)",
+   "kind": "system",
+   "level": 0,
+   "summary": "Calendrier, régions, villes.",
+   "inputs": [],
+   "outputs": [
+    "Jours ouvrés",
+    "Géographie"
+   ],
+   "depends_on": [],
+   "if_changed": "Une erreur de calendrier fausse toutes les dates promises."
+  },
+  {
+   "id": "sys-bi",
+   "label": "Tableau de bord (schéma bi)",
+   "kind": "system",
+   "level": 0,
+   "summary": "Taux de livraison à temps mensuel et vue SQL de calcul.",
+   "inputs": [
+    "ERP",
+    "TMS"
+   ],
+   "outputs": [
+    "Indicateur mensuel"
+   ],
+   "depends_on": [
+    "sys-erp",
+    "sys-tms"
+   ],
+   "if_changed": "Hérite des choix de définition et des défauts des sources."
+  },
+  {
+   "id": "proc-commande",
+   "label": "Prise de commande (P1)",
+   "kind": "process",
+   "level": 1,
+   "summary": "Réception, contrôle, calcul de la date promise selon le niveau de service et l'heure de réception.",
+   "inputs": [
+    "Commandes clients",
+    "Grille commerciale (heures limites, délais)",
+    "Calendrier"
+   ],
+   "outputs": [
+    "Commande avec date promise"
+   ],
+   "depends_on": [
+    "sys-erp",
+    "sys-ref"
+   ],
+   "if_changed": "Changer l'heure limite ou le délai promis change la quantité de travail qui arrive à chaque heure de la journée."
+  },
+  {
+   "id": "stock-attente",
+   "label": "Commandes en attente de préparation",
+   "kind": "stock",
+   "level": 1,
+   "summary": "Stock d'information : commandes libérées et non encore préparées, par entrepôt. Il monte quand l'arrivée dépasse ce que l'équipe peut traiter.",
+   "inputs": [
+    "Commandes libérées"
+   ],
+   "outputs": [
+    "Commandes prises en vague"
+   ],
+   "depends_on": [
+    "proc-ordonnancement"
+   ],
+   "if_changed": "Un stock d'attente qui ne se vide pas en fin de journée reporte du travail sur le lendemain."
+  },
+  {
+   "id": "proc-ordonnancement",
+   "label": "Libération et ordonnancement (P2)",
+   "kind": "process",
+   "level": 1,
+   "summary": "Le WMS forme des vagues par zone et par enlèvement visé, selon une règle de priorité.",
+   "inputs": [
+    "Commandes en attente",
+    "Règle de priorité",
+    "Horaires d'enlèvement"
+   ],
+   "outputs": [
+    "Vagues de préparation"
+   ],
+   "depends_on": [
+    "sys-wms"
+   ],
+   "if_changed": "La règle de priorité décide quelles commandes attendent quand la capacité manque."
+  },
+  {
+   "id": "proc-preparation",
+   "label": "Préparation et emballage (P3)",
+   "kind": "process",
+   "level": 1,
+   "summary": "Prélèvement, contrôle, emballage par les équipes du matin et du soir.",
+   "inputs": [
+    "Vagues",
+    "Préparateurs présents",
+    "Stock disponible"
+   ],
+   "outputs": [
+    "Colis prêts"
+   ],
+   "depends_on": [
+    "proc-planif",
+    "sys-wms"
+   ],
+   "if_changed": "La capacité dépend des présents, pas des inscrits au planning."
+  },
+  {
+   "id": "proc-expedition",
+   "label": "Expédition et enlèvement (P4)",
+   "kind": "process",
+   "level": 1,
+   "summary": "Les colis prêts partent aux enlèvements à heure fixe ; sinon ils attendent le suivant.",
+   "inputs": [
+    "Colis prêts",
+    "Horaires d'enlèvement"
+   ],
+   "outputs": [
+    "Expéditions créées dans le TMS"
+   ],
+   "depends_on": [
+    "proc-preparation"
+   ],
+   "if_changed": "Un colis prêt cinq minutes après l'enlèvement perd souvent une journée."
+  },
+  {
+   "id": "stock-transit",
+   "label": "Colis en transit",
+   "kind": "stock",
+   "level": 1,
+   "summary": "Colis remis au transporteur et pas encore livrés.",
+   "inputs": [
+    "Expéditions"
+   ],
+   "outputs": [
+    "Livraisons",
+    "Échecs de livraison"
+   ],
+   "depends_on": [
+    "proc-transport"
+   ],
+   "if_changed": "—"
+  },
+  {
+   "id": "proc-transport",
+   "label": "Transport et livraison (P5)",
+   "kind": "process",
+   "level": 1,
+   "summary": "Acheminement, tournée, livraison ou échec puis nouvelle présentation.",
+   "inputs": [
+    "Colis remis",
+    "Contrat transporteur",
+    "Géographie de la région"
+   ],
+   "outputs": [
+    "Livraisons",
+    "Événements de suivi"
+   ],
+   "depends_on": [
+    "ext-transporteurs"
+   ],
+   "if_changed": "Le délai et sa régularité dépendent du transporteur et de la région."
+  },
+  {
+   "id": "proc-suivi",
+   "label": "Collecte des événements de suivi",
+   "kind": "process",
+   "level": 1,
+   "summary": "Chaque transporteur envoie ses événements par un connecteur ; le TMS les intègre avec un horodatage d'événement et un horodatage d'intégration.",
+   "inputs": [
+    "Flux des transporteurs"
+   ],
+   "outputs": [
+    "Table des événements de suivi"
+   ],
+   "depends_on": [
+    "dep-dsi",
+    "sys-tms"
+   ],
+   "if_changed": "Chaque transporteur a son connecteur : la qualité des données de suivi varie d'un flux à l'autre."
+  },
+  {
+   "id": "proc-retours",
+   "label": "Retours (P6)",
+   "kind": "process",
+   "level": 1,
+   "summary": "Déclenchement par le service client, retour physique, contrôle, remise en stock.",
+   "inputs": [
+    "Demandes de retour"
+   ],
+   "outputs": [
+    "Retours enregistrés",
+    "Stock remis"
+   ],
+   "depends_on": [
+    "dep-sc",
+    "sys-erp"
+   ],
+   "if_changed": "—"
+  },
+  {
+   "id": "proc-planif",
+   "label": "Planification des effectifs (P7)",
+   "kind": "process",
+   "level": 1,
+   "summary": "Estimation hebdomadaire du volume et planification par équipe : permanents, heures supplémentaires, intérim.",
+   "inputs": [
+    "Prévision de volume",
+    "Budget intérim",
+    "Absences"
+   ],
+   "outputs": [
+    "Effectifs planifiés"
+   ],
+   "depends_on": [
+    "dep-rh",
+    "sys-sirh"
+   ],
+   "if_changed": "Planifier sur un volume moyen laisse peu de marge les jours de pointe ; recruter prend plusieurs semaines."
+  },
+  {
+   "id": "proc-pilotage",
+   "label": "Facturation, pénalités et pilotage (P8)",
+   "kind": "process",
+   "level": 1,
+   "summary": "Facturation mensuelle, pénalités des grands comptes, tableau de bord publié le 3e jour ouvré.",
+   "inputs": [
+    "Commandes livrées",
+    "Retards constatés",
+    "Factures transporteurs"
+   ],
+   "outputs": [
+    "Factures",
+    "Pénalités",
+    "Tableau de bord"
+   ],
+   "depends_on": [
+    "sys-bi",
+    "dep-fin"
+   ],
+   "if_changed": "—"
+  },
+  {
+   "id": "flow-argent",
+   "label": "Flux d'argent",
+   "kind": "flow",
+   "level": 1,
+   "summary": "Les clients paient par commande et par stockage ; Orvane paie les transporteurs, les salaires, l'intérim ; les pénalités réduisent le chiffre d'affaires.",
+   "inputs": [
+    "Factures clients"
+   ],
+   "outputs": [
+    "Paiements transporteurs",
+    "Salaires"
+   ],
+   "depends_on": [
+    "dep-fin"
+   ],
+   "if_changed": "Un coût enregistré ailleurs que là où il naît n'est vu par personne."
+  }
+ ],
+ "edges": [
+  {
+   "from": "ext-clients",
+   "to": "sys-erp",
+   "label": "commandes",
+   "kind": "data",
+   "level": 0
+  },
+  {
+   "from": "dep-com",
+   "to": "ext-clients",
+   "label": "offres, contrats",
+   "kind": "information",
+   "level": 0
+  },
+  {
+   "from": "dep-com",
+   "to": "sys-erp",
+   "label": "paramètres de promesse",
+   "kind": "data",
+   "level": 0
+  },
+  {
+   "from": "sys-erp",
+   "to": "sys-wms",
+   "label": "commandes libérées",
+   "kind": "data",
+   "level": 0
+  },
+  {
+   "from": "dep-ops",
+   "to": "sys-wms",
+   "label": "préparation",
+   "kind": "data",
+   "level": 0
+  },
+  {
+   "from": "sys-wms",
+   "to": "sys-tms",
+   "label": "remises transporteur",
+   "kind": "data",
+   "level": 0
+  },
+  {
+   "from": "ext-transporteurs",
+   "to": "sys-tms",
+   "label": "événements de suivi",
+   "kind": "data",
+   "level": 0
+  },
+  {
+   "from": "dep-ach",
+   "to": "ext-transporteurs",
+   "label": "contrats",
+   "kind": "money",
+   "level": 0
+  },
+  {
+   "from": "sys-sirh",
+   "to": "dep-ops",
+   "label": "effectifs",
+   "kind": "information",
+   "level": 0
+  },
+  {
+   "from": "dep-rh",
+   "to": "sys-sirh",
+   "label": "plannings, absences",
+   "kind": "data",
+   "level": 0
+  },
+  {
+   "from": "sys-erp",
+   "to": "sys-bi",
+   "label": "commandes",
+   "kind": "data",
+   "level": 0
+  },
+  {
+   "from": "sys-tms",
+   "to": "sys-bi",
+   "label": "livraisons",
+   "kind": "data",
+   "level": 0
+  },
+  {
+   "from": "sys-bi",
+   "to": "dep-dg",
+   "label": "tableau de bord",
+   "kind": "information",
+   "level": 0
+  },
+  {
+   "from": "dep-dg",
+   "to": "dep-com",
+   "label": "objectifs",
+   "kind": "information",
+   "level": 0
+  },
+  {
+   "from": "dep-dg",
+   "to": "dep-ops",
+   "label": "objectifs",
+   "kind": "information",
+   "level": 0
+  },
+  {
+   "from": "dep-dg",
+   "to": "dep-ach",
+   "label": "objectifs",
+   "kind": "information",
+   "level": 0
+  },
+  {
+   "from": "dep-dsi",
+   "to": "sys-tms",
+   "label": "connecteurs",
+   "kind": "data",
+   "level": 0
+  },
+  {
+   "from": "dep-dsi",
+   "to": "sys-erp",
+   "label": "maintenance",
+   "kind": "data",
+   "level": 0
+  },
+  {
+   "from": "dep-fin",
+   "to": "ext-clients",
+   "label": "factures, pénalités",
+   "kind": "money",
+   "level": 0
+  },
+  {
+   "from": "ext-clients",
+   "to": "dep-sc",
+   "label": "réclamations",
+   "kind": "information",
+   "level": 0
+  },
+  {
+   "from": "dep-bi",
+   "to": "sys-bi",
+   "label": "conception de l'indicateur",
+   "kind": "data",
+   "level": 0
+  },
+  {
+   "from": "ext-clients",
+   "to": "proc-commande",
+   "label": "commandes",
+   "kind": "information",
+   "level": 1
+  },
+  {
+   "from": "proc-commande",
+   "to": "stock-attente",
+   "label": "commandes libérées",
+   "kind": "information",
+   "level": 1
+  },
+  {
+   "from": "stock-attente",
+   "to": "proc-ordonnancement",
+   "label": "sélection",
+   "kind": "information",
+   "level": 1
+  },
+  {
+   "from": "proc-ordonnancement",
+   "to": "proc-preparation",
+   "label": "vagues",
+   "kind": "information",
+   "level": 1
+  },
+  {
+   "from": "proc-planif",
+   "to": "proc-preparation",
+   "label": "effectifs",
+   "kind": "information",
+   "level": 1
+  },
+  {
+   "from": "proc-preparation",
+   "to": "proc-expedition",
+   "label": "colis prêts",
+   "kind": "material",
+   "level": 1
+  },
+  {
+   "from": "proc-expedition",
+   "to": "stock-transit",
+   "label": "colis remis",
+   "kind": "material",
+   "level": 1
+  },
+  {
+   "from": "stock-transit",
+   "to": "proc-transport",
+   "label": "acheminement",
+   "kind": "material",
+   "level": 1
+  },
+  {
+   "from": "proc-transport",
+   "to": "ext-clients",
+   "label": "livraisons",
+   "kind": "material",
+   "level": 1
+  },
+  {
+   "from": "proc-transport",
+   "to": "proc-suivi",
+   "label": "événements",
+   "kind": "data",
+   "level": 1
+  },
+  {
+   "from": "proc-suivi",
+   "to": "sys-tms",
+   "label": "événements intégrés",
+   "kind": "data",
+   "level": 1
+  },
+  {
+   "from": "ext-clients",
+   "to": "proc-retours",
+   "label": "retours",
+   "kind": "material",
+   "level": 1
+  },
+  {
+   "from": "proc-retours",
+   "to": "stock-attente",
+   "label": "colis retournés (contrôle)",
+   "kind": "material",
+   "level": 1
+  },
+  {
+   "from": "ext-clients",
+   "to": "flow-argent",
+   "label": "paiements",
+   "kind": "money",
+   "level": 1
+  },
+  {
+   "from": "flow-argent",
+   "to": "ext-transporteurs",
+   "label": "factures transport",
+   "kind": "money",
+   "level": 1
+  },
+  {
+   "from": "proc-pilotage",
+   "to": "ext-clients",
+   "label": "pénalités",
+   "kind": "money",
+   "level": 1
+  },
+  {
+   "from": "sys-bi",
+   "to": "proc-pilotage",
+   "label": "indicateur",
+   "kind": "information",
+   "level": 1
+  },
+  {
+   "from": "dep-ach",
+   "to": "proc-transport",
+   "label": "affectation transporteur × région",
+   "kind": "information",
+   "level": 1
+  },
+  {
+   "from": "dep-com",
+   "to": "proc-commande",
+   "label": "heures limites et délais promis",
+   "kind": "information",
+   "level": 1
+  }
+ ]
+}

@@ -1,0 +1,91 @@
+<!--meta {"title":"Optimisation locale, indicateurs et points de levier","space":"07-systemique","order":40,"summary":"Pourquoi la somme des optimums locaux n'est pas l'optimum global, pourquoi un indicateur devenu objectif se dégrade (Goodhart), et comment chercher un vrai point de levier avec la hiérarchie de Donella Meadows.","owner":"agent6","updated":"2027-01-01","tags":["pensée systémique","optimisation locale","loi de Goodhart","point de levier","Meadows","indicateurs"],"levels":true} -->
+
+<section data-level="directeur">
+<p class="lede">Une organisation découpée en services pilotés chacun sur son indicateur fait, par construction, des arbitrages locaux. <strong>Chaque service peut progresser pendant que le résultat commun se dégrade.</strong> Le remède n'est pas de supprimer les indicateurs, mais de savoir où agir : sur les boucles, les règles et les objectifs plutôt que sur les seuls chiffres.</p>
+<ul>
+<li><strong>Optimisation locale :</strong> dans le laboratoire, transférer trois personnes d'un site à l'autre fait gagner 1,1 point au site qui reçoit, perdre 4,8 points au site qui donne, et 1,2 point à l'entreprise.</li>
+<li><strong>Goodhart :</strong> un objectif de 90 % d'utilisation est atteint, économise des salaires, et dégrade le service avec plusieurs semaines de retard.</li>
+<li><strong>Points de levier :</strong> les paramètres (effectifs, budgets, seuils) sont les leviers les plus visibles et souvent les moins puissants ; les boucles, les règles et les objectifs changent le comportement du système.</li>
+</ul>
+</section>
+
+<section data-level="apprenant">
+<div class="callout-exercice">
+<p><strong>Avant de lire.</strong> Un service client est évalué sur la durée moyenne de ses appels, qu'on veut faire baisser. Citez deux façons pour les conseillers d'atteindre cet objectif qui ne rendent pas service aux clients.</p>
+</div>
+
+<h2>La somme des optimums locaux</h2>
+<p>L'<a class="term" data-term="optimisation locale">optimisation locale</a> consiste à améliorer une partie selon son propre critère. Elle dégrade le tout dans trois situations fréquentes :</p>
+<ul>
+<li><strong>Les parties partagent une ressource</strong> (budget, personnel, capacité de transport) : ce que l'une obtient, l'autre le perd, et les pertes ne sont pas symétriques quand les rendements sont décroissants.</li>
+<li><strong>Une partie reporte un coût sur une autre</strong> : un achat moins cher qui génère des retours, un commercial qui promet un délai que la préparation ne peut pas tenir.</li>
+<li><strong>Le critère local ignore le temps</strong> : une économie de ce mois crée un coût le trimestre suivant.</li>
+</ul>
+<p>Dans un réseau multi-sites comme celui d'Orvane, chaque directeur de site, chaque responsable transport, chaque commercial a ses propres chiffres. La question systémique n'est pas « qui a le meilleur chiffre ? » mais « qu'est-ce que l'amélioration de ce chiffre a coûté ailleurs ou plus tard ? ».</p>
+
+<h2>Quand la mesure devient objectif</h2>
+<p>La <a class="term" data-term="loi de Goodhart">loi de Goodhart</a> porte le nom de l'économiste Charles Goodhart, qui l'a énoncée en 1975 à propos de politique monétaire : une régularité statistique tend à disparaître dès qu'on s'en sert pour piloter. Sa version courante (« quand une mesure devient un objectif, elle cesse d'être une bonne mesure ») est une reformulation de l'anthropologue Marilyn Strathern (1997).</p>
+<details class="answer"><summary>Réponse à l'exercice du début (notez d'abord la vôtre)</summary><p>Écourter les appels difficiles ou les transférer ; raccrocher avant d'avoir résolu le problème (le client rappelle, ce qui fait deux appels courts). L'indicateur s'améliore, le nombre de problèmes résolus baisse. La durée moyenne restait une bonne mesure tant que personne n'était évalué dessus.</p></details>
+
+<figure class="diagram">
+<svg viewBox="0 0 720 235" role="img" aria-labelledby="lg-dg-t">
+<title id="lg-dg-t">Diagramme : l'objectif pèse sur l'indicateur par deux chemins. Le chemin voulu passe par une vraie amélioration du processus, qui améliore aussi le résultat. Le chemin facile passe par une action sur la mesure elle-même, qui améliore l'indicateur et dégrade le résultat.</title>
+<defs><marker id="lg-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--fg-2)"/></marker></defs>
+<rect class="dg-box dg-box--muted" x="20" y="90" width="150" height="44" rx="6"/><text class="dg-text" x="95" y="117" text-anchor="middle">Objectif chiffré</text>
+<rect class="dg-box" x="260" y="20" width="200" height="44" rx="6"/><text class="dg-text" x="360" y="47" text-anchor="middle">Amélioration réelle</text>
+<rect class="dg-box" x="260" y="160" width="200" height="44" rx="6"/><text class="dg-text" x="360" y="187" text-anchor="middle">Action sur la mesure</text>
+<rect class="dg-box dg-box--accent" x="540" y="90" width="160" height="44" rx="6"/><text class="dg-text" x="620" y="117" text-anchor="middle">Indicateur</text>
+<rect class="dg-box" x="540" y="175" width="160" height="44" rx="6"/><text class="dg-text" x="620" y="202" text-anchor="middle">Résultat réel</text>
+<path class="dg-arrow" d="M170,104 Q210,50 258,44" marker-end="url(#lg-ah)"/><text class="dg-label" x="120" y="40" style="font-size:18px;font-weight:700;fill:var(--fg)">+</text><text class="dg-sub" x="136" y="40">lent, coûteux</text>
+<path class="dg-arrow dg-arrow--accent" d="M170,122 Q210,175 258,182" marker-end="url(#lg-ah)"/><text class="dg-label" x="120" y="200" style="font-size:18px;font-weight:700;fill:var(--fg)">+</text><text class="dg-sub" x="136" y="200" style="fill:var(--accent)">rapide, facile</text>
+<path class="dg-arrow" d="M460,42 Q520,60 555,88" marker-end="url(#lg-ah)"/><text class="dg-label" x="520" y="58" style="font-size:18px;font-weight:700;fill:var(--fg)">+</text>
+<path class="dg-arrow" d="M460,180 Q510,140 548,132" marker-end="url(#lg-ah)"/><text class="dg-label" x="505" y="150" style="font-size:18px;font-weight:700;fill:var(--fg)">+</text>
+<path class="dg-arrow" d="M460,196 L538,198" marker-end="url(#lg-ah)"/><text class="dg-label" x="498" y="214" style="font-size:18px;font-weight:700;fill:var(--fg)">−</text>
+</svg>
+<figcaption><b>Deux chemins vers le même chiffre.</b> L'objectif récompense l'indicateur, quel que soit le chemin. Si le chemin facile existe, il sera emprunté, souvent sans mauvaise intention. Dans l'expérience 4 du laboratoire, le chemin facile vers 90 % d'utilisation est de retirer du personnel.</figcaption>
+</figure>
+
+<h2>Où agir : la hiérarchie de Meadows</h2>
+<p>Dans <em>Leverage Points: Places to Intervene in a System</em> (1999), Donella Meadows classe douze types d'interventions, du moins au plus efficace selon son expérience de modélisatrice :</p>
+<table>
+<thead><tr><th>Rang</th><th>Type de levier</th><th>Exemple dans l'entrepôt école</th></tr></thead>
+<tbody>
+<tr><td>12</td><td>Constantes, paramètres, nombres</td><td>effectif d'une équipe, productivité</td></tr>
+<tr><td>11</td><td>Taille des tampons et des stocks stabilisateurs</td><td>stock de sécurité, marge de capacité</td></tr>
+<tr><td>10</td><td>Structure des stocks et des flux matériels</td><td>heures d'enlèvement, affectation des clients aux sites</td></tr>
+<tr><td>9</td><td>Longueur des délais</td><td>délai de réaction de la fatigue, fréquence des indicateurs</td></tr>
+<tr><td>8</td><td>Force des boucles d'équilibrage</td><td>renfort intérimaire déclenché par l'en-cours</td></tr>
+<tr><td>7</td><td>Gain des boucles de renforcement</td><td>lien entre fatigue et absences</td></tr>
+<tr><td>6</td><td>Structure des flux d'information</td><td>un site qui voit l'en-cours de l'autre</td></tr>
+<tr><td>5</td><td>Règles (incitations, sanctions, contraintes)</td><td>règle de priorité, politique d'heures supplémentaires</td></tr>
+<tr><td>4</td><td>Pouvoir d'ajouter, modifier, faire évoluer la structure</td><td>capacité d'une équipe à réorganiser son propre travail</td></tr>
+<tr><td>3</td><td>Objectifs du système</td><td>service au client ou taux d'utilisation</td></tr>
+<tr><td>2</td><td>État d'esprit, paradigme</td><td>« la capacité inoccupée est du gaspillage »</td></tr>
+<tr><td>1</td><td>Pouvoir de transcender les paradigmes</td><td>—</td></tr>
+</tbody>
+</table>
+<p>Meadows insiste sur un paradoxe : les paramètres absorbent l'essentiel de l'attention (budgets, effectifs, seuils) alors qu'ils changent rarement le comportement d'un système. Elle présente sa liste comme provisoire et non démontrée ; c'est une grille de lecture, pas une loi.</p>
+
+<div class="callout-retenir">
+<p>Avant de choisir une intervention, placez-la dans la hiérarchie. Si toutes les options envisagées sont des paramètres, la question est peut-être mal posée. Et vérifiez : une règle qui ne touche aucune boucle ne vaut pas mieux qu'un paramètre (c'est ce que montre l'interdiction des heures supplémentaires dans l'expérience 6).</p>
+</div>
+
+<p>Dans le laboratoire : <a href="../10-laboratoire/optimisation-locale.html">Chacun son indicateur</a>, <a href="../10-laboratoire/indicateur-utilisation.html">L'objectif d'utilisation</a>, <a href="../10-laboratoire/point-de-levier.html">Où pousser ?</a></p>
+</section>
+
+<section data-level="architecte">
+<h2>Comment chercher un levier en pratique</h2>
+<ol>
+<li><strong>Écrire la structure</strong> : stocks, flux, boucles, délais. Un levier n'a de sens que rapporté à une structure.</li>
+<li><strong>Tester par contrefactuel apparié</strong> : même situation, une seule intervention changée, plusieurs graines (ou plusieurs périodes dans le réel). Sans appariement, le bruit masque des effets de l'ordre du point.</li>
+<li><strong>Regarder la queue, pas seulement la médiane</strong> : dans l'expérience 6, les classements par médiane et par p10 diffèrent. Un levier qui protège contre l'emballement vaut souvent plus que son effet moyen.</li>
+<li><strong>Tenir compte du point de fonctionnement</strong> : l'effet d'un levier dépend de l'état du système (loin ou près de la saturation, boucle dominante ou non).</li>
+<li><strong>Distinguer réversible et durable</strong> : un paramètre se corrige le mois suivant ; une règle, un objectif ou une structure créent des habitudes et des dépendances.</li>
+</ol>
+
+<h2>Ce que le moteur permet de tester, et ce qu'il ne permet pas</h2>
+<p>Le scénario école expose des paramètres (effectifs, productivité, volume), une structure de flux (heures d'enlèvement), une règle (heures supplémentaires maximales ; la règle de priorité n'a d'effet qu'avec plusieurs niveaux de service) et un gain de boucle (sensibilité de l'absentéisme à la fatigue). Les objectifs ne peuvent être testés qu'en les traduisant à la main en décisions (expérience 4). Les flux d'information, l'auto-organisation et les paradigmes sont hors de portée d'un moteur sans acteurs qui décident : c'est une limite de la simulation, qu'il faut garder en tête avant de conclure qu'un levier « ne marche pas ».</p>
+
+<h2>Optimum global : une définition à écrire</h2>
+<p>Parler d'optimum global suppose un critère commun. Dans les expériences, c'est l'OTD réel de l'ensemble des commandes ; dans une entreprise, il combine service, coût, risque et durée, avec des pondérations qui sont des choix de direction, pas des faits. Une partie du travail systémique consiste à rendre ces pondérations explicites, pour que les arbitrages entre services se fassent sur le même critère.</p>
+</section>

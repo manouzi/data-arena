@@ -1,0 +1,74 @@
+<!--meta {"title": "Expérience 4 · L'objectif d'utilisation", "space": "10-laboratoire", "order": 50, "summary": "La direction fixe un objectif d'utilisation des équipes à 90 %. Qu'arrive-t-il aux salaires, et au service, semaine après semaine ? Prédisez, puis comparez sur vingt saisons simulées.", "owner": "agent6", "updated": "2027-01-01", "tags": ["laboratoire", "loi de Goodhart", "indicateurs", "taux d'utilisation", "délais"], "levels": true} -->
+
+<section data-level="directeur">
+<p class="lede">Le taux d'utilisation est un bon indicateur et un mauvais objectif. <strong>Le viser pousse à supprimer la marge qui absorbait les aléas</strong>, et la facture arrive plus tard, là où l'indicateur ne regarde pas.</p>
+<ul>
+<li><strong>Mesuré</strong> (volume habituel, vingt saisons) : passer de 75 % à près de 90 % d'utilisation en retirant cinq postes au site A économise environ 19 000 € de salaires par mois. Le premier mois, l'OTD de A perd 1,1 point ; sur les mois 4 à 6, il en a perdu 2,4, l'en-cours a plus que doublé et l'absentéisme du soir est passé de 6 % à 19 %.</li>
+<li><strong>À 100 % d'utilisation</strong>, l'indicateur est parfait et le site s'effondre : OTD médian proche de zéro sur les mois 4 à 6.</li>
+<li><strong>À décider autrement :</strong> fixer un objectif de délai ou de service, et traiter l'utilisation comme une contrainte à surveiller (« pas au-delà de… »), pas comme un score à maximiser.</li>
+</ul>
+</section>
+
+<section data-level="apprenant">
+<div data-lab="indicateur-utilisation"></div>
+
+<figure class="diagram" data-lab-reveal>
+<svg viewBox="0 0 720 320" role="img" aria-labelledby="iu-dg-t">
+<title id="iu-dg-t">Diagramme causal : l'objectif d'utilisation fait baisser l'effectif, donc la marge ; moins de marge augmente les heures supplémentaires, donc la fatigue, puis les absences avec un délai, ce qui réduit les présents et la marge encore (boucle de renforcement). L'utilisation mesurée augmente à chaque tour.</title>
+<defs><marker id="iu-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--fg-2)"/></marker></defs>
+<rect class="dg-box dg-box--muted" x="20" y="20" width="170" height="44" rx="6"/><text class="dg-text" x="105" y="47" text-anchor="middle">Objectif 90 %</text>
+<rect class="dg-box" x="270" y="20" width="150" height="44" rx="6"/><text class="dg-text" x="345" y="47" text-anchor="middle">Effectif</text>
+<rect class="dg-box dg-box--accent" x="270" y="130" width="150" height="44" rx="6"/><text class="dg-text" x="345" y="157" text-anchor="middle">Marge</text>
+<rect class="dg-box" x="520" y="130" width="170" height="44" rx="6"/><text class="dg-text" x="605" y="157" text-anchor="middle">Heures sup.</text>
+<rect class="dg-box" x="520" y="250" width="170" height="44" rx="6"/><text class="dg-text" x="605" y="277" text-anchor="middle">Fatigue</text>
+<rect class="dg-box" x="270" y="250" width="150" height="44" rx="6"/><text class="dg-text" x="345" y="277" text-anchor="middle">Absences</text>
+<rect class="dg-box" x="20" y="190" width="170" height="44" rx="6"/><text class="dg-text" x="105" y="217" text-anchor="middle">Présents</text>
+<rect class="dg-box" x="520" y="20" width="170" height="44" rx="6"/><text class="dg-text" x="605" y="47" text-anchor="middle">Utilisation mesurée</text>
+<path class="dg-arrow" d="M190,42 L268,42" marker-end="url(#iu-ah)"/><text class="dg-label" x="250" y="34" style="font-size:18px;font-weight:700;fill:var(--fg)">−</text>
+<path class="dg-arrow" d="M345,64 L345,128" marker-end="url(#iu-ah)"/><text class="dg-label" x="352" y="110" style="font-size:18px;font-weight:700;fill:var(--fg)">+</text>
+<path class="dg-arrow" d="M420,152 L518,152" marker-end="url(#iu-ah)"/><text class="dg-label" x="500" y="144" style="font-size:18px;font-weight:700;fill:var(--fg)">−</text>
+<path class="dg-arrow" d="M605,174 L605,248" marker-end="url(#iu-ah)"/><text class="dg-label" x="612" y="230" style="font-size:18px;font-weight:700;fill:var(--fg)">+</text>
+<path class="dg-arrow dg-arrow--accent" d="M520,272 L422,272" marker-end="url(#iu-ah)"/><text class="dg-label" x="440" y="264" style="font-size:18px;font-weight:700;fill:var(--fg)">+</text><text class="dg-sub" x="445" y="292">délai</text>
+<path class="dg-arrow" d="M270,266 Q200,262 160,236" marker-end="url(#iu-ah)"/><text class="dg-label" x="200" y="272" style="font-size:18px;font-weight:700;fill:var(--fg)">−</text>
+<path class="dg-arrow" d="M150,190 Q200,160 268,156" marker-end="url(#iu-ah)"/><text class="dg-label" x="226" y="150" style="font-size:18px;font-weight:700;fill:var(--fg)">+</text>
+<path class="dg-arrow" d="M420,32 L518,32" marker-end="url(#iu-ah)"/><text class="dg-label" x="500" y="26" style="font-size:18px;font-weight:700;fill:var(--fg)">−</text>
+<text class="dg-text" x="440" y="222" style="fill:var(--accent)">R</text>
+</svg>
+<figcaption><b>Diagramme causal.</b> La boucle marge → heures sup. → fatigue → absences → présents → marge compte deux « − » : elle renforce. En haut à droite, l'utilisation mesurée monte quand l'effectif baisse (−) : l'indicateur s'améliore à chaque tour de boucle, pendant que le service se dégrade.</figcaption>
+</figure>
+
+<div class="callout-retenir" data-lab-reveal>
+<p>Une capacité inoccupée peut être une <strong>assurance</strong> plutôt qu'un gaspillage. Avant de transformer un indicateur en objectif, demandez-vous quelle est la façon la plus simple de l'atteindre, et ce que cette façon détruit.</p>
+</div>
+
+<div class="callout-attention" data-lab-reveal>
+<p>L'économie salariale est réelle et immédiate ; la dégradation est diffuse et retardée. Un bilan fait au bout d'un mois conclut que la décision est bonne. C'est le piège typique des délais : juger trop tôt.</p>
+</div>
+
+<p>À lire : <a href="../07-systemique/boucles-et-delais.html">Boucles de rétroaction et délais</a> ; l'expérience suivante, <a href="heures-sup-et-fatigue.html">Les heures supplémentaires, sur six mois</a>, isole la boucle de fatigue.</p>
+</section>
+
+<section data-level="architecte">
+<h2>Protocole</h2>
+<table>
+<thead><tr><th>Élément</th><th>Valeur</th></tr></thead>
+<tbody>
+<tr><td>Référence</td><td>aucun levier modifié ; site A : matin 20, soir 12</td></tr>
+<tr><td>Variantes</td><td>objectif 90 % : matin 17, soir 10 ; objectif 100 % : matin 15, soir 8</td></tr>
+<tr><td>Fenêtres</td><td>mois 1 (janvier) et mois 4 à 6 (avril–juin), en plus des six mois</td></tr>
+<tr><td>Graines</td><td>101 à 120</td></tr>
+<tr><td>Reproduire</td><td><code>uv run python tools/lab_precompute.py indicateur-utilisation</code></td></tr>
+</tbody>
+</table>
+<h2>Mécanismes du moteur en jeu</h2>
+<ul>
+<li><strong>Fatigue</strong> : <code>F ← F + (charge − F) / τ</code>, τ = 12 jours ; charge = ratio d'heures supplémentaires + excès d'utilisation au-delà de 95 % (pondéré 0,3).</li>
+<li><strong>Absentéisme</strong> : taux de base × jour × mois + <code>min(0,15 ; 1,8 × (F(j − 18) − 0,1)⁺)</code>. Le décalage de dix-huit jours et le seuil expliquent le démarrage tardif de la boucle.</li>
+<li><strong>Salaires</strong> : payés aux présents ; les absents ne coûtent rien dans le modèle, ce qui rend l'économie plus flatteuse qu'avec des arrêts indemnisés.</li>
+</ul>
+<h2>Réserve sur l'appariement</h2>
+<p>Réduire l'équipe du matin de A change l'effectif maximal du site, donc la position des tirages d'absence de tous les postes qui suivent (le soir de A et tout le site B). La comparaison reste valable en distribution sur vingt saisons, mais elle n'est plus appariée tirage par tirage pour l'absentéisme. Les écarts mesurés (+ 12 points d'absentéisme sur les mois 4 à 6) dépassent très largement la dispersion entre saisons.</p>
+</section>
+
+<script src="../assets/lab-data/indicateur-utilisation.js"></script>
+<script src="../assets/widgets/sim-experience.js"></script>

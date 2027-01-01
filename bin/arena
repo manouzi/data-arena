@@ -1,0 +1,104 @@
+#!/usr/bin/env bash
+# Data Arena — commande unique de démarrage, d'arrêt, de reprise et de contrôle.
+# Tout tourne en local sur 127.0.0.1. Aucune donnée réelle, aucune API payante.
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$ROOT"
+export PATH="$HOME/.local/bin:$PATH"
+
+PORT="${ARENA_PORT:-8790}"
+PROFILE="${ARENA_PROFILE:-demo}"
+SEED="${ARENA_SEED:-20260603}"
+VAR="$ROOT/var"
+PIDFILE="$VAR/arena.pid"
+LOG="$VAR/arena.log"
+mkdir -p "$VAR"
+
+usage() {
+  cat <<EOF
+Data Arena — usage : bin/arena <commande> [options]
+
+  setup                         installe l'environnement Python (uv sync)
+  generate [--profile P] [--seed N] [--force]
+                                génère l'entreprise simulée (profils : demo, normal, avance, volumineux)
+  start [--profile P] [--background]
+                                lance l'application sur http://127.0.0.1:$PORT (Ctrl+C pour arrêter)
+  stop                          arrête l'instance lancée avec --background
+  status                        état de l'instance et des données
+  check                         contrôle déterministe (tests critiques + construction du portail) ; code 0 = OK
+  docs                          reconstruit le portail documentaire (docs/portal/site)
+
+Reprise après arrêt : la progression est dans var/arena.sqlite (sauvegardée à chaque démarrage dans var/backups/).
+EOF
+}
+
+need_uv() { command -v uv >/dev/null || { echo "uv introuvable : voir README (installation utilisateur)"; exit 1; }; }
+
+parse_opts() {
+  FORCE=0; BACKGROUND=0
+  while [[ $# -gt 0 ]]; do
+    case "$1" in
+      --profile) PROFILE="$2"; shift 2 ;;
+      --seed) SEED="$2"; shift 2 ;;
+      --force) FORCE=1; shift ;;
+      --background) BACKGROUND=1; shift ;;
+      *) echo "option inconnue : $1"; exit 2 ;;
+    esac
+  done
+}
+
+do_generate() {
+  local out="$ROOT/data/$PROFILE"
+  if [[ -f "$out/arena.duckdb" && "$FORCE" -eq 0 ]]; then
+    echo "Données déjà présentes pour le profil $PROFILE ($out). --force pour régénérer."
+    return 0
+  fi
+  echo "Génération de l'entreprise simulée (profil $PROFILE, graine $SEED)…"
+  uv run --quiet python -m arena.sim generate --profile "$PROFILE" --seed "$SEED" --out "$out"
+  echo "Précalcul des simulations de décisions (une fois, ≈ 1 min)…"
+  ARENA_DATA_DIR="$ROOT/data" uv run --quiet python -m arena.sim warm-cache --profile "$PROFILE" --singles >/dev/null
+}
+
+do_docs() { uv run --quiet python docs/portal/build.py; }
+
+running_pid() {
+  [[ -f "$PIDFILE" ]] || return 1
+  local pid; pid="$(cat "$PIDFILE")"
+  kill -0 "$pid" 2>/dev/null && echo "$pid" || return 1
+}
+
+cmd="${1:-help}"; shift || true
+case "$cmd" in
+  setup) need_uv; uv sync; echo "Environnement prêt." ;;
+  generate) need_uv; parse_opts "$@"; do_generate ;;
+  docs) need_uv; do_docs ;;
+  start)
+    need_uv; parse_opts "$@"
+    if pid="$(running_pid)"; then echo "Déjà lancé (pid $pid) : http://127.0.0.1:$PORT"; exit 0; fi
+    FORCE=0; do_generate
+    [[ -f docs/portal/site/index.html ]] || do_docs
+    export ARENA_PROFILE="$PROFILE" ARENA_DATA_DIR="$ROOT/data" ARENA_VAR_DIR="$VAR" ARENA_PORT="$PORT"
+    echo "Data Arena : http://127.0.0.1:$PORT   (portail : http://127.0.0.1:$PORT/docs/)"
+    if [[ "$BACKGROUND" -eq 1 ]]; then
+      nohup uv run --quiet python -m arena.api --port "$PORT" >"$LOG" 2>&1 &
+      echo $! >"$PIDFILE"
+      echo "Lancé en arrière-plan (pid $!, journal var/arena.log). Arrêt : bin/arena stop"
+    else
+      exec uv run --quiet python -m arena.api --port "$PORT"
+    fi ;;
+  stop)
+    if pid="$(running_pid)"; then kill "$pid"; rm -f "$PIDFILE"; echo "Arrêté (pid $pid)."; else echo "Aucune instance en arrière-plan."; rm -f "$PIDFILE"; fi ;;
+  status)
+    if pid="$(running_pid)"; then echo "En marche (pid $pid) sur http://127.0.0.1:$PORT"; else echo "Arrêté."; fi
+    for d in data/*/; do [[ -f "$d/manifest.json" ]] && echo "données : $d $(jq -c '{profile,seed,orders:.volumes.orders,seconds:.timings.total_s}' "$d/manifest.json" 2>/dev/null)"; done; true ;;
+  check)
+    need_uv
+    echo "1/4 tests"; uv run --quiet pytest -q -x tests
+    echo "2/4 portail"; do_docs >/dev/null
+    echo "3/4 aucun secret dans le portail construit"; uv run --quiet python tools/check_no_spoilers.py
+    echo "4/4 liens internes du portail"; uv run --quiet python tools/check_links.py
+    echo "OK" ;;
+  help|-h|--help) usage ;;
+  *) usage; exit 2 ;;
+esac

@@ -1,0 +1,62 @@
+[
+ {
+  "id": "01-commencer",
+  "number": "01",
+  "title": "Commencer ici",
+  "intro": "Ce qu'est Data Arena, pourquoi il existe, comment l'utiliser dès aujourd'hui."
+ },
+ {
+  "id": "02-carte",
+  "number": "02",
+  "title": "La grande carte du système",
+  "intro": "Le produit vu d'en haut : composants, flux, dépendances, et ce qui se passe quand on en change un."
+ },
+ {
+  "id": "03-entreprises",
+  "number": "03",
+  "title": "Comprendre les entreprises",
+  "intro": "Comment fonctionnent les entreprises simulées : métiers, processus, intérêts, systèmes."
+ },
+ {
+  "id": "04-data-engineering",
+  "number": "04",
+  "title": "Data engineering",
+  "intro": "Sources, modèles, qualité, pipelines : d'où viennent les données et ce qu'elles valent."
+ },
+ {
+  "id": "05-data-analysis",
+  "number": "05",
+  "title": "Data analysis et data science",
+  "intro": "Indicateurs, investigation, causalité, incertitude : raisonner juste avec des données imparfaites."
+ },
+ {
+  "id": "06-architecture",
+  "number": "06",
+  "title": "Architecture et ingénierie logicielle",
+  "intro": "Les choix techniques de la plateforme, leurs raisons et leurs compromis."
+ },
+ {
+  "id": "07-systemique",
+  "number": "07",
+  "title": "Pensée systémique",
+  "intro": "Boucles, délais, stocks et flux, effets indirects : comprendre pourquoi un système produit ses résultats."
+ },
+ {
+  "id": "08-decisions",
+  "number": "08",
+  "title": "Journal des décisions",
+  "intro": "Chaque décision importante : contexte, options, critères, raisons, conditions de révision."
+ },
+ {
+  "id": "09-musee-erreurs",
+  "number": "09",
+  "title": "Musée des erreurs",
+  "intro": "Les erreurs réellement commises pendant la construction, et ce qu'elles ont appris."
+ },
+ {
+  "id": "10-laboratoire",
+  "number": "10",
+  "title": "Laboratoire",
+  "intro": "Expériences de simulation : hypothèses, résultats, limites du modèle."
+ }
+]

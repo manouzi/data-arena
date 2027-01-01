@@ -1,0 +1,172 @@
+/* ==========================================================================
+   Data Arena — composants réutilisables (Atlas). Partagés app + portail.
+   Nommage : .c-<composant>, modificateurs --x. Aucun composant ne porte de couleur brute.
+   ========================================================================== */
+
+/* ---------- Boutons ---------- */
+.btn {
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  min-height: 36px; padding: 0 var(--space-4);
+  font: 600 var(--text-sm)/1 var(--font-sans);
+  border: 1px solid var(--border-strong); border-radius: var(--radius-2);
+  background: var(--surface); color: var(--fg);
+  text-decoration: none; white-space: nowrap;
+  transition: background var(--dur-1) var(--ease), border-color var(--dur-1) var(--ease), transform var(--dur-1) var(--ease);
+}
+.btn:hover { background: var(--surface-hover); color: var(--fg); text-decoration: none; }
+.btn:active { transform: translateY(1px); }
+.btn--primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.btn--primary:hover { background: var(--accent-strong); border-color: var(--accent-strong); color: var(--on-accent); }
+.btn--ghost { background: transparent; border-color: transparent; color: var(--fg-2); }
+.btn--ghost:hover { background: var(--surface-2); color: var(--fg); }
+.btn--danger { color: var(--bad); }
+.btn--sm { min-height: 28px; padding: 0 var(--space-3); font-size: var(--text-xs); }
+.btn--lg { min-height: 44px; padding: 0 var(--space-5); font-size: var(--text-md); }
+.btn[disabled], .btn[aria-disabled="true"] { opacity: .55; pointer-events: none; }
+.btn .kbd-hint { font: 500 var(--text-xs) var(--font-mono); opacity: .8; }
+
+/* ---------- Champs ---------- */
+.field { display: grid; gap: var(--space-1); }
+.field > span, .field > label { font-size: var(--text-sm); font-weight: 600; color: var(--fg-2); }
+.field .hint { font-size: var(--text-xs); color: var(--fg-3); font-weight: 400; }
+.input, .select, .textarea {
+  width: 100%; min-height: 36px; padding: var(--space-2) var(--space-3);
+  background: var(--surface); color: var(--fg);
+  border: 1px solid var(--border-strong); border-radius: var(--radius-2);
+  font-size: var(--text-sm);
+}
+.textarea { min-height: 96px; line-height: var(--leading-normal); resize: vertical; }
+.input:focus-visible, .select:focus-visible, .textarea:focus-visible { outline: 2px solid var(--focus); outline-offset: 0; }
+input[type="range"] { accent-color: var(--accent); width: 100%; }
+input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); width: 16px; height: 16px; }
+
+/* ---------- Étiquettes ---------- */
+.tag {
+  display: inline-flex; align-items: center; gap: 0.35em;
+  font: 500 var(--text-xs)/1.5 var(--font-mono);
+  padding: 0 0.5em; border-radius: var(--radius-1);
+  border: 1px solid currentColor; color: var(--fg-2); white-space: nowrap;
+}
+.tag--accent { color: var(--accent); }
+.tag--good { color: var(--good); background: var(--good-soft); border-color: transparent; }
+.tag--warn { color: var(--warn); background: var(--warn-soft); border-color: transparent; }
+.tag--bad  { color: var(--bad);  background: var(--bad-soft);  border-color: transparent; }
+.tag--auto { color: var(--auto); background: var(--auto-soft); border-color: transparent; }
+.tag--self { color: var(--self); background: var(--self-soft); border-color: transparent; }
+.tag--solid { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+
+/* ---------- Panneaux ----------
+   Un panneau n'est pas une « carte » décorative : il délimite un espace de travail. Filet + en-tête. */
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-2); }
+.panel__head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-3); padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--border); }
+.panel__head h2, .panel__head h3 { font-family: var(--font-sans); font-size: var(--text-md); font-weight: 650; }
+.panel__body { padding: var(--space-4); }
+.panel--flat { background: transparent; border: 0; border-top: 1px solid var(--fg); border-radius: 0; }
+.panel--flat > .panel__head { padding-left: 0; padding-right: 0; border-bottom: 0; }
+.panel--flat > .panel__body { padding-left: 0; padding-right: 0; }
+
+/* ---------- Section avec repère ("01 · Titre ———") ---------- */
+.section-rule { display: flex; align-items: center; gap: var(--space-4); margin: var(--space-7) 0 var(--space-4); }
+.section-rule::after { content: ""; flex: 1; border-top: 1px solid var(--border); }
+.section-rule > * { font: 500 var(--text-xs) var(--font-mono); letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--accent); margin: 0; }
+
+/* ---------- Tableaux de données ---------- */
+.table-wrap { overflow: auto; border: 1px solid var(--border); border-radius: var(--radius-2); background: var(--surface); }
+.data-table { width: 100%; font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
+.data-table th {
+  position: sticky; top: 0; z-index: 1;
+  background: var(--surface-2); text-align: left; white-space: nowrap;
+  font: 500 var(--text-xs) var(--font-mono); color: var(--fg-2);
+  padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--border-strong);
+}
+.data-table th .type { font-weight: 400; color: var(--fg-3); margin-left: 0.5em; }
+.data-table td { padding: 6px var(--space-3); border-bottom: 1px solid var(--border); white-space: nowrap; max-width: 420px; overflow: hidden; text-overflow: ellipsis; }
+.data-table td.n, .data-table th.n { text-align: right; }
+.data-table td.null { color: var(--fg-3); font-style: italic; }
+.data-table tbody tr:hover td { background: var(--surface-hover); }
+.data-table .rownum { color: var(--fg-3); text-align: right; width: 1%; font-family: var(--font-mono); font-size: var(--text-xs); }
+
+/* ---------- Onglets ---------- */
+.tabs { display: flex; gap: var(--space-1); border-bottom: 1px solid var(--border); overflow-x: auto; }
+.tab {
+  appearance: none; background: none; border: 0; border-bottom: 2px solid transparent;
+  padding: var(--space-2) var(--space-3); margin-bottom: -1px;
+  font-size: var(--text-sm); font-weight: 550; color: var(--fg-2); white-space: nowrap;
+  display: inline-flex; gap: var(--space-2); align-items: center;
+}
+.tab:hover { color: var(--fg); }
+.tab[aria-selected="true"] { color: var(--fg); border-bottom-color: var(--accent); }
+.tab .count { font: 500 var(--text-xs) var(--font-mono); color: var(--fg-3); }
+
+/* ---------- Encadrés pédagogiques (portail et app) ---------- */
+.callout { border: 1px solid var(--border); border-left: 3px solid var(--accent); background: var(--surface); padding: var(--space-4) var(--space-5); border-radius: 0 var(--radius-2) var(--radius-2) 0; font-family: var(--font-sans); font-size: var(--text-md); line-height: var(--leading-normal); }
+.callout > :last-child { margin-bottom: 0; }
+.callout::before { display: block; font: 600 var(--text-xs) var(--font-mono); letter-spacing: var(--tracking-label); text-transform: uppercase; margin-bottom: var(--space-2); color: var(--accent); }
+.callout-retenir { border-left-color: var(--accent); }
+.callout-retenir::before { content: "À retenir"; color: var(--accent); }
+.callout-attention { border-left-color: var(--bad); background: var(--bad-soft); }
+.callout-attention::before { content: "Attention"; color: var(--bad); }
+.callout-exercice { border-left-color: var(--good); }
+.callout-exercice::before { content: "Exercice"; color: var(--good); }
+.callout-hypothese { border-left-color: var(--warn); border-left-style: dashed; }
+.callout-hypothese::before { content: "Hypothèse (non démontrée)"; color: var(--warn); }
+.callout[data-title]::before { content: attr(data-title); }
+
+/* ---------- États : chargement, vide, erreur ---------- */
+.skeleton { background: linear-gradient(90deg, var(--surface-2) 0, var(--surface-hover) 50%, var(--surface-2) 100%); background-size: 200% 100%; animation: skel 1.2s linear infinite; border-radius: var(--radius-1); }
+@keyframes skel { to { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) { .skeleton { animation: none; } }
+.state { padding: var(--space-7) var(--space-5); text-align: left; max-width: 56ch; }
+.state__title { font-family: var(--font-serif); font-size: var(--text-xl); font-weight: 600; margin-bottom: var(--space-2); }
+.state__body { color: var(--fg-2); margin-bottom: var(--space-4); }
+.state--error { border-left: 3px solid var(--bad); padding-left: var(--space-5); }
+.state--error .state__title { color: var(--bad); }
+.state--compact { padding: var(--space-4) 0; }
+
+/* ---------- Notifications ---------- */
+.toast-zone { position: fixed; right: var(--space-5); bottom: var(--space-5); display: grid; gap: var(--space-2); z-index: 200; }
+.toast { background: var(--fg); color: var(--bg); padding: var(--space-3) var(--space-4); border-radius: var(--radius-2); box-shadow: var(--shadow-2); font-size: var(--text-sm); max-width: 380px; animation: toast-in var(--dur-2) var(--ease); }
+.toast--bad { background: var(--bad); color: var(--on-accent); }
+@keyframes toast-in { from { opacity: 0; transform: translateY(6px); } }
+
+/* ---------- Barre de progression (mesure honnête, jamais décorative) ---------- */
+.meter { height: 6px; background: var(--surface-2); border-radius: var(--radius-pill); overflow: hidden; }
+.meter > span { display: block; height: 100%; background: var(--accent); border-radius: inherit; }
+
+/* ---------- Liste de définitions compacte ---------- */
+.kv { display: grid; grid-template-columns: max-content 1fr; gap: var(--space-1) var(--space-4); font-size: var(--text-sm); margin: 0; }
+.kv dt { color: var(--fg-3); }
+.kv dd { margin: 0; }
+
+/* ---------- Chiffre héros (emprunt à la direction « Revue », usage rare) ---------- */
+.hero-number { font-family: var(--font-serif); font-size: var(--text-5xl); font-weight: 600; line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums lining-nums; }
+.hero-number small { font-size: 0.45em; font-weight: 500; color: var(--fg-2); margin-left: 0.15em; }
+
+/* ---------- Infobulle (glossaire, graphiques) ---------- */
+.tooltip { position: absolute; z-index: 300; pointer-events: none; background: var(--fg); color: var(--bg); font-size: var(--text-sm); line-height: 1.45; padding: var(--space-2) var(--space-3); border-radius: var(--radius-2); box-shadow: var(--shadow-2); max-width: 320px; }
+.tooltip b { font-weight: 650; }
+
+/* ---------- Graphiques SVG (bibliothèque charts.js) ---------- */
+.chart { font-family: var(--font-sans); position: relative; }
+.chart svg { width: 100%; height: auto; }
+.chart .grid line { stroke: var(--chart-grid); stroke-width: 1; }
+.chart .axis text, .chart .tick { fill: var(--fg-3); font: 400 12px var(--font-mono); }
+.chart .baseline { stroke: var(--chart-axis); stroke-width: 1; }
+.chart .event line { stroke: var(--chart-event); stroke-width: 1; stroke-dasharray: 3 4; }
+.chart .event text { fill: var(--chart-event); font: 500 12px var(--font-sans); }
+.chart .series { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.chart .band { opacity: .16; }
+.chart .label-end { font: 600 12px var(--font-sans); fill: var(--fg); }
+.chart .crosshair { stroke: var(--fg-3); stroke-width: 1; }
+.chart .dot { stroke: var(--surface); stroke-width: 2; }
+.chart .bar { shape-rendering: crispEdges; }
+.chart-title { font-weight: 650; font-size: var(--text-md); margin: 0 0 2px; }
+.chart-sub { font-size: var(--text-sm); color: var(--fg-2); margin: 0 0 var(--space-3); }
+.chart-legend { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); font-size: var(--text-sm); color: var(--fg-2); margin-bottom: var(--space-2); }
+.chart-legend i { display: inline-block; width: 18px; height: 0; border-top: 2px solid; vertical-align: middle; margin-right: 6px; }
+.chart-note { font-size: var(--text-xs); color: var(--fg-3); margin-top: var(--space-2); }
+
+@media (forced-colors: active) {
+  .chart .series { stroke: CanvasText; }
+  .tag, .btn { border: 1px solid CanvasText; }
+}

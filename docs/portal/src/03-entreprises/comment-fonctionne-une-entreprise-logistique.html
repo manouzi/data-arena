@@ -1,0 +1,133 @@
+<!--meta {"title":"Comment fonctionne une entreprise logistique","space":"03-entreprises","order":10,"summary":"Trois flux (matière, information, argent), des départements aux objectifs qui divergent, et des arbitrages économiques permanents. Avec Orvane Logistique comme fil rouge.","owner":"agent2","updated":"2027-01-01","tags":["logistique","métier","flux","incitations","pensée systémique","Orvane"],"levels":true} -->
+
+<section data-level="directeur">
+  <h2>En deux minutes</h2>
+  <p>Un prestataire logistique comme Orvane ne vend pas des produits : il vend une <strong>promesse</strong>. « Votre marchandise sera stockée, préparée et livrée à la date convenue, pour tel prix. » Tout le métier consiste à tenir cette promesse au coût le plus bas possible, alors que la demande fluctue, que les effectifs varient et que le transport est sous-traité.</p>
+  <p>Trois flux traversent l'entreprise : la <strong>matière</strong> (les colis), l'<strong>information</strong> (commandes, statuts, suivis) et l'<strong>argent</strong> (factures, salaires, pénalités). Ils ne circulent ni au même rythme ni dans les mêmes systèmes. Beaucoup de problèmes naissent dans les décalages entre eux.</p>
+  <p>Chaque département est jugé sur ses propres indicateurs : chiffre d'affaires signé pour le commercial, productivité pour les entrepôts, coût par colis pour les achats. Ces objectifs sont légitimes, mais ils <strong>divergent</strong>. Une entreprise logistique fonctionne bien quand quelqu'un regarde l'ensemble.</p>
+  <aside class="callout">
+    <p><strong>À retenir.</strong> Une décision prise dans un département (une offre, un contrat, une règle d'entrepôt) produit souvent ses effets dans un autre, quelques semaines plus tard. Pour comprendre un résultat, suivez les flux, pas l'organigramme.</p>
+  </aside>
+</section>
+
+<section data-level="apprenant">
+  <h2>Le problème : tenir une promesse avec des ressources qui ne suivent pas la demande</h2>
+  <p>Imaginez un restaurant qui prendrait des réservations pour le lendemain sans savoir combien de cuisiniers seront présents ni si le fournisseur livrera à l'heure. C'est, à grande échelle, la situation d'un prestataire logistique. La demande arrive quand les clients le décident ; la capacité (préparateurs, quais, camions) se planifie des jours ou des semaines à l'avance.</p>
+
+  <h3>Orvane en quelques chiffres</h3>
+  <p>Orvane Logistique est une entreprise fictive de l'Esterre : environ 900 salariés, quatre entrepôts (Ferlac, Saint-Aubrac, Morvel, Port-Ilien), quatre transporteurs sous contrat, environ 1 750 commandes par jour en 2025, trois familles de clients : des <dfn data-term="grand compte">grands comptes</dfn> avec contrats et pénalités, des professionnels, et des e-commerçants pour qui Orvane livre les consommateurs finaux. Sa marge opérationnelle est d'environ 4 % : un point de productivité ou de coût de transport compte beaucoup.</p>
+
+  <h3>Le flux de matière : de l'allée au destinataire</h3>
+  <ol>
+    <li><strong>Réception et stockage.</strong> Les marchandises des clients arrivent en palettes et sont rangées dans des emplacements.</li>
+    <li><strong>Préparation (picking).</strong> Pour chaque commande, un préparateur prélève les articles, les contrôle, les emballe. Les commandes sont regroupées en <dfn data-term="vague de préparation">vagues de préparation</dfn> pour limiter les déplacements.</li>
+    <li><strong>Expédition.</strong> Les colis attendent sur les quais le passage du transporteur, à heure fixe : c'est l'<dfn data-term="enlèvement">enlèvement</dfn>. Un colis prêt cinq minutes trop tard attend le suivant, souvent le lendemain.</li>
+    <li><strong>Transport et livraison.</strong> Le transporteur achemine le colis par ses plateformes puis le livre. En cas d'absence du destinataire, il le représente, souvent le lendemain.</li>
+    <li><strong>Retours.</strong> Un colis refusé ou défectueux revient, est contrôlé, remis en stock ou détruit.</li>
+  </ol>
+
+  <figure>
+    <svg viewBox="0 0 720 230" role="img" aria-labelledby="flux-titre flux-desc" style="width:100%;height:auto">
+      <title id="flux-titre">Les trois flux d'un prestataire logistique</title>
+      <desc id="flux-desc">Le flux de matière va de l'entrepôt au destinataire, le flux d'information l'accompagne dans les systèmes, le flux d'argent va en sens inverse.</desc>
+      <g font-size="13" font-family="inherit" fill="currentColor">
+        <text x="10" y="40">Matière</text>
+        <text x="10" y="115">Information</text>
+        <text x="10" y="190">Argent</text>
+      </g>
+      <g fill="none" stroke="currentColor" stroke-width="1.5">
+        <rect x="100" y="20" width="110" height="34" rx="6"/><rect x="240" y="20" width="110" height="34" rx="6"/><rect x="380" y="20" width="110" height="34" rx="6"/><rect x="520" y="20" width="170" height="34" rx="6"/>
+        <path d="M210 37h30M350 37h30M490 37h30" marker-end="url(#fl)"/>
+        <rect x="100" y="95" width="110" height="34" rx="6"/><rect x="240" y="95" width="110" height="34" rx="6"/><rect x="380" y="95" width="110" height="34" rx="6"/><rect x="520" y="95" width="170" height="34" rx="6"/>
+        <path d="M210 112h30M350 112h30M490 112h30" marker-end="url(#fl)"/>
+        <rect x="100" y="170" width="250" height="34" rx="6"/><rect x="440" y="170" width="250" height="34" rx="6"/>
+        <path d="M440 187h-90" marker-end="url(#fl)"/>
+      </g>
+      <defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+      <g font-size="12" font-family="inherit" fill="currentColor" text-anchor="middle">
+        <text x="155" y="42">Stock</text><text x="295" y="42">Préparation</text><text x="435" y="42">Quai</text><text x="605" y="42">Transport, livraison</text>
+        <text x="155" y="117">Commande (ERP)</text><text x="295" y="117">Vague (WMS)</text><text x="435" y="117">Expédition (TMS)</text><text x="605" y="117">Suivi transporteur</text>
+        <text x="225" y="192">Orvane : salaires, transporteurs</text><text x="565" y="192">Clients : factures, pénalités</text>
+      </g>
+    </svg>
+    <figcaption>Les trois flux. La matière avance, l'information l'accompagne (avec du retard et des erreurs), l'argent circule en sens inverse et à un autre rythme (mensuel).</figcaption>
+  </figure>
+
+  <h3>Le flux d'information : chaque système ne voit qu'une partie</h3>
+  <p>Chez Orvane comme ailleurs, chaque étape a son logiciel : l'<strong>ERP</strong> connaît les clients, les commandes et la date promise ; le <strong>WMS</strong> (système de gestion d'entrepôt) connaît le stock et les vagues ; le <strong>TMS</strong> (système de gestion du transport) connaît les expéditions et reçoit les événements de suivi des transporteurs ; le <strong>SIRH</strong> connaît les effectifs et les absences. Aucun ne connaît tout. Le tableau de bord de direction est une <em>reconstruction</em> qui assemble ces morceaux, avec des choix de calcul.</p>
+  <p>Conséquence pratique : une question simple (« cette commande est-elle arrivée à temps ? ») exige de joindre au moins deux systèmes, dont l'un (le suivi transporteur) est alimenté par des tiers.</p>
+
+  <h3>Le flux d'argent : qui paie quoi, et quand</h3>
+  <ul>
+    <li>Les clients paient un prix par commande, un loyer de stockage et une partie du transport, chaque mois.</li>
+    <li>Orvane paie les salaires (permanents, <dfn data-term="intérim">intérim</dfn>, heures supplémentaires) et les transporteurs.</li>
+    <li>Les grands comptes appliquent des <dfn data-term="pénalité contractuelle">pénalités</dfn> si la ponctualité passe sous un seuil. Chez Orvane, elles sont comptabilisées en réduction du chiffre d'affaires, et non dans les coûts de transport.</li>
+  </ul>
+  <p>Ce dernier point paraît comptable. Il est en réalité <strong>systémique</strong> : un coût enregistré ailleurs que là où il naît n'est vu par personne de ceux qui pourraient l'éviter.</p>
+
+  <h3>Les départements et leurs incitations</h3>
+  <table>
+    <thead><tr><th>Département</th><th>Ce qu'on lui demande</th><th>Comment on le juge</th><th>Ce qu'il risque d'ignorer</th></tr></thead>
+    <tbody>
+      <tr><td>Commercial</td><td>Gagner et garder des clients</td><td>Chiffre d'affaires signé, offres vendues</td><td>Le coût de tenir ce qui est promis</td></tr>
+      <tr><td>Opérations</td><td>Préparer et expédier</td><td>Productivité, coût par commande, par site</td><td>Ce qui se passe après le quai</td></tr>
+      <tr><td>Achats transport</td><td>Choisir les transporteurs</td><td>Coût par colis, conformité au contrat</td><td>Les pénalités clients, comptées ailleurs</td></tr>
+      <tr><td>Ressources humaines</td><td>Recruter, gérer l'intérim</td><td>Absentéisme, budget intérim</td><td>La charge réelle de chaque équipe</td></tr>
+      <tr><td>Systèmes d'information</td><td>Faire fonctionner les logiciels</td><td>Disponibilité, absence d'incident</td><td>L'effet d'un changement sur les données en aval</td></tr>
+      <tr><td>BI</td><td>Produire le tableau de bord</td><td>Ponctualité de publication</td><td>La qualité des flux entrants</td></tr>
+    </tbody>
+  </table>
+  <p>Personne dans ce tableau n'est de mauvaise foi. Chacun optimise ce sur quoi il est jugé. C'est précisément ce qui rend les problèmes transverses difficiles à voir : ils n'appartiennent à aucun indicateur.</p>
+
+  <h3>Les arbitrages économiques permanents</h3>
+  <dl>
+    <dt>Service contre coût de transport</dt>
+    <dd>Un transporteur premium coûte plus cher par colis ; un transporteur économique peut coûter moins cher et faire payer ailleurs (retards, réclamations, pénalités).</dd>
+    <dt>Productivité contre flexibilité</dt>
+    <dd>Une équipe dimensionnée au plus juste est très productive les jours normaux et n'a aucune marge les jours de pointe. Une marge de capacité « coûte » tous les jours et ne « rapporte » que certains jours.</dd>
+    <dt>Promesse contre capacité</dt>
+    <dd>Une promesse plus ambitieuse (délai plus court, commande plus tardive) attire des clients et change la manière dont le travail arrive dans la journée.</dd>
+    <dt>Permanents contre intérim</dt>
+    <dd>L'intérim s'ajuste vite mais coûte plus cher et demande une formation ; les permanents sont plus productifs mais se recrutent en plusieurs semaines.</dd>
+    <dt>Rapidité du pilotage contre exactitude</dt>
+    <dd>Publier un indicateur le 3<sup>e</sup> jour du mois oblige à des conventions de calcul ; attendre permet d'être plus juste, mais plus tard.</dd>
+  </dl>
+
+  <h3>Exercice</h3>
+  <p>Choisissez une décision imaginaire (par exemple : « nous passons tous les envois d'une région à un transporteur 10 % moins cher »). Pour chacun des trois flux, écrivez ce qui change, qui le voit, dans quel système, et au bout de combien de temps. Puis cherchez quel département verrait son indicateur s'améliorer et lequel verrait le sien se dégrader.</p>
+</section>
+
+<section data-level="architecte">
+  <h2>Pour aller plus loin : la logistique comme système</h2>
+
+  <h3>Stocks, flux et délais</h3>
+  <p>Vue en pensée systémique, une entreprise logistique est une suite de <strong>stocks</strong> (marchandises en rayon, commandes en attente de préparation, colis sur quai, colis en transit) reliés par des <strong>flux</strong> (réception, préparation, remise, livraison). Chaque stock amortit un déséquilibre entre ce qui entre et ce qui sort. Un stock qui grossit est un symptôme : quelque part, le flux sortant est inférieur au flux entrant.</p>
+  <p>Les <strong>délais</strong> sont partout : un recrutement prend des semaines, une renégociation de contrat des mois, la fatigue d'une équipe s'accumule lentement. Un système avec délais réagit en retard et a tendance à osciller ou à surcorriger.</p>
+
+  <h3>Files d'attente et non-linéarité</h3>
+  <p>Une ressource (une équipe, un quai) utilisée à 70 % absorbe facilement les variations ; à 95 %, la moindre pointe crée une file qui met longtemps à se résorber. Le temps d'attente ne croît pas proportionnellement à la charge : il explose à l'approche de la saturation. C'est pourquoi une moyenne confortable sur le mois peut cacher des journées où tout déraille.</p>
+
+  <h3>Optimisation locale et optimum global</h3>
+  <p>Quand chaque département optimise son indicateur, le résultat global n'est pas la somme des optimums locaux. La littérature de gestion parle d'<strong>optimisation locale</strong> : une amélioration mesurée dans un sous-système qui dégrade le système entier, souvent parce que le coût est reporté sur un autre sous-système ou décalé dans le temps. La théorie des contraintes en tire une règle simple : une heure gagnée ailleurs qu'au goulot est une illusion.</p>
+
+  <h3>Les systèmes d'information comme source de vérité partielle</h3>
+  <p>Les données d'une entreprise logistique sont produites par des logiciels différents, à des moments différents, parfois par des tiers (les transporteurs). Chaque interface est un endroit où l'information peut être retardée, perdue ou mal interprétée. Un tableau de bord n'est jamais plus fiable que la plus fragile de ses sources, et il hérite de tous les choix de conception de ceux qui l'ont construit.</p>
+
+  <h3>Les douze questions, appliquées à une entreprise logistique</h3>
+  <table>
+    <tbody>
+      <tr><th>Quel problème ?</th><td>Tenir une promesse de livraison à coût maîtrisé avec une demande variable et un transport sous-traité.</td></tr>
+      <tr><th>Pourquoi existe-t-il ?</th><td>La demande et la capacité ne se décident ni au même moment ni par les mêmes personnes.</td></tr>
+      <tr><th>À quoi sert l'organisation ?</th><td>À transformer une commande en livraison, et à répartir les responsabilités entre spécialistes.</td></tr>
+      <tr><th>Comment fonctionne-t-elle ?</th><td>Trois flux (matière, information, argent), huit processus, six systèmes, neuf départements.</td></tr>
+      <tr><th>Place dans le système</th><td>Maillon entre les clients (qui promettent à leurs propres clients) et les transporteurs.</td></tr>
+      <tr><th>Pourquoi cette organisation ?</th><td>La spécialisation par fonction rend chaque métier efficace et mesurable.</td></tr>
+      <tr><th>Alternatives</th><td>Organisation par flux client (une équipe de bout en bout par grand compte), transport intégré, pilotage par processus.</td></tr>
+      <tr><th>Compromis</th><td>Efficacité locale et responsabilité claire, au prix d'angles morts transverses.</td></tr>
+      <tr><th>Sans coordination ?</th><td>Chaque fonction atteint ses objectifs pendant que la promesse globale se dégrade.</td></tr>
+      <tr><th>Améliorations possibles</th><td>Indicateurs partagés de bout en bout, revue des décisions transverses, coûts rattachés à leur origine.</td></tr>
+      <tr><th>À retenir</th><td>Suivre les flux, pas l'organigramme ; chercher le goulot ; se méfier des moyennes.</td></tr>
+      <tr><th>Ailleurs</th><td>Hôpitaux (lits, blocs, urgences), centres d'appels, restauration, maintenance industrielle : même structure de promesse, de capacité et d'incitations.</td></tr>
+    </tbody>
+  </table>
+</section>

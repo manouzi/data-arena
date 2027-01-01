@@ -1,0 +1,5 @@
+[
+  {"id": "H2", "tier": 2, "text_md": "CANARI-INDICE-2"},
+  {"id": "H1", "tier": 1, "text_md": "CANARI-INDICE-1"},
+  {"id": "H3", "tier": 3, "cause": "C1", "text_md": "CANARI-INDICE-3"}
+]

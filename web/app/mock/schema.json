@@ -1,0 +1,215 @@
+{
+ "schemas": [
+  {
+   "name": "erp",
+   "comment": "Progiciel de gestion : commandes, clients, retours.",
+   "tables": [
+    {
+     "name": "customers",
+     "comment": "Clients (particuliers et professionnels).",
+     "columns": [
+      {
+       "name": "customer_id",
+       "type": "VARCHAR",
+       "comment": "Identifiant client"
+      },
+      {
+       "name": "segment",
+       "type": "VARCHAR",
+       "comment": "B2C, B2B"
+      },
+      {
+       "name": "created_at",
+       "type": "DATE",
+       "comment": "Date de création du compte"
+      },
+      {
+       "name": "region_id",
+       "type": "VARCHAR",
+       "comment": "Région de livraison"
+      }
+     ]
+    },
+    {
+     "name": "orders",
+     "comment": "Commandes, une ligne par commande.",
+     "columns": [
+      {
+       "name": "order_id",
+       "type": "VARCHAR",
+       "comment": "Identifiant de commande"
+      },
+      {
+       "name": "customer_id",
+       "type": "VARCHAR",
+       "comment": "Client"
+      },
+      {
+       "name": "order_date",
+       "type": "DATE",
+       "comment": "Date de commande"
+      },
+      {
+       "name": "warehouse_id",
+       "type": "VARCHAR",
+       "comment": "Entrepôt expéditeur"
+      },
+      {
+       "name": "amount_eur",
+       "type": "DOUBLE",
+       "comment": "Montant TTC en euros"
+      },
+      {
+       "name": "delivered_at",
+       "type": "TIMESTAMP",
+       "comment": "Livraison constatée (NULL si non livrée)"
+      }
+     ]
+    },
+    {
+     "name": "returns",
+     "comment": "Retours déclarés par les clients.",
+     "columns": [
+      {
+       "name": "return_id",
+       "type": "VARCHAR",
+       "comment": "Identifiant de retour"
+      },
+      {
+       "name": "order_id",
+       "type": "VARCHAR",
+       "comment": "Commande d'origine"
+      },
+      {
+       "name": "declared_at",
+       "type": "DATE",
+       "comment": "Date de déclaration"
+      },
+      {
+       "name": "reason_client",
+       "type": "VARCHAR",
+       "comment": "Motif saisi librement par le client"
+      },
+      {
+       "name": "reason_checked",
+       "type": "VARCHAR",
+       "comment": "Motif codifié après contrôle (NULL si non contrôlé)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "wms",
+   "comment": "Gestion d'entrepôt.",
+   "tables": [
+    {
+     "name": "warehouses",
+     "comment": "Entrepôts.",
+     "columns": [
+      {
+       "name": "warehouse_id",
+       "type": "VARCHAR",
+       "comment": "Identifiant"
+      },
+      {
+       "name": "name",
+       "type": "VARCHAR",
+       "comment": "Nom"
+      },
+      {
+       "name": "capacity_orders_day",
+       "type": "INTEGER",
+       "comment": "Capacité nominale de préparation"
+      }
+     ]
+    },
+    {
+     "name": "inventory_daily",
+     "comment": "Stock de fin de journée par produit et entrepôt.",
+     "columns": [
+      {
+       "name": "day",
+       "type": "DATE",
+       "comment": "Jour"
+      },
+      {
+       "name": "warehouse_id",
+       "type": "VARCHAR",
+       "comment": "Entrepôt"
+      },
+      {
+       "name": "product_id",
+       "type": "VARCHAR",
+       "comment": "Produit"
+      },
+      {
+       "name": "qty",
+       "type": "INTEGER",
+       "comment": "Quantité en stock"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ref",
+   "comment": "Référentiels.",
+   "tables": [
+    {
+     "name": "calendar",
+     "comment": "Calendrier.",
+     "columns": [
+      {
+       "name": "day",
+       "type": "DATE",
+       "comment": "Jour"
+      },
+      {
+       "name": "is_business_day",
+       "type": "BOOLEAN",
+       "comment": "Jour ouvré"
+      },
+      {
+       "name": "month",
+       "type": "VARCHAR",
+       "comment": "Mois AAAA-MM"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "bi",
+   "comment": "Tableau de bord officiel.",
+   "tables": [
+    {
+     "name": "kpi_returns_monthly",
+     "comment": "Taux de retour mensuel tel que publié.",
+     "columns": [
+      {
+       "name": "month",
+       "type": "VARCHAR",
+       "comment": "Mois AAAA-MM"
+      },
+      {
+       "name": "orders_delivered",
+       "type": "INTEGER",
+       "comment": "Commandes livrées"
+      },
+      {
+       "name": "returns_declared",
+       "type": "INTEGER",
+       "comment": "Retours déclarés"
+      },
+      {
+       "name": "return_rate",
+       "type": "DOUBLE",
+       "comment": "Taux publié"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,145 @@
+/* ==========================================================================
+   Data Arena — jetons du design system « Atlas » (Agent 4)
+   Partagés par l'application (web/app) et le portail (docs/portal).
+   Contrastes vérifiés par calcul : uv run python web/design/check_contrast.py
+   Règle : on consomme des jetons SÉMANTIQUES (--fg, --accent, --good…), jamais des valeurs brutes.
+   ========================================================================== */
+@import url("fonts/fonts.css");
+
+:root {
+  color-scheme: light;
+
+  /* --- Surfaces : papier chaud, du plus profond au plus élevé --- */
+  --bg: #F5F2EA;            /* fond de page (papier) */
+  --surface: #FBFAF6;       /* panneaux, éditeur, tableaux */
+  --surface-2: #ECE7DB;     /* barres latérales, en-têtes de tableau, zones calmes */
+  --surface-hover: #E6E0D2;
+  --border: #D9D1C1;        /* filets décoratifs (non porteurs d'information) */
+  --border-strong: #857C6A; /* contours de contrôles (>= 3:1) */
+
+  /* --- Encres --- */
+  --fg: #1B2430;            /* texte principal */
+  --fg-2: #434D5B;          /* texte secondaire */
+  --fg-3: #5A626D;          /* métadonnées, légendes (reste >= 4,5:1) */
+
+  /* --- Accent : bleu de Prusse (action, sélection, liens) --- */
+  --accent: #1F4E79;
+  --accent-strong: #163A5B;
+  --accent-soft: #DDE6EE;   /* fond de sélection */
+  --on-accent: #FFFFFF;
+  --focus: #0B5CAD;
+
+  /* --- États (toujours accompagnés d'un libellé, jamais la couleur seule) --- */
+  --good: #2D6A32;  --good-soft: #DDEBD9;
+  --warn: #8A5200;  --warn-soft: #F3E4C8;
+  --bad: #A33224;   --bad-soft: #F4DCD6;
+  --info: #1F4E79;  --info-soft: #DDE6EE;
+
+  /* --- Nature d'une évaluation (CONTRACTS §0.4) --- */
+  --auto: #1F4E79;  --auto-soft: #DDE6EE;  /* vérifié par la plateforme */
+  --self: #6A4787;  --self-soft: #E8DFF0;  /* auto-évaluation guidée (jugement humain) */
+
+  /* --- Séries de graphiques : palette cherchée par calcul pour séparer les 4 séries aussi sous deutéranopie et protanopie
+     (écart OKLab x100 >= 14). Ordre fixe, jamais cyclé ; codage secondaire : tirets + libellé direct) --- */
+  --series-1: #1F4E79;  /* prusse */
+  --series-2: #6C501A;  /* bistre */
+  --series-3: #499249;  /* mousse */
+  --series-4: #AE65B1;  /* prune */
+  --chart-grid: #E2DBCC;
+  --chart-axis: #857C6A;
+  --chart-event: #8A5200;
+
+  /* --- Coloration syntaxique SQL --- */
+  --syn-keyword: #1F4E79;
+  --syn-function: #6A4787;
+  --syn-string: #2D6A32;
+  --syn-number: #8A5200;
+  --syn-comment: #6C6A62;
+
+  /* --- Typographie --- */
+  --font-serif: "Source Serif 4", "Iowan Old Style", Georgia, serif;
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  /* Échelle (ratio ≈ 1,25 au-dessus de 16 px). Plancher absolu : 12 px (métadonnées en chasse fixe). */
+  --text-xs: 0.75rem;    /* 12 */
+  --text-sm: 0.875rem;   /* 14 — tableaux denses, interface secondaire */
+  --text-md: 1rem;       /* 16 — interface */
+  --text-lg: 1.125rem;   /* 18 — lecture longue dans l'app */
+  --text-xl: 1.25rem;    /* 20 — lecture éditoriale (portail) */
+  --text-2xl: 1.5rem;    /* 24 */
+  --text-3xl: 1.875rem;  /* 30 */
+  --text-4xl: 2.375rem;  /* 38 */
+  --text-5xl: 3rem;      /* 48 */
+  --text-6xl: 3.75rem;   /* 60 — titres d'accueil uniquement */
+  --leading-tight: 1.15;
+  --leading-snug: 1.35;
+  --leading-normal: 1.55;
+  --leading-reading: 1.65;
+  --tracking-label: 0.08em;  /* petites capitales en chasse fixe */
+  --measure: 68ch;           /* longueur de ligne de lecture */
+
+  /* --- Espacements (base 4 px) --- */
+  --space-1: 4px;  --space-2: 8px;  --space-3: 12px; --space-4: 16px;
+  --space-5: 24px; --space-6: 32px; --space-7: 48px; --space-8: 64px; --space-9: 96px;
+
+  /* --- Grille --- */
+  --container: 1360px;
+  --sidebar: 248px;
+  --gutter: 24px;
+
+  /* --- Rayons : sobres, on reste dans le registre du papier --- */
+  --radius-1: 2px;  --radius-2: 4px;  --radius-3: 8px;  --radius-pill: 999px;
+
+  /* --- Élévations : deux niveaux seulement, ombres courtes et neutres --- */
+  --shadow-1: 0 1px 0 rgba(27, 36, 48, 0.06), 0 1px 3px rgba(27, 36, 48, 0.06);
+  --shadow-2: 0 2px 4px rgba(27, 36, 48, 0.08), 0 12px 32px rgba(27, 36, 48, 0.14);
+
+  /* --- Durées : brèves ; rien ne doit ralentir l'utilisateur --- */
+  --dur-1: 90ms;   /* survol, enfoncement */
+  --dur-2: 160ms;  /* ouverture de panneau, onglet */
+  --dur-3: 240ms;  /* transition d'écran (opacité seulement) */
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #13181E;
+  --surface: #1A2028;
+  --surface-2: #222A34;
+  --surface-hover: #2A3440;
+  --border: #2F3944;
+  --border-strong: #6B7886;
+  --fg: #ECE7DB;
+  --fg-2: #B9BFC7;
+  --fg-3: #9AA2AC;
+  --accent: #8DB8E0;
+  --accent-strong: #B7D3EE;
+  --accent-soft: #1E3247;
+  --on-accent: #0E1620;
+  --focus: #8CBFFF;
+  --good: #8CC08A;  --good-soft: #1F3321;
+  --warn: #E0A645;  --warn-soft: #3A2C12;
+  --bad: #F08C7A;   --bad-soft: #3D211C;
+  --info: #8DB8E0;  --info-soft: #1E3247;
+  --auto: #8DB8E0;  --auto-soft: #1E3247;
+  --self: #C9AAE3;  --self-soft: #2F2540;
+  --series-1: #8DB8E0;
+  --series-2: #E89E33;
+  --series-3: #B8EEBF;
+  --series-4: #BF5985;
+  --chart-grid: #2A333D;
+  --chart-axis: #6B7886;
+  --chart-event: #E0A645;
+  --syn-keyword: #8DB8E0;
+  --syn-function: #C9AAE3;
+  --syn-string: #8CC08A;
+  --syn-number: #E0A645;
+  --syn-comment: #8C939C;
+  --shadow-1: 0 1px 0 rgba(0, 0, 0, 0.3), 0 1px 3px rgba(0, 0, 0, 0.3);
+  --shadow-2: 0 2px 4px rgba(0, 0, 0, 0.35), 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-1: 0ms; --dur-2: 0ms; --dur-3: 0ms; }
+}

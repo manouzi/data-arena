@@ -1,0 +1,2 @@
+{"id": "monde-test", "name": "Atelier Test", "tagline": "Univers neutre pour les tests du moteur", "sector": "logistique",
+ "summary": "Entreprise fictive minimale.", "departments": [{"id": "ops", "label": "Opérations"}], "people": [{"id": "p1", "name": "Camille Test", "role": "Directrice des opérations"}]}

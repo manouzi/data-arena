@@ -1,0 +1,176 @@
+{
+ "run_id": "__RUN__",
+ "mission_id": "demo-retours",
+ "mode": "evaluated",
+ "submitted_at": "2026-06-03T16:20:00",
+ "profile": "maquette",
+ "engine_version": "maquette-0",
+ "summary": {
+  "auto_score": 62,
+  "auto_max": 100,
+  "headline_md": "Diagnostic **partiellement juste** : la correction de l'indicateur est exacte, un facteur majeur est identifié, un autre est manqué."
+ },
+ "sections": [
+  {
+   "id": "kpi",
+   "title": "Indicateur",
+   "nature": "auto",
+   "score": 18,
+   "max": 20,
+   "items": [
+    {
+     "label": "Recalcul du taux publié (mai)",
+     "status": "found",
+     "detail_md": "Votre valeur **8,4 %** correspond au taux publié (tolérance ±0,1 pt)."
+    },
+    {
+     "label": "Valeur corrigée",
+     "status": "partial",
+     "detail_md": "Votre valeur corrigée **7,2 %** est cohérente avec votre définition ; la définition de référence donne **7,0 %**."
+    }
+   ]
+  },
+  {
+   "id": "causes",
+   "title": "Causes",
+   "nature": "auto",
+   "score": 24,
+   "max": 45,
+   "items": [
+    {
+     "label": "Emballage — gammes fragiles, depuis février",
+     "status": "found",
+     "detail_md": "Périmètre et date justes ; impact déclaré 0,9 pt pour 1,1 pt dans la simulation."
+    },
+    {
+     "label": "Erreurs de préparation — entrepôt Est",
+     "status": "missed",
+     "detail_md": "Non identifié. Une comparaison du motif contrôlé par entrepôt le faisait apparaître."
+    },
+    {
+     "label": "« Nouveaux clients »",
+     "status": "false_positive",
+     "detail_md": "Affirmé sans correspondance dans la simulation (pénalité appliquée)."
+    }
+   ]
+  },
+  {
+   "id": "rejected",
+   "title": "Pistes écartées",
+   "nature": "auto",
+   "score": 8,
+   "max": 10,
+   "items": [
+    {
+     "label": "Saisonnalité écartée",
+     "status": "credited",
+     "detail_md": "Écartée à juste titre, appuyée par la requête « retours par mois sur deux ans »."
+    }
+   ]
+  },
+  {
+   "id": "decisions",
+   "title": "Décisions (contrefactuel juin–août 2026)",
+   "nature": "auto",
+   "score": 12,
+   "max": 25,
+   "items": [
+    {
+     "label": "D2 + D3 retenues",
+     "status": "partial",
+     "detail_md": "Dans l'enveloppe. Effet réel mais inférieur à celui d'une action sur la préparation."
+    }
+   ]
+  },
+  {
+   "id": "memo",
+   "title": "Mémo à la direction",
+   "nature": "self",
+   "score": null,
+   "max": null,
+   "items": [
+    {
+     "label": "Auto-évaluation guidée",
+     "status": "self",
+     "detail_md": "Clarté 3/4 · preuves 2/4 · limites 3/4 — **jugement humain, non vérifié par la plateforme**."
+    }
+   ]
+  }
+ ],
+ "decisions_sim": {
+  "months": [
+   "2026-06",
+   "2026-07",
+   "2026-08"
+  ],
+  "seeds": 20,
+  "indicators": [
+   {
+    "id": "return_rate",
+    "label": "Taux de retour",
+    "unit": "%",
+    "better": "lower",
+    "baseline": {
+     "median": 8.3,
+     "p10": 8.0,
+     "p90": 8.7
+    },
+    "selected": {
+     "median": 7.4,
+     "p10": 7.1,
+     "p90": 7.8
+    }
+   },
+   {
+    "id": "cost",
+    "label": "Coût mensuel des décisions",
+    "unit": "k€",
+    "better": "lower",
+    "baseline": {
+     "median": 0,
+     "p10": 0,
+     "p90": 0
+    },
+    "selected": {
+     "median": 27.0,
+     "p10": 27.0,
+     "p90": 27.0
+    }
+   },
+   {
+    "id": "refund_delay",
+    "label": "Délai de remboursement",
+    "unit": "j",
+    "better": "lower",
+    "baseline": {
+     "median": 9.2,
+     "p10": 8.6,
+     "p90": 9.9
+    },
+    "selected": {
+     "median": 9.0,
+     "p10": 8.4,
+     "p90": 9.6
+    }
+   }
+  ],
+  "budget_envelope_eur_month": 40000
+ },
+ "hints_used": [
+  {
+   "id": "h1",
+   "tier": 1
+  }
+ ],
+ "debrief_md": "## Ce qui se passait\n\nDans cet univers de maquette, la hausse publiée mélange un **effet de définition** (numérateur et dénominateur décalés d'un mois) et deux facteurs réels.\n\n## Comment le trouver\n\n1. Recalculer le taux avec une définition cohérente.\n2. Comparer le motif *contrôlé* (pas le motif client) par gamme et par entrepôt.\n3. Dater les ruptures.\n\n## À retenir\n\nUn motif saisi librement par le client décrit une perception, pas une cause.",
+ "resources": [
+  {
+   "title": "Un indicateur est une définition",
+   "href": "../docs/index.html"
+  },
+  {
+   "title": "Lire un motif de retour",
+   "href": "../docs/index.html"
+  }
+ ]
+}

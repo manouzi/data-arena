@@ -1,0 +1,132 @@
+<!--meta {"title":"Enquêtes éclair et calibration : s'entraîner court, mesurer ce qu'on sait vraiment","space":"05-data-analysis","order":10,"summary":"Pourquoi l'unité de pratique de Data Arena est un épisode de 10 à 25 minutes avec retour immédiat, ce qu'est la calibration d'un jugement, les familles de défauts de KPI, et les limites de l'exercice.","owner":"agent9","updated":"2027-01-01","tags":["calibration","enquêtes éclair","KPI","pratique délibérée","effet de test","score de Brier","facteur confondant"],"levels":true,"related":["03-entreprises/construire-un-kpi","07-systemique/goulots-et-saturation","07-systemique/stocks-et-flux","01-commencer/pourquoi-data-arena"]} -->
+
+<section data-level="directeur">
+  <h2>En deux minutes</h2>
+  <p>Une <dfn data-term="enquête éclair">enquête éclair</dfn> est un exercice de 10 à 25 minutes : une situation d'entreprise, des données, une question précise. Le joueur répond en déclarant sa <strong>confiance</strong> (50, 70 ou 90 %), puis voit immédiatement la bonne réponse, le raisonnement et une question qui le renvoie à son travail réel.</p>
+  <p>Trois raisons à ce format :</p>
+  <ol>
+    <li><strong>Le retour est immédiat et sans ambiguïté.</strong> Dans l'entreprise, on sait rarement si un diagnostic était juste. Ici, chaque épisode est généré par la plateforme, qui connaît la réponse.</li>
+    <li><strong>On peut en faire souvent.</strong> Un épisode tient dans une pause ; une mission longue, non. La régularité compte plus que la durée d'une séance.</li>
+    <li><strong>La confiance déclarée devient une mesure.</strong> Sur des dizaines de réponses, on voit si « 90 % » veut vraiment dire « juste neuf fois sur dix ». C'est la <dfn data-term="calibration">calibration</dfn>, une progression qu'il est difficile de truquer.</li>
+  </ol>
+  <aside class="callout">
+    <p><strong>À retenir.</strong> Un bon analyste n'est pas celui qui a toujours raison, mais celui dont la confiance annoncée est fiable. Un décideur peut agir sur « j'en suis sûr à 90 % » seulement si ce chiffre a un sens.</p>
+  </aside>
+  <p>Les paramètres et les défauts de chaque épisode sont tirés au sort au moment où on le lance : personne, pas même l'équipe qui a écrit le générateur, ne connaît la réponse à l'avance.</p>
+</section>
+
+<section data-level="apprenant">
+  <h2>Pourquoi des épisodes courts ?</h2>
+  <p>La critique initiale du projet a relevé un risque simple : une mission de plusieurs heures reste longtemps « en cours », chaque séance commence par retrouver le fil, et l'application finit par ne plus être ouverte. Les enquêtes éclair vident ce stock de travail en cours : chaque épisode commence et se termine dans la même séance.</p>
+  <p>Deux résultats de recherche soutiennent ce choix, sans le prouver pour Data Arena en particulier :</p>
+  <ul>
+    <li><strong>La <dfn data-term="pratique délibérée">pratique délibérée</dfn></strong> (Ericsson, Krampe et Tesch-Römer, 1993) : les experts progressent par des exercices ciblés sur une difficulté, répétés, avec un retour rapide sur l'erreur, plutôt que par l'accumulation d'heures de pratique ordinaire.</li>
+    <li><strong>L'<dfn data-term="effet de test">effet de test</dfn></strong> (Roediger et Karpicke, 2006) : devoir retrouver une réponse consolide mieux l'apprentissage que relire. Un épisode oblige à produire une réponse avant de voir la correction.</li>
+  </ul>
+  <p>Kahneman et Klein (2009) ajoutent une condition : une intuition fiable se construit dans un environnement assez régulier, avec un retour rapide et sans ambiguïté. Le travail d'analyse en entreprise remplit mal la seconde condition ; un simulateur dont on connaît la vérité la remplit.</p>
+
+  <h2>Le déroulé d'un épisode</h2>
+  <ol>
+    <li><strong>Lire</strong> la situation : qui demande quoi, avec quelle définition, quel chiffre est contesté.</li>
+    <li><strong>Explorer</strong> : selon le type, une petite base de données propre à l'épisode, interrogée en SQL, ou des séries produites par le moteur de l'entrepôt école.</li>
+    <li><strong>Répondre</strong> avec une valeur (ou un choix) <em>et</em> un niveau de confiance. Seule la première réponse compte.</li>
+    <li><strong>Comprendre</strong> : la réponse attendue, le raisonnement, ce que les données montraient, et une <dfn data-term="question de transfert">question de transfert</dfn> (« où avez-vous déjà vu ce mécanisme au travail ? »).</li>
+  </ol>
+
+  <h2>Six types d'enquêtes</h2>
+  <table>
+    <thead><tr><th>Type</th><th>Ce qu'il entraîne</th><th>Données</th></tr></thead>
+    <tbody>
+      <tr><td>KPI douteux</td><td>Lire une requête en face d'une définition, repérer l'écart, recalculer.</td><td>base SQL générée</td></tr>
+      <tr><td>Où est le goulot ?</td><td>Repérer une contrainte par ce qui s'accumule devant elle, pas par le volume traité.</td><td>séries simulées</td></tr>
+      <tr><td>Loi de Little</td><td>Relier en-cours, débit et temps de séjour avec des unités et une fenêtre cohérentes.</td><td>séries simulées</td></tr>
+      <tr><td>Prédire puis simuler</td><td>Anticiper l'effet non linéaire d'une décision près de la saturation.</td><td>simulation avant/après</td></tr>
+      <tr><td>Effet de composition</td><td>Séparer ce qui vient de la performance et ce qui vient du mélange des populations.</td><td>base SQL générée</td></tr>
+      <tr><td>Corrélation ou causalité ?</td><td>Repérer un facteur confondant et comparer à situation égale.</td><td>base SQL générée</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Les familles de défauts d'un KPI</h2>
+  <p>Le type « KPI douteux » tire au sort un défaut parmi six familles. On les retrouve dans presque toutes les entreprises, quel que soit l'indicateur (conversion, délai de traitement, taux de réussite, taux d'erreur). Dans l'épisode, l'indicateur est celui d'un service client fictif : le taux de tickets résolus en 48 heures.</p>
+  <dl>
+    <dt><dfn data-term="dénominateur">Dénominateur</dfn> amputé</dt>
+    <dd>Les cas qui n'arrivent jamais au bout (dossiers jamais clos, demandes abandonnées) disparaissent du calcul au lieu de compter comme des échecs. L'indicateur est flatteur exactement quand la situation est mauvaise.</dd>
+    <dt><dfn data-term="rattachement temporel">Rattachement temporel</dfn></dt>
+    <dd>Un événement est rattaché au mois de sa clôture plutôt qu'au mois de son engagement. Quand la performance change d'un mois à l'autre, l'indicateur mélange deux mois.</dd>
+    <dt>Mauvais grain</dt>
+    <dd>Un même cas a plusieurs lignes (un dossier rouvert puis clos à nouveau, une ligne recopiée lors d'une reprise de données). Si l'on ne ramène pas les données au grain de l'indicateur (une ligne par dossier), un cas pèse deux fois ou prend la mauvaise date.</dd>
+    <dt>Exclusion abusive</dt>
+    <dd>On retire des cas « non imputables » que la définition, ou le client, considère comme des échecs. C'est la forme la plus courante de défaut « politique ».</dd>
+    <dt>Exclusion oubliée</dt>
+    <dd>On oublie de retirer des cas que la définition exclut : données de test, dossiers ouverts par erreur, comptes internes.</dd>
+    <dt><dfn data-term="moyenne de ratios">Moyenne de ratios</dfn></dt>
+    <dd>On calcule un taux par site, puis la moyenne simple des taux : le petit site pèse autant que le grand. Le taux global est une moyenne <em>pondérée</em>.</dd>
+  </dl>
+  <div class="callout callout-exercice" data-title="Exercice">
+    <p>Prenez un indicateur que vous présentez ou recevez chaque mois. Pour chacune des six familles, écrivez en une ligne comment elle pourrait s'y glisser, et quelle requête de contrôle la détecterait.</p>
+  </div>
+
+  <h2 id="correlation-causalite">Corrélation, causalité et facteur confondant</h2>
+  <p>« Ceux qui ont suivi la formation font moins d'erreurs » est une <strong>corrélation</strong>. Elle ne dit pas que la formation réduit les erreurs. Un <dfn data-term="facteur confondant">facteur confondant</dfn> peut agir <em>à la fois</em> sur le fait d'être formé et sur le résultat : les plus expérimentés s'inscrivent plus volontiers et se trompent moins, formation ou pas ; une équipe mieux outillée reçoit la formation en priorité et se trompe moins grâce à ses outils.</p>
+  <p>La parade observationnelle est la <dfn data-term="stratification">stratification</dfn> : comparer formés et non formés <strong>à l'intérieur</strong> de groupes homogènes pour ce facteur, puis combiner les écarts (ici, pondérés par les volumes). Deux limites demeurent :</p>
+  <ul>
+    <li>on ne neutralise que les facteurs <strong>mesurés</strong> ; une motivation personnelle, non mesurée, peut encore biaiser la comparaison ;</li>
+    <li>stratifier sur le mauvais facteur (un leurre) ne corrige rien : il faut d'abord se demander qui a choisi d'être « traité », et pourquoi.</li>
+  </ul>
+  <p>Seule une affectation tirée au sort, ou un déploiement par vagues dont l'ordre ne dépend pas des personnes, mesure l'effet causal sans ce doute. L'enquête « Corrélation ou causalité ? » entraîne exactement ce réflexe.</p>
+
+  <h2>La calibration, concrètement</h2>
+  <p>Vous répondez à vingt enquêtes en déclarant « 90 % » pour dix d'entre elles. Si vous êtes bien calibré, environ neuf de ces dix réponses sont justes. Si seulement six le sont, vous êtes <strong>trop confiant</strong> à ce niveau ; si les dix le sont, vous êtes peut-être <strong>trop prudent</strong>.</p>
+  <p>La courbe de calibration de l'écran « Enquêtes éclair » place chaque niveau de confiance déclaré (en abscisse) face au taux de réponses justes observé (en ordonnée). La diagonale est la calibration parfaite. La taille du point indique le nombre de réponses : avec trois réponses, un écart ne veut presque rien dire.</p>
+  <p>Le <dfn data-term="score de Brier">score de Brier</dfn> (Brier, 1950) résume le tout : c'est la moyenne de (confiance − résultat)², où le résultat vaut 1 si la réponse est juste et 0 sinon. 0 est parfait ; répondre toujours « 50 % » donne 0,25.</p>
+
+  <h2>Pourquoi une progression difficile à manipuler ?</h2>
+  <p>Un score de justesse se gonfle facilement : il suffit de ne jouer que les types que l'on maîtrise. La calibration, elle, résiste mieux :</p>
+  <ul>
+    <li>déclarer « 90 % » partout fait monter le score de Brier dès qu'on se trompe ; déclarer « 50 % » partout le bloque à 0,25 environ. Le score de Brier est une <em>règle de score propre</em> : en espérance, on obtient le meilleur score en déclarant la probabilité que l'on croit vraiment ;</li>
+    <li>pour être calibré, il faut savoir <em>quand</em> on sait : distinguer ses réponses solides de ses paris. C'est exactement la compétence qui manque dans les comités où tout est présenté avec la même assurance ;</li>
+    <li>chaque instance n'accepte qu'une réponse, et sa réponse n'est révélée qu'après : on ne peut pas réessayer jusqu'à tomber juste.</li>
+  </ul>
+  <p>La littérature sur le jugement décrit une surconfiance fréquente dans les tâches difficiles (voir la synthèse de Lichtenstein, Fischhoff et Phillips, 1982). Savoir si la sienne diminue avec la pratique, c'est précisément ce que l'historique permet d'observer, sans garantie que ce soit le cas.</p>
+</section>
+
+<section data-level="architecte">
+  <h2>Comment c'est construit</h2>
+  <p>Le module <code>arena/episodes/</code> contient un générateur par type, déterministe : <code>generate(graine)</code> produit toujours la même instance. Une instance a une partie <strong>publique</strong> (énoncé, données, question) et une partie <strong>secrète</strong> (réponse, explication, question de transfert, paramètres tirés). La graine elle-même n'est montrée qu'après la réponse : avec la graine et le code, on régénérerait la réponse.</p>
+  <ul>
+    <li><strong>Types à base SQL</strong> (KPI douteux, composition, confusion) : le générateur écrit une petite base DuckDB propre à l'instance dans <code>ARENA_VAR_DIR/episodes/</code>. Elle ne contient que les tables du joueur. La réponse reste dans SQLite, hors de portée du bac à sable (lecture seule, accès aux fichiers coupé, configuration verrouillée, délais et lignes bornés : le même <code>SqlBox</code> que les missions).</li>
+    <li><strong>Types à séries</strong> (goulot, Little, prédire) : le générateur tire des paramètres du scénario <code>ecole</code> (effectifs, volume, période), simule par <code>simbridge</code>, puis <strong>vérifie sur des grandeurs cachées</strong> (taux d'utilisation, mesure réelle du temps de séjour, simulation contrefactuelle) que la réponse est la bonne. Sinon, il retire un autre jeu de paramètres.</li>
+    <li><strong>Seuils anti-arrondi</strong> : pour « prédire puis simuler », un tirage dont l'effet tombe à moins de 25 % d'une frontière de classe est rejeté. Pour le KPI douteux, la valeur du tableau de bord et la valeur juste diffèrent toujours d'au moins un point.</li>
+  </ul>
+
+  <h2>Comment on sait que les réponses sont justes</h2>
+  <p>Les tests (<code>tests/episodes/</code>) recalculent, pour chaque type et trente graines, la réponse par un chemin indépendant : une requête SQL écrite dans le test pour les types à base de données (le générateur, lui, calcule en Python ligne à ligne), une nouvelle simulation appelée directement par <code>arena.sim</code> pour les types à séries. Ils vérifient aussi que l'instance est soluble avec les seules données publiques (par exemple : l'étape contrainte se lit sur les temps de séjour affichés) et que la réponse « piégée » tombe hors tolérance. D'autres tests attaquent le bac à sable de l'instance (lecture de fichiers, <code>ATTACH</code> de la base SQLite, <code>COPY</code>, extensions) et contrôlent qu'aucune clé secrète n'apparaît dans les réponses de l'API avant la réponse du joueur.</p>
+
+  <h2>Alternatives écartées</h2>
+  <table>
+    <thead><tr><th>Option</th><th>Pourquoi non</th></tr></thead>
+    <tbody>
+      <tr><td>Une banque d'exercices écrits à la main</td><td>Coût par exercice élevé, et un joueur qui lit le dépôt connaît les réponses. Un générateur coûte plus cher une fois, puis presque rien.</td></tr>
+      <tr><td>Réponses en texte libre notées automatiquement</td><td>Sans modèle de langage (exclu par le mandat), on ne note pas fiablement un raisonnement libre. Les épisodes posent des questions vérifiables ; le raisonnement est dans l'explication et la question de transfert.</td></tr>
+      <tr><td>Confiance continue (0 à 100 %)</td><td>Trois niveaux suffisent pour une courbe lisible avec peu de réponses ; une échelle fine disperse les points.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Limites</h2>
+  <ul>
+    <li><strong>Peu de données au début.</strong> Avec moins de dix réponses, la courbe de calibration est surtout du bruit ; l'écran le dit.</li>
+    <li><strong>Un monde simplifié.</strong> Les séries viennent de l'entrepôt école (file fluide, deux sites) ; les bases SQL sont petites et propres à part le défaut tiré. Le transfert vers des données réelles, plus sales et plus ambiguës, n'est pas garanti.</li>
+    <li><strong>Une convention par question.</strong> La décomposition d'un effet de composition ou l'estimation stratifiée d'un effet reposent sur une convention annoncée dans l'énoncé ; une autre convention, légitime, donnerait un chiffre un peu différent.</li>
+    <li><strong>Le code est lisible.</strong> Les familles de défauts sont décrites ici et dans le code. Les paramètres sont tirés au sort, mais un joueur qui connaît les familles part avec un avantage ; c'est assumé : les reconnaître est précisément la compétence visée.</li>
+    <li><strong>La calibration se manipule quand même un peu</strong> : on pourrait répondre faux exprès à 50 % pour « aligner » la courbe. Cela se voit dans le taux de réussite et le score de Brier, affichés à côté.</li>
+  </ul>
+
+  <h2>Sources citées</h2>
+  <ul>
+    <li>Brier, G. W. (1950). Verification of forecasts expressed in terms of probability. <em>Monthly Weather Review</em>, 78(1).</li>
+    <li>Ericsson, K. A., Krampe, R. T., Tesch-Römer, C. (1993). The role of deliberate practice in the acquisition of expert performance. <em>Psychological Review</em>, 100(3).</li>
+    <li>Kahneman, D., Klein, G. (2009). Conditions for intuitive expertise: A failure to disagree. <em>American Psychologist</em>, 64(6).</li>
+    <li>Lichtenstein, S., Fischhoff, B., Phillips, L. D. (1982). Calibration of probabilities: The state of the art to 1980. In D. Kahneman, P. Slovic, A. Tversky (dir.), <em>Judgment under Uncertainty: Heuristics and Biases</em>. Cambridge University Press.</li>
+    <li>Roediger, H. L., Karpicke, J. D. (2006). Test-enhanced learning. <em>Psychological Science</em>, 17(3).</li>
+  </ul>
+</section>

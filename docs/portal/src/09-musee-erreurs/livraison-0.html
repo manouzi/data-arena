@@ -1,0 +1,90 @@
+<!--meta {"title":"Salle 1 — Les erreurs de la fondation et de la première intégration","space":"09-musee-erreurs","order":10,"summary":"Les erreurs réellement commises pendant la mise en place de l'équipe et des fondations : comment elles sont arrivées, comment on les a vues, ce qu'elles enseignent ailleurs.","owner":"lead","updated":"2027-01-01","tags":["erreurs","organisation","coordination","qualité"],"levels":false} -->
+
+<p class="lede">Un musée des erreurs n'est utile que s'il expose de vraies erreurs, avec leurs circonstances. Celles-ci ont toutes eu lieu pendant la livraison 0. Aucune n'était grave ; chacune illustre un mécanisme qu'on retrouve dans toutes les organisations.</p>
+
+<article class="decision" id="err-001">
+<h2>1. Les messages envoyés aux mauvais destinataires</h2>
+<dl>
+<dt>Ce qui s'est passé</dt><dd>Après la critique indépendante, le Team Lead a envoyé des consignes ciblées à quatre agents qui travaillaient en parallèle. Les agents étaient désignés par des identifiants opaques (de longues chaînes aléatoires), attribués dans l'ordre des lancements. Or un lancement avait échoué puis été refait plus tard, ce qui décalait la correspondance. Trois messages sur quatre sont partis au mauvais agent : les consignes du backend au designer, celles du designer à l'agent contenu, celles de l'agent contenu au backend.</dd>
+<dt>Comment on l'a découvert</dt><dd>Le rapport de fin de l'agent contenu mentionnait des éléments d'interface qu'on ne lui avait pas demandés. En recoupant, le Team Lead a compris que son tableau « identifiant → rôle » était faux depuis le relancement.</dd>
+<dt>Conséquences</dt><dd>Limitées : les consignes ont été renvoyées aux bons destinataires, et certaines avaient été utiles par hasard (l'agent contenu a ajouté des déclencheurs que le backend devait de toute façon gérer). Le coût réel : du temps d'agent et un risque de travail contradictoire.</dd>
+<dt>Mécanisme général</dt><dd>Une <strong>correspondance implicite</strong> (ordre de lancement = rôle) a été invalidée par un événement imprévu (un échec suivi d'un relancement), et rien ne vérifiait la correspondance au moment de l'usage. C'est le même mécanisme qu'une jointure sur un numéro de ligne plutôt que sur une clé, ou qu'un fichier Excel trié dans un onglet mais pas dans l'autre.</dd>
+<dt>À retenir</dt><dd>Nommer les choses par ce qu'elles <em>sont</em> (un rôle, une clé métier), pas par leur position. Et quand une hypothèse structurelle est invalidée (ici : « les lancements se font dans l'ordre »), recenser tout ce qui en dépendait.</dd>
+</dl>
+</article>
+
+<article class="decision" id="err-002">
+<h2>2. Une consigne ambiguë bloquée par le contrôle de sécurité</h2>
+<dl>
+<dt>Ce qui s'est passé</dt><dd>Les consignes des agents contenaient la phrase : « Un garde-fou peut bloquer certaines commandes : reformule. » Le contrôle automatique des actions a refusé de lancer l'agent de simulation : la phrase pouvait se lire comme une invitation à contourner la sécurité.</dd>
+<dt>Correction</dt><dd>La consigne a été réécrite sans ambiguïté, et envoyée à tous les agents : si une action est refusée, ne jamais chercher à obtenir la même action par un autre moyen ; changer d'approche ou le signaler. « Reformuler » ne vaut que pour un texte libre contenant par hasard un mot interdit.</dd>
+<dt>À retenir</dt><dd>Une consigne est lue par quelqu'un qui n'a pas votre contexte. Le contrôleur a fait exactement son travail : une règle de sécurité qu'on peut interpréter comme « trouve un moyen de passer » est une mauvaise règle, même écrite de bonne foi.</dd>
+</dl>
+</article>
+
+<article class="decision" id="err-003">
+<h2>3. Le motif <code>data/</code> qui ignorait trop de choses</h2>
+<dl>
+<dt>Ce qui s'est passé</dt><dd>Pour ne pas versionner les bases générées, le fichier <code>.gitignore</code> contenait <code>data/</code>. Ce motif ignore <em>tout</em> dossier nommé <code>data</code>, à n'importe quelle profondeur, y compris <code>docs/portal/data/</code> où vit la carte du produit. L'agent design a dû forcer l'ajout de son fichier.</dd>
+<dt>Correction</dt><dd><code>/data/</code> : la barre initiale ancre le motif à la racine du dépôt.</dd>
+<dt>À retenir</dt><dd>Une règle trop large a des effets loin de son intention. On le retrouve dans les filtres de données (un <code>WHERE statut &lt;&gt; 'X'</code> qui élimine aussi les valeurs nulles), les règles de pare-feu et les politiques d'entreprise.</dd>
+</dl>
+</article>
+
+<article class="decision" id="err-004">
+<h2>4. Un contrôle anti-révélation trop zélé</h2>
+<dl>
+<dt>Ce qui s'est passé</dt><dd>L'agent contenu a écrit un contrôle qui interdisait la chaîne <code>sealed/</code> partout dans le portail. Le journal des décisions, qui explique justement <em>pourquoi</em> ce dossier existe, a fait échouer le contrôle.</dd>
+<dt>Correction</dt><dd>Le portail peut nommer ce dossier et ses fichiers, pas leur contenu. L'interdiction complète reste en vigueur pour le contenu de jeu.</dd>
+<dt>À retenir</dt><dd>Un contrôle qui produit de fausses alertes finit par être ignoré ou désactivé, ce qui est pire que pas de contrôle. Régler le seuil, c'est distinguer ce qu'on protège vraiment (le contenu d'un secret) de ce qui lui ressemble (son nom). C'est le même arbitrage que pour une alerte de qualité de données.</dd>
+</dl>
+</article>
+
+<article class="decision" id="err-006">
+<h2>6. Le secret qui fuyait par les captures d'écran</h2>
+<dl>
+<dt>Ce qui s'est passé</dt><dd>Pour vérifier l'interface contre l'API réelle, un script automatique remplissait l'espace de mission avec trois hypothèses d'exemple, puis prenait des captures. L'agent qui l'a écrit ne connaissait pas la solution, mais ses exemples étaient des suppositions plausibles, donc orientantes. Les captures, rangées dans le dossier des revues, auraient pu être ouvertes par le joueur.</dd>
+<dt>Comment on l'a découvert</dt><dd>En regardant réellement une capture de l'accueil avant de la montrer dans un compte rendu.</dd>
+<dt>Correction</dt><dd>Hypothèses d'exemple remplacées par des textes neutres ; captures concernées déplacées dans l'espace scellé (rien n'a été supprimé).</dd>
+<dt>À retenir</dt><dd>Une information sensible ne fuit presque jamais par le canal qu'on surveille (ici, le contenu de la mission et le portail). Elle fuit par les canaux secondaires : captures, journaux, jeux de données de test, messages d'erreur. C'est vrai des données personnelles en entreprise comme des solutions d'un exercice. Le contrôle automatique par mots-clés n'aurait rien vu, car aucun terme interdit n'y figurait : seul un regard humain, ou une revue attentive, l'a attrapé.</dd>
+</dl>
+</article>
+
+<article class="decision" id="err-007">
+<h2>7. Une référence juste sur le fond, fausse dans sa forme</h2>
+<dl>
+<dt>Ce qui s'est passé</dt><dd>La critique initiale, puis la page « Pourquoi construire Data Arena ? », citaient Sterman (1989), <cite>Misperceptions of feedback in dynamic decision making</cite>, dans <cite>Management Science</cite> 35(3). Sterman a bien publié deux articles en 1989 sur ce thème. Celui de <cite>Management Science</cite> (l'expérience du « jeu de la bière », qui montre que les décideurs négligent les stocks en transit) s'intitule <cite>Modeling managerial behavior: Misperceptions of feedback in a dynamic decision making experiment</cite>. Le titre cité est celui de l'autre article, paru dans <cite>Organizational Behavior and Human Decision Processes</cite>. Deux références ont été fusionnées en une.</dd>
+<dt>Comment on l'a découvert</dt><dd>L'agent qui rédigeait les pages de pensée systémique a vérifié la référence avant de la réutiliser, et l'a signalée.</dd>
+<dt>Correction</dt><dd>Référence corrigée dans les deux documents, avec une note qui trace la correction.</dd>
+<dt>À retenir</dt><dd>Une citation peut être juste sur l'idée et fausse sur la source. La relecture par un second regard, qui vérifie au lieu de recopier, est ce qui l'a attrapée : le même mécanisme qu'une revue de code ou qu'un contrôle croisé de KPI.</dd>
+</dl>
+</article>
+
+<article class="decision" id="err-008">
+<h2>8. Le cache qui servait les résultats d'un moteur déjà corrigé</h2>
+<dl>
+<dt>Ce qui s'est passé</dt><dd>Les simulations de décisions sont coûteuses : leurs résultats sont mis en cache sur le disque, avec une clé qui contient la version du moteur. Un défaut du moteur a été corrigé (les tirages aléatoires d'un site dépendaient de l'effectif d'un autre). Mais le numéro de version n'a pas été changé. Les évaluations auraient donc continué à lire des résultats calculés par l'ancien moteur, sans aucun message d'erreur.</dd>
+<dt>Comment on l'a découvert</dt><dd>En intégrant la correction, le Team Lead a comparé la date des fichiers de cache à celle de la correction : ils étaient plus anciens, alors que la clé affirmait qu'ils étaient valides.</dd>
+<dt>Correction</dt><dd>Version passée à 1.1.0, et surtout ajout à la clé d'une <em>empreinte du code source</em> du moteur : toute modification du code invalide désormais le cache, même si quelqu'un oublie d'incrémenter la version. Ancien cache conservé à part, pas supprimé.</dd>
+<dt>À retenir</dt><dd>« Il n'y a que deux choses difficiles en informatique : l'invalidation de cache et nommer les choses. » La formule est célèbre parce qu'elle est vraie. Un cache indexé par une information <em>déclarée</em> (un numéro de version tenu à la main) finit par mentir ; un cache indexé par une information <em>calculée</em> (une empreinte du contenu) ne peut pas oublier. C'est le même principe que les modèles incrémentaux d'un entrepôt de données qui se fient à une date de mise à jour plutôt qu'au contenu.</dd>
+</dl>
+</article>
+
+<article class="decision" id="err-009">
+<h2>9. L'exercice d'entraînement qui en disait trop</h2>
+<dl>
+<dt>Ce qui s'est passé</dt><dd>Les enquêtes éclair devaient entraîner des compétences générales en dehors de la mission. L'un des types, « KPI douteux », a été construit sur un indicateur très proche de celui de la mission 1, avec ses données et ses défauts typiques. Joué avant la mission, il aurait pu souffler une piste au joueur.</dd>
+<dt>Comment on l'a découvert</dt><dd>Au moment de l'intégration, le contrôle anti-révélation a signalé quelques termes dans la page du portail qui accompagne les épisodes. En remontant à la source, le Team Lead a trouvé le problème dans le code des épisodes, que le contrôle ne lisait pas.</dd>
+<dt>Correction</dt><dd>L'épisode a été transposé dans un domaine sans rapport (le service client d'un éditeur fictif), avec les mêmes familles de défauts. Le contrôle lit désormais aussi ce code, et un test interdit le vocabulaire de la mission dans les épisodes.</dd>
+<dt>À retenir</dt><dd>L'agent qui a conçu les épisodes n'avait pas accès aux secrets de la mission, et c'est justement pour cela qu'il ne pouvait pas savoir ce qu'il fallait éviter : l'isolement qui protège un secret empêche aussi de le contourner volontairement. Un filet de sécurité ne couvre que ce qu'on lui montre. La même chose arrive avec une règle de confidentialité des données qui ne surveille qu'une partie des sorties.</dd>
+</dl>
+</article>
+
+<article class="decision" id="err-005">
+<h2>5. L'environnement Python qui ne se créait pas</h2>
+<dl>
+<dt>Ce qui s'est passé</dt><dd>La commande standard <code>python3 -m venv</code> a échoué : le paquet système qui la fournit n'est pas installé, et son installation demande les droits d'administration.</dd>
+<dt>Correction</dt><dd>Installation de <code>uv</code> au niveau utilisateur, qui crée ses environnements sans ce paquet (voir <a href="../08-decisions/journal.html#dec-007">DEC-007</a>).</dd>
+<dt>À retenir</dt><dd>Sous contrainte de droits, chercher l'outil qui contourne le <em>besoin</em> (ici : créer un environnement), pas la <em>restriction</em> (ici : les droits d'administration).</dd>
+</dl>
+</article>

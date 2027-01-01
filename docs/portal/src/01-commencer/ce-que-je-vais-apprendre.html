@@ -1,0 +1,96 @@
+<!--meta {"title":"Ce que je vais apprendre","space":"01-commencer","order":20,"summary":"La carte des dix compétences travaillées, ce que chaque mission et chaque expérience de laboratoire exerce, et comment l'évaluation distingue ce qui est vérifié automatiquement de ce qui relève du jugement.","owner":"agent2","updated":"2027-01-01","tags":["compétences","évaluation","progression","pédagogie"],"levels":true} -->
+
+<section data-level="directeur">
+  <h2>En deux minutes</h2>
+  <p>Data Arena entraîne à un métier : <strong>comprendre pourquoi une organisation produit ses résultats, le prouver avec des données, et aider à décider</strong>. Ce métier mobilise dix compétences, du SQL à la communication avec une direction. Chaque mission en exerce plusieurs à la fois, comme dans la réalité.</p>
+  <p>L'évaluation est honnête sur sa propre nature. Ce que la plateforme peut vérifier (un chiffre recalculé, une cause correctement localisée, l'effet simulé d'une décision) est noté <strong>automatiquement</strong>. Ce qui relève du jugement (la clarté d'un mémo, la justesse d'un ton) est <strong>auto-évalué</strong> avec une grille et des exemples. Aucune compétence n'est créditée sans preuve.</p>
+  <aside class="callout">
+    <p><strong>Ce que vous aurez au bout d'une mission</strong> : un diagnostic chiffré, des décisions rejouées dans le simulateur, un mémo pour un comité, et un rapport exportable qui montre votre raisonnement, y compris les pistes écartées et les indices utilisés.</p>
+  </aside>
+</section>
+
+<section data-level="apprenant">
+  <h2>La carte des compétences</h2>
+  <table>
+    <thead><tr><th>Compétence</th><th>Ce que cela veut dire concrètement</th><th>Comment on le montre</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Compréhension métier</strong> (<code>business</code>)</td><td>Savoir comment l'entreprise gagne de l'argent, ce que chaque département cherche, quels arbitrages elle fait.</td><td>Relier une cause à un mécanisme économique ; chiffrer un compromis.</td></tr>
+      <tr><td><strong>SQL</strong> (<code>sql</code>)</td><td>Interroger des systèmes sources réels : jointures, agrégations, fenêtres, dates.</td><td>Reproduire un chiffre officiel à partir des tables sources.</td></tr>
+      <tr><td><strong>Qualité des données</strong> (<code>data_quality</code>)</td><td>Se demander si la donnée dit vrai : doublons, retards, valeurs manquantes, conventions.</td><td>Identifier une anomalie et mesurer son effet.</td></tr>
+      <tr><td><strong>Indicateurs</strong> (<code>kpi</code>)</td><td>Savoir ce que mesure un indicateur, le définir, le corriger.</td><td>Expliciter une définition et la calculer.</td></tr>
+      <tr><td><strong>Investigation</strong> (<code>investigation</code>)</td><td>Formuler des hypothèses, les tester, en écarter.</td><td>Un journal de requêtes et d'hypothèses ; des pistes écartées avec preuve.</td></tr>
+      <tr><td><strong>Analyse des causes</strong> (<code>root_cause</code>)</td><td>Distinguer un symptôme d'une cause, localiser et dater, quantifier.</td><td>Des causes avec catégorie, périmètre, date de début et impact.</td></tr>
+      <tr><td><strong>Pensée systémique</strong> (<code>systems</code>)</td><td>Voir les boucles, les délais, les effets indirects, les optimisations locales.</td><td>Expliquer un effet de second ordre ; choisir un levier plutôt qu'une ressource.</td></tr>
+      <tr><td><strong>Décision</strong> (<code>decision</code>)</td><td>Choisir sous contrainte de budget et de délai, en acceptant des compromis.</td><td>Des décisions rejouées par le simulateur et comparées à « ne rien faire ».</td></tr>
+      <tr><td><strong>Communication</strong> (<code>communication</code>)</td><td>Dire l'essentiel à une direction, sans jargon et sans désigner de coupable.</td><td>Un mémo de 300 mots, auto-évalué selon une grille.</td></tr>
+      <tr><td><strong>Modélisation</strong> (<code>modeling</code>)</td><td>Construire ou critiquer un modèle : hypothèses, sensibilité, limites.</td><td>Au laboratoire : prédire un effet, le confronter au résultat.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Ce que chaque activité travaille</h2>
+  <h3>Mission « Treize points de moins » (Orvane Logistique)</h3>
+  <p>Une entreprise logistique voit son taux de livraison à temps chuter ; son directeur général veut comprendre et décider avant un comité. Vous êtes consultant data. Durée : 3 à 6 heures, en plusieurs séances.</p>
+  <ul>
+    <li><strong>Fortement</strong> : SQL, indicateurs, qualité des données, investigation, analyse des causes.</li>
+    <li><strong>Significativement</strong> : pensée systémique, décision, compréhension métier, communication.</li>
+    <li><strong>Pas du tout</strong> : modélisation (la mission ne vous demande pas de construire un modèle ; le laboratoire, si).</li>
+  </ul>
+  <p>La mission est découpée en cinq jalons que vous pouvez vérifier au fil de l'eau : <em>indicateur vérifié</em>, <em>baisse localisée</em>, <em>causes expliquées</em>, <em>décisions préparées</em>, <em>mémo prêt</em>. La vérification d'un jalon vous dit si vous êtes sur la bonne voie sans vous donner la réponse.</p>
+
+  <h3>Laboratoire systémique</h3>
+  <p>Des expériences courtes (10 à 20 minutes) sur le simulateur de l'entreprise : vous modifiez un levier (une capacité, une règle, un transporteur), vous <strong>écrivez d'abord votre prédiction</strong>, puis vous comparez au résultat. C'est l'écart entre votre intuition et le résultat qui fait apprendre. Compétences travaillées : pensée systémique, modélisation, décision.</p>
+
+  <h3>Portail documentaire</h3>
+  <p>Les pages de l'espace <em>Comprendre les entreprises</em> donnent le vocabulaire et les mécanismes (flux, incitations, construction d'un indicateur). Elles ne contiennent aucune solution de mission.</p>
+
+  <h2>Comment l'évaluation fonctionne</h2>
+  <h3>Ce qui est vérifié automatiquement (<code>auto</code>)</h3>
+  <p>La plateforme connaît la vérité de la simulation : elle sait exactement ce qui s'est passé dans l'entreprise fictive. Elle peut donc vérifier :</p>
+  <ul>
+    <li>que votre recalcul de l'indicateur officiel est exact ;</li>
+    <li>que votre définition corrigée correspond à une définition cohérente (plusieurs sont acceptées) ;</li>
+    <li>que chaque cause déclarée correspond à une cause réelle, par sa <strong>catégorie</strong> et son <strong>périmètre</strong>, avec une tolérance sur la date et l'impact (un périmètre presque juste rapporte une partie du crédit) ;</li>
+    <li>que les pistes que vous avez écartées étaient bien fausses ;</li>
+    <li>ce qu'auraient produit vos décisions, en les <strong>rejouant dans le simulateur</strong> sur les mois suivants, à conditions initiales identiques.</li>
+  </ul>
+
+  <h3>Ce qui relève de votre jugement (<code>self</code>)</h3>
+  <p>La qualité d'un mémo ne se réduit pas à des mots-clés. Après la soumission, une grille de critères observables vous est proposée (par exemple : « le mémo distingue l'indicateur officiel du service réel, chiffres à l'appui »), avec un exemple de bon et de mauvais mémo. Vous notez votre propre travail. Cette note est affichée comme une auto-évaluation, jamais comme une vérification.</p>
+
+  <h3>Les indices</h3>
+  <p>Des indices à trois niveaux sont disponibles : méthode, direction, quasi-réponse. Les deux premiers ne coûtent rien en points ; le troisième réduit le crédit de la cause concernée. Tous sont tracés et apparaissent dans votre rapport : utiliser un indice n'est pas une faute, c'est une information sur votre parcours.</p>
+</section>
+
+<section data-level="architecte">
+  <h2>Les choix pédagogiques et leurs limites</h2>
+
+  <h3>Pourquoi une vérité de simulation</h3>
+  <p>Dans le travail réel, on sait rarement si un diagnostic était juste : personne ne rejoue le passé. Une entreprise simulée dont on connaît le modèle causal permet un retour fiable sur la qualité d'un raisonnement. La contrepartie : ce retour ne vaut que dans les limites du modèle. Un mécanisme absent du simulateur ne peut pas être découvert, et un raisonnement juste dans le monde réel peut être mal noté s'il repose sur un phénomène que le modèle ignore. C'est pourquoi la grille accepte des alternatives et des crédits partiels.</p>
+
+  <h3>Pourquoi des crédits partiels</h3>
+  <p>Trouver la bonne cause au mauvais endroit, ou au bon endroit avec un impact mal chiffré, n'est pas la même erreur que ne pas la trouver. La grille sépare la catégorie (quel type de mécanisme), le périmètre (où), la date (depuis quand) et l'impact (combien). Chaque dimension est notée séparément, pour que le retour indique <em>quelle</em> compétence travailler.</p>
+
+  <h3>Pourquoi évaluer les décisions par contrefactuel</h3>
+  <p>Une liste de « bonnes décisions » récompenserait la mémorisation. Rejouer le futur avec vos décisions, avec les mêmes tirages aléatoires que le scénario de référence, mesure ce qu'elles <em>produisent</em>, compromis compris : ponctualité, coûts, heures supplémentaires, pénalités. Plusieurs combinaisons peuvent obtenir de bons résultats. Limite : la simulation n'est pas une prédiction du réel ; elle montre les conséquences <em>dans ce modèle</em>.</p>
+
+  <h3>Pourquoi l'auto-évaluation pour le mémo</h3>
+  <p>Sans modèle de langage payant (exclu par principe), une note automatique de la qualité d'un texte serait soit triviale (longueur, mots-clés), soit trompeuse. Une auto-évaluation guidée par des critères observables et des exemples est plus honnête et plus formatrice : elle oblige à relire son texte avec les yeux du lecteur.</p>
+
+  <h3>Les douze questions, appliquées à l'évaluation</h3>
+  <table>
+    <tbody>
+      <tr><th>Quel problème ?</th><td>Savoir si l'on progresse vraiment.</td></tr>
+      <tr><th>Pourquoi existe-t-il ?</th><td>Le travail réel donne peu de retours fiables sur la qualité d'un raisonnement.</td></tr>
+      <tr><th>À quoi sert la solution ?</th><td>Donner un retour précis, par dimension, sans créditer ce qui n'est pas prouvé.</td></tr>
+      <tr><th>Comment fonctionne-t-elle ?</th><td>Grille lisible par la machine, tolérances, appariement, contrefactuel, auto-évaluation guidée.</td></tr>
+      <tr><th>Place dans le système</th><td>Entre la soumission d'une mission et la carte de progression.</td></tr>
+      <tr><th>Pourquoi cette approche ?</th><td>Elle distingue le vérifiable du jugement, et le dit.</td></tr>
+      <tr><th>Alternatives</th><td>QCM (trop scolaire), correction par un humain (indisponible au quotidien), correction par une IA payante (exclue).</td></tr>
+      <tr><th>Compromis</th><td>Fiabilité dans le modèle, au prix de la dépendance à ce modèle.</td></tr>
+      <tr><th>Sans évaluation ?</th><td>On jouerait, mais on ne saurait pas ce qu'on a appris.</td></tr>
+      <tr><th>Améliorations possibles</th><td>Plus d'alternatives acceptées à mesure que des joueurs proposent des approches valides ; comparaison de parcours.</td></tr>
+      <tr><th>À retenir</th><td>Chaque note dit si elle est vérifiée ou auto-évaluée.</td></tr>
+      <tr><th>Ailleurs</th><td>Simulateurs de vol, exercices de crise, revues post-incident : même idée d'un retour fiable sur des décisions.</td></tr>
+    </tbody>
+  </table>
+</section>

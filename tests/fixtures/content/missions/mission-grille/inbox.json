@@ -1,0 +1,28 @@
+{
+ "mission": "mission-grille",
+ "notes": "…",
+ "messages": [
+  {
+   "id": "m01",
+   "from": "Camille Test",
+   "role": "Directrice",
+   "subject": "Bienvenue",
+   "body_md": "Bienvenue.",
+   "trigger": {
+    "at": "start"
+   }
+  }
+ ],
+ "questions": [
+  {
+   "id": "q01",
+   "to": "Analyste",
+   "text": "Question ?",
+   "answer_md": "REPONSE-G1",
+   "precision": "PRECISION-G1",
+   "trigger": {
+    "at": "start"
+   }
+  }
+ ]
+}

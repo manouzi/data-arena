@@ -1,0 +1,520 @@
+{
+ "world": "orvane",
+ "mission": "orvane-otd",
+ "sealed": true,
+ "level": 2,
+ "notes": "Niveau 2 : boucles causales réelles du scénario, révélées après soumission. Les nœuds du niveau 2 se branchent sur ceux des niveaux 0–1 via depends_on.",
+ "nodes": [
+  {
+   "id": "c-offre",
+   "label": "Offre Engagement J+1 (heure limite 17 h)",
+   "kind": "actor",
+   "level": 2,
+   "summary": "Décision commerciale du 2 février 2026.",
+   "inputs": [],
+   "outputs": [],
+   "depends_on": [
+    "dep-com"
+   ],
+   "if_changed": "L'avancer à 15 h réduit le flux tardif (D2) ; la suspendre supprime C1 et C2 au prix de la marge (D9)."
+  },
+  {
+   "id": "c-part-express",
+   "label": "Part des commandes EXPRESS",
+   "kind": "stock",
+   "level": 2,
+   "summary": "Monte de 0 à environ un quart des commandes (adoption en S par les grands comptes).",
+   "inputs": [],
+   "outputs": [],
+   "depends_on": [],
+   "if_changed": "Plus elle monte, plus la promesse moyenne est exigeante (effet de mix, C2)."
+  },
+  {
+   "id": "c-flux-soir",
+   "label": "Flux de commandes arrivant après 14 h à Ferlac",
+   "kind": "flow",
+   "level": 2,
+   "summary": "Commandes à préparer par l'équipe du soir avant l'enlèvement de 19 h.",
+   "inputs": [],
+   "outputs": [],
+   "depends_on": [],
+   "if_changed": "—"
+  },
+  {
+   "id": "c-capacite-soir",
+   "label": "Capacité réelle de l'équipe du soir de Ferlac",
+   "kind": "stock",
+   "level": 2,
+   "summary": "Préparateurs présents × productivité. Effectif planifié inchangé depuis 2025.",
+   "inputs": [],
+   "outputs": [],
+   "depends_on": [],
+   "if_changed": "D1 l'augmente (+25 % après 2 semaines) ; D3 allonge la fenêtre utile jusqu'à 21 h."
+  },
+  {
+   "id": "c-utilisation",
+   "label": "Taux d'utilisation du soir",
+   "kind": "stock",
+   "level": 2,
+   "summary": "Rapport charge / capacité. Au-delà d'environ 90 %, l'attente croît de façon non linéaire.",
+   "inputs": [],
+   "outputs": [],
+   "depends_on": [],
+   "if_changed": "—"
+  },
+  {
+   "id": "c-file",
+   "label": "File d'attente du soir (commandes reportées)",
+   "kind": "stock",
+   "level": 2,
+   "summary": "Commandes de l'après-midi non préparées avant 19 h ; les EXPRESS concernées sont en retard.",
+   "inputs": [],
+   "outputs": [],
+   "depends_on": [],
+   "if_changed": "—"
+  },
+  {
+   "id": "c-regle",
+   "label": "Règle « EXPRESS d'abord »",
+   "kind": "actor",
+   "level": 2,
+   "summary": "Procédure PR-OPS-04 rév. F. Dans ce monde, elle ne limite rien : toute commande EXPRESS est promise avant une STANDARD du même jour.",
+   "inputs": [],
+   "outputs": [],
+   "depends_on": [],
+   "if_changed": "D5 (date promise la plus proche) produit le même ordre : aucun effet."
+  },
+  {
+   "id": "c-retard-std",
+   "label": "Report des commandes STANDARD de l'après-midi à Ferlac",
+   "kind": "flow",
+   "level": 2,
+   "summary": "Elles partent le lendemain ; leur promesse à J+2 absorbe le report, elles restent à l'heure.",
+   "inputs": [],
+   "outputs": [],
+   "depends_on": [],
+   "if_changed": "—"
+  },
+  {
+   "id": "c-hs",
+   "label": "Heures supplémentaires du soir",
+   "kind": "flow",
+   "level": 2,
+   "summary": "Réponse immédiate à la file (boucle d'équilibrage à court terme).",
+   "inputs": [],
+   "outputs": [],
+   "depends_on": [],
+   "if_changed": "—"
+  },
+  {
+   "id": "c-fatigue",
+   "label": "Fatigue",
+   "kind": "stock",
+   "level": 2,
+   "summary": "S'accumule avec un délai de plusieurs semaines.",
+   "inputs": [],
+   "outputs": [],
+   "depends_on": [],
+   "if_changed": "—"
+  },
+  {
+   "id": "c-absences",
+   "label": "Absentéisme du soir à Ferlac",
+   "kind": "flow",
+   "level": 2,
+   "summary": "En hausse à partir de mars 2026.",
+   "inputs": [],
+   "outputs": [],
+   "depends_on": [],
+   "if_changed": "Réduit la capacité réelle : boucle de renforcement."
+  },
+  {
+   "id": "c-kpi-achats",
+   "label": "Objectif achats : −8 % de coût par colis",
+   "kind": "actor",
+   "level": 2,
+   "summary": "Incitation locale de la fonction achats.",
+   "inputs": [],
+   "outputs": [],
+   "depends_on": [
+    "dep-ach"
+   ],
+   "if_changed": "—"
+  },
+  {
+   "id": "c-brume-htr",
+   "label": "Bascule REG-HTR vers Brume",
+   "kind": "actor",
+   "level": 2,
+   "summary": "Mémo du 16 février : la part Celer (≈ 60 %) passe chez Brume le 2 mars 2026.",
+   "inputs": [],
+   "outputs": [],
+   "depends_on": [],
+   "if_changed": "D4 l'annule ; D7 réduit la dispersion après 2 mois."
+  },
+  {
+   "id": "c-dispersion",
+   "label": "Dispersion des délais et échecs de livraison en montagne",
+   "kind": "stock",
+   "level": 2,
+   "summary": "Délai moyen proche du contrat, 90e centile bien plus long, plus de DELIVERY_FAILED.",
+   "inputs": [],
+   "outputs": [],
+   "depends_on": [],
+   "if_changed": "—"
+  },
+  {
+   "id": "c-penalites",
+   "label": "Pénalités des grands comptes",
+   "kind": "flow",
+   "level": 2,
+   "summary": "Comptabilisées en réduction de chiffre d'affaires, invisibles dans le coût par colis.",
+   "inputs": [],
+   "outputs": [],
+   "depends_on": [],
+   "if_changed": "—"
+  },
+  {
+   "id": "c-connecteur",
+   "label": "Migration du connecteur Courlis (7 avril)",
+   "kind": "actor",
+   "level": 2,
+   "summary": "Changement technique « réussi » selon les critères de la DSI.",
+   "inputs": [],
+   "outputs": [],
+   "depends_on": [],
+   "if_changed": "D6 dédoublonne et corrige la définition."
+  },
+  {
+   "id": "c-doublons",
+   "label": "Événements DELIVERED réémis",
+   "kind": "stock",
+   "level": 2,
+   "summary": "Environ 18 % des colis Courlis ont un second DELIVERED postérieur de 1 à 4 jours.",
+   "inputs": [],
+   "outputs": [],
+   "depends_on": [],
+   "if_changed": "—"
+  },
+  {
+   "id": "c-max",
+   "label": "Choix de calcul : dernier DELIVERED",
+   "kind": "actor",
+   "level": 2,
+   "summary": "Règle de la vue officielle depuis 2024.",
+   "inputs": [],
+   "outputs": [],
+   "depends_on": [],
+   "if_changed": "Retenir le premier DELIVERED supprime l'artefact."
+  },
+  {
+   "id": "c-otd-reel",
+   "label": "Ponctualité réelle",
+   "kind": "stock",
+   "level": 2,
+   "summary": "Ce que vivent les clients.",
+   "inputs": [],
+   "outputs": [],
+   "depends_on": [],
+   "if_changed": "—"
+  },
+  {
+   "id": "c-otd-officiel",
+   "label": "Ponctualité officielle (tableau de bord)",
+   "kind": "stock",
+   "level": 2,
+   "summary": "Ce que voit la direction.",
+   "inputs": [],
+   "outputs": [],
+   "depends_on": [],
+   "if_changed": "—"
+  },
+  {
+   "id": "c-attribution",
+   "label": "Diagnostic erroné (« Courlis s'est effondré », « intérim partout »)",
+   "kind": "actor",
+   "level": 2,
+   "summary": "Chaque direction lit le chiffre avec ses propres incitations.",
+   "inputs": [],
+   "outputs": [],
+   "depends_on": [],
+   "if_changed": "—"
+  }
+ ],
+ "edges": [
+  {
+   "from": "c-offre",
+   "to": "c-part-express",
+   "label": "adoption par les grands comptes",
+   "kind": "causal",
+   "polarity": "+",
+   "level": 2
+  },
+  {
+   "from": "c-offre",
+   "to": "c-flux-soir",
+   "label": "heure limite repoussée de 14 h à 17 h",
+   "kind": "causal",
+   "polarity": "+",
+   "level": 2
+  },
+  {
+   "from": "c-part-express",
+   "to": "c-flux-soir",
+   "label": "plus d'EXPRESS tardifs",
+   "kind": "causal",
+   "polarity": "+",
+   "level": 2
+  },
+  {
+   "from": "c-part-express",
+   "to": "c-otd-reel",
+   "label": "promesse plus exigeante (mix)",
+   "kind": "causal",
+   "polarity": "-",
+   "level": 2
+  },
+  {
+   "from": "c-flux-soir",
+   "to": "c-utilisation",
+   "label": "charge",
+   "kind": "causal",
+   "polarity": "+",
+   "level": 2
+  },
+  {
+   "from": "c-capacite-soir",
+   "to": "c-utilisation",
+   "label": "capacité",
+   "kind": "causal",
+   "polarity": "-",
+   "level": 2
+  },
+  {
+   "from": "c-utilisation",
+   "to": "c-file",
+   "label": "non linéaire au-delà de ~90 %",
+   "kind": "causal",
+   "polarity": "+",
+   "level": 2
+  },
+  {
+   "from": "c-file",
+   "to": "c-hs",
+   "label": "on reste plus tard",
+   "kind": "causal",
+   "polarity": "+",
+   "level": 2
+  },
+  {
+   "from": "c-hs",
+   "to": "c-file",
+   "label": "vide la file (équilibrage, court terme)",
+   "kind": "causal",
+   "polarity": "-",
+   "level": 2
+  },
+  {
+   "from": "c-hs",
+   "to": "c-fatigue",
+   "label": "accumulation (délai 3–6 semaines)",
+   "kind": "causal",
+   "polarity": "+",
+   "level": 2
+  },
+  {
+   "from": "c-fatigue",
+   "to": "c-absences",
+   "label": "arrêts",
+   "kind": "causal",
+   "polarity": "+",
+   "level": 2
+  },
+  {
+   "from": "c-absences",
+   "to": "c-capacite-soir",
+   "label": "moins de présents (renforcement)",
+   "kind": "causal",
+   "polarity": "-",
+   "level": 2
+  },
+  {
+   "from": "c-regle",
+   "to": "c-retard-std",
+   "label": "le STANDARD passe après (sans conséquence ici)",
+   "kind": "causal",
+   "polarity": "+",
+   "level": 2
+  },
+  {
+   "from": "c-file",
+   "to": "c-retard-std",
+   "label": "report au lendemain",
+   "kind": "causal",
+   "polarity": "+",
+   "level": 2
+  },
+  {
+   "from": "c-retard-std",
+   "to": "c-otd-reel",
+   "label": "quasi nul : marge du J+2",
+   "kind": "causal",
+   "polarity": "-",
+   "level": 2
+  },
+  {
+   "from": "c-file",
+   "to": "c-otd-reel",
+   "label": "EXPRESS de l'après-midi manqués au départ de 19 h",
+   "kind": "causal",
+   "polarity": "-",
+   "level": 2
+  },
+  {
+   "from": "c-kpi-achats",
+   "to": "c-brume-htr",
+   "label": "incitation",
+   "kind": "causal",
+   "polarity": "+",
+   "level": 2
+  },
+  {
+   "from": "c-brume-htr",
+   "to": "c-dispersion",
+   "label": "réseau de sous-traitants en montagne",
+   "kind": "causal",
+   "polarity": "+",
+   "level": 2
+  },
+  {
+   "from": "c-dispersion",
+   "to": "c-otd-reel",
+   "label": "retards en queue de distribution",
+   "kind": "causal",
+   "polarity": "-",
+   "level": 2
+  },
+  {
+   "from": "c-otd-reel",
+   "to": "c-penalites",
+   "label": "sous le seuil contractuel des clients",
+   "kind": "causal",
+   "polarity": "-",
+   "level": 2
+  },
+  {
+   "from": "c-connecteur",
+   "to": "c-doublons",
+   "label": "réémission",
+   "kind": "causal",
+   "polarity": "+",
+   "level": 2
+  },
+  {
+   "from": "c-doublons",
+   "to": "c-otd-officiel",
+   "label": "avec MAX(event_ts)",
+   "kind": "causal",
+   "polarity": "-",
+   "level": 2
+  },
+  {
+   "from": "c-max",
+   "to": "c-otd-officiel",
+   "label": "amplifie l'effet des doublons",
+   "kind": "causal",
+   "polarity": "-",
+   "level": 2
+  },
+  {
+   "from": "c-otd-reel",
+   "to": "c-otd-officiel",
+   "label": "mesure",
+   "kind": "causal",
+   "polarity": "+",
+   "level": 2
+  },
+  {
+   "from": "c-otd-officiel",
+   "to": "c-attribution",
+   "label": "pression du comité",
+   "kind": "causal",
+   "polarity": "-",
+   "level": 2
+  },
+  {
+   "from": "c-attribution",
+   "to": "c-capacite-soir",
+   "label": "intérim dispersé sur quatre sites : peu au goulot",
+   "kind": "causal",
+   "polarity": "+",
+   "level": 2
+  },
+  {
+   "from": "c-part-express",
+   "to": "c-file",
+   "label": "interaction : la saturation n'existe qu'avec le volume EXPRESS",
+   "kind": "causal",
+   "polarity": "+",
+   "level": 2
+  }
+ ],
+ "loops": [
+  {
+   "id": "R1",
+   "type": "renforcement",
+   "label": "Surcharge → fatigue → absences",
+   "path": [
+    "c-utilisation",
+    "c-file",
+    "c-hs",
+    "c-fatigue",
+    "c-absences",
+    "c-capacite-soir",
+    "c-utilisation"
+   ],
+   "delay": "3 à 6 semaines",
+   "explanation_md": "Les heures supplémentaires vident la file à court terme, mais la fatigue accumulée fait monter l'absentéisme du soir à Ferlac (de 15 % à plus de 20 % de l'effectif planifié entre février et mai), ce qui réduit la capacité et augmente la surcharge. La boucle explique pourquoi avril et mai sont pires que mars."
+  },
+  {
+   "id": "B1",
+   "type": "équilibrage",
+   "label": "Heures supplémentaires",
+   "path": [
+    "c-file",
+    "c-hs",
+    "c-file"
+   ],
+   "delay": "immédiat",
+   "explanation_md": "La réponse naturelle, efficace tant que la fatigue ne s'accumule pas. Elle masque le problème dans les premières semaines (productivité record en mars)."
+  },
+  {
+   "id": "L1",
+   "type": "optimisation locale",
+   "label": "Coût par colis contre ponctualité",
+   "path": [
+    "c-kpi-achats",
+    "c-brume-htr",
+    "c-dispersion",
+    "c-otd-reel",
+    "c-penalites"
+   ],
+   "delay": "1 mois",
+   "explanation_md": "L'indicateur des achats s'améliore, l'indicateur global et les pénalités se dégradent ; les pénalités sont comptées ailleurs, personne ne voit le bilan complet."
+  },
+  {
+   "id": "M1",
+   "type": "boucle de mesure",
+   "label": "Un chiffre faux oriente le diagnostic",
+   "path": [
+    "c-connecteur",
+    "c-doublons",
+    "c-otd-officiel",
+    "c-attribution"
+   ],
+   "delay": "immédiat",
+   "explanation_md": "L'artefact rend crédible la piste « Courlis » et grossit l'urgence perçue, ce qui pousse vers des solutions de volume (intérim partout) au lieu de solutions ciblées."
+  }
+ ],
+ "interaction_note_md": "La cause de capacité et la cause de mix ne s'additionnent pas : sans EXPRESS, l'équipe du soir n'est pas saturée ; avec EXPRESS mais une capacité suffisante, il reste l'effet de composition. C'est pourquoi leur poids respectif dépend de la méthode d'attribution."
+}

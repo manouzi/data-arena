@@ -1,0 +1,8 @@
+{
+ "id": "dico-kpi",
+ "title": "Dictionnaire des indicateurs du tableau de bord",
+ "author": "Équipe BI",
+ "date": "2026-01-10",
+ "kind": "référence",
+ "body_md": "# Dictionnaire des indicateurs\n\n**Taux de retour** : nombre de retours *déclarés* dans le mois divisé par le nombre de commandes *livrées* dans le mois.\n\nAttention : le numérateur et le dénominateur ne portent pas sur les mêmes commandes."
+}

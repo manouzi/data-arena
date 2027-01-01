@@ -1,0 +1,46 @@
+[
+ {
+  "id": "demo-retours",
+  "world": "belvent",
+  "title": "Pourquoi les retours augmentent-ils ?",
+  "sector": "Distribution",
+  "difficulty": 2,
+  "duration_estimate_min": 90,
+  "skills": [
+   "business",
+   "sql",
+   "data_quality",
+   "kpi",
+   "investigation",
+   "communication"
+  ],
+  "technologies": [
+   "SQL",
+   "DuckDB"
+  ],
+  "summary": "Le taux de retour publié monte depuis quatre mois. La direction veut comprendre et décider dans l'enveloppe budgétaire.",
+  "status": "available"
+ },
+ {
+  "id": "demo-stocks",
+  "world": "belvent",
+  "title": "Ruptures de stock en série",
+  "sector": "Distribution",
+  "difficulty": 3,
+  "duration_estimate_min": 180,
+  "skills": [
+   "modeling",
+   "systems",
+   "decision"
+  ],
+  "technologies": [
+   "SQL",
+   "Laboratoire"
+  ],
+  "summary": "Mission de maquette verrouillée, pour montrer l'état « à débloquer ».",
+  "status": "locked",
+  "prerequisites": [
+   "demo-retours"
+  ]
+ }
+]

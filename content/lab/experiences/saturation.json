@@ -1,0 +1,198 @@
+{
+  "id": "saturation",
+  "order": 1,
+  "title": "Dix pour cent de trop",
+  "question": "Un entrepôt reçoit 10 %, puis 20 %, puis 30 % de commandes en plus. Comment son service va-t-il évoluer ?",
+  "concepts": [
+    "loi de Little",
+    "taux d'utilisation",
+    "non-linéarité près de la saturation",
+    "boucle de renforcement"
+  ],
+  "duration_min": 12,
+  "model": "ecole",
+  "setup_md": "L'entrepôt école compte deux sites, A et B, chacun avec une équipe du matin (6 h–14 h) et une équipe du soir (14 h–22 h). Les commandes arrivent toute la journée ; celles qui sont préparées avant l'enlèvement de 12 h ou de 19 h partent le jour même. Une commande standard est promise en deux jours ouvrés.\n\nAu volume actuel, les équipes sont occupées aux trois quarts environ. La direction commerciale prépare une campagne qui pourrait faire monter le volume de **10 %, 20 % ou 30 %**, sans renfort ni changement d'organisation. L'expérience rejoue six mois (janvier–juin) à conditions initiales identiques : mêmes clients, mêmes tirages aléatoires, seul le volume change.",
+  "baseline_label": "Volume actuel",
+  "baseline_overrides": {},
+  "variants": [
+    {
+      "id": "v110",
+      "label": "Volume + 10 %",
+      "overrides": {
+        "volume_multiplier": 1.1
+      },
+      "description_md": "Dix pour cent de commandes en plus, mêmes effectifs."
+    },
+    {
+      "id": "v120",
+      "label": "Volume + 20 %",
+      "overrides": {
+        "volume_multiplier": 1.2
+      },
+      "description_md": "Vingt pour cent de commandes en plus, mêmes effectifs."
+    },
+    {
+      "id": "v130",
+      "label": "Volume + 30 %",
+      "overrides": {
+        "volume_multiplier": 1.3
+      },
+      "description_md": "Trente pour cent de commandes en plus, mêmes effectifs."
+    }
+  ],
+  "prediction": {
+    "type": "number",
+    "prompt_md": "Au volume actuel, l'OTD réel (part des commandes livrées au plus tard à la date promise) vaut **{{v:baseline:otd_true}}** en moyenne sur six mois. Avec **30 % de commandes en plus** et les mêmes équipes, quel OTD moyen prévoyez-vous ?",
+    "number": {
+      "variant": "v130",
+      "indicator": "otd_true",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 85
+    },
+    "indicators": [
+      {
+        "key": "otd_true",
+        "label": "OTD réel (tous sites)",
+        "unit": "%"
+      },
+      {
+        "key": "backlog_eod.WH-A",
+        "label": "En-cours à minuit, site A",
+        "unit": "lignes"
+      },
+      {
+        "key": "backlog_eod.WH-B",
+        "label": "En-cours à minuit, site B",
+        "unit": "lignes"
+      },
+      {
+        "key": "utilization.WH-A.SOIR",
+        "label": "Utilisation de l'équipe du soir, site A",
+        "unit": "ratio"
+      },
+      {
+        "key": "absenteeism_rate",
+        "label": "Taux d'absence",
+        "unit": "%"
+      }
+    ]
+  },
+  "chart": {
+    "primary": "otd_true",
+    "secondary": "backlog_eod.WH-A",
+    "default_variant": "v130",
+    "annotations": [
+      {
+        "x": "2026-02-16",
+        "label": "+ 30 % : l'en-cours de A ne redescend plus",
+        "variants": [
+          "v130"
+        ]
+      },
+      {
+        "x": "2026-05-04",
+        "label": "seconde marche",
+        "variants": [
+          "v130"
+        ]
+      }
+    ],
+    "sweep_annotations": [
+      {
+        "x": 1.0,
+        "label": "volume actuel"
+      },
+      {
+        "x": 1.25,
+        "label": "une saison sur dix décroche"
+      }
+    ]
+  },
+  "sweep": {
+    "lever": "volume_multiplier",
+    "label": "Multiplicateur de volume",
+    "unit": "×",
+    "values": [
+      0.6,
+      0.7,
+      0.8,
+      0.9,
+      1.0,
+      1.05,
+      1.1,
+      1.15,
+      1.2,
+      1.25,
+      1.3,
+      1.35,
+      1.4,
+      1.5,
+      1.6
+    ],
+    "indicators": [
+      "otd_true",
+      "backlog_eod.WH-A"
+    ]
+  },
+  "observe_md": "Regardez d'abord la courbe de balayage : l'OTD moyen en fonction du volume. Elle est presque plate jusqu'à + 10 %, s'infléchit vers + 20 %, puis tombe. Regardez ensuite la **largeur de la bande** p10–p90 : près du coude, deux saisons tirées au hasard donnent des résultats très différents. Enfin, dans la courbe temporelle, suivez l'en-cours du site A : à + 30 %, il ne redescend plus en fin de semaine, il s'accumule.",
+  "explanation_md": "**Ce qui s'est passé.** Avec + 10 %, l'OTD moyen bouge de {{d:v110:otd_true}} ; avec + 20 %, de {{d:v120:otd_true}} ; avec + 30 %, de {{d:v130:otd_true}}. Les dix derniers points de volume coûtent beaucoup plus que les vingt premiers. L'en-cours moyen du site A à minuit passe de {{v:baseline:backlog_eod.WH-A}} à {{v:v130:backlog_eod.WH-A}} (médiane des vingt saisons simulées). Et la moyenne cache le pire : à + 30 %, une saison sur dix finit sous {{p10:v130:otd_true}}.\n\n**Pourquoi.** Une file d'attente encaisse la variabilité des arrivées grâce à la capacité inoccupée. Quand l'utilisation moyenne approche 1, il ne reste plus de marge pour rattraper un lundi chargé ou une absence : chaque surcroît s'ajoute au suivant. La loi de Little (L = λW : en-cours moyen = débit × temps de séjour moyen) relie ce qu'on voit à ce que subit le client : le débit d'arrivée n'augmente que de 30 %, l'en-cours est multiplié bien davantage, donc le temps d'attente moyen l'est aussi.\n\n**La boucle qui aggrave.** Dans le modèle, une équipe surchargée fait des heures supplémentaires ; la fatigue accumulée fait monter l'absentéisme quelques semaines plus tard, ce qui réduit la capacité et augmente encore la charge. Le taux d'absence passe de {{v:baseline:absenteeism_rate}} à {{v:v130:absenteeism_rate}}.\n\n**Diagramme causal.** Volume → (+) utilisation → (+) attente en file → (+) en-cours. Utilisation → (+) heures supplémentaires → (+) fatigue → (+) absences, avec un délai → (−) capacité → (+) utilisation. La seconde chaîne est une **boucle de renforcement** : elle est faible tant que l'utilisation reste basse, et devient dominante près de la saturation.",
+  "model_limits_md": "Le modèle traite la préparation comme une file fluide, heure par heure : pas de tournées, pas de compétences individuelles. Il n'a **aucun mécanisme de rejet** : un entrepôt saturé accumule un en-cours sans fin, alors qu'une vraie entreprise refuserait des commandes, embaucherait des intérimaires ou préviendrait les clients. Les clients ne réagissent pas aux retards. L'emplacement exact du coude (ici entre + 20 % et + 30 %) dépend des effectifs, des horaires et de la productivité du modèle : c'est la **forme** de la courbe qui se transfère, pas le chiffre. Une simulation n'est pas une prédiction du réel.",
+  "transfer_question_md": "Où avez-vous vu une équipe ou un service « tenir » jusqu'à un certain niveau de charge puis décrocher brusquement : un support client, une équipe data qui reçoit des demandes ad hoc, un service d'urgences ? Quel était l'équivalent de l'en-cours, et qui le voyait ?",
+  "seeds": [
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120
+  ],
+  "expected": [
+    {
+      "indicator": "otd_true",
+      "variant": "v110",
+      "direction": "flat",
+      "max_abs": 1.5
+    },
+    {
+      "indicator": "otd_true",
+      "variant": "v130",
+      "direction": "down",
+      "min_abs": 6
+    },
+    {
+      "indicator": "otd_true",
+      "variant": "v130",
+      "direction": "down",
+      "min_abs": 20,
+      "stat": "p10"
+    },
+    {
+      "indicator": "backlog_eod.WH-A",
+      "variant": "v130",
+      "direction": "up",
+      "min_abs": 600
+    },
+    {
+      "indicator": "absenteeism_rate",
+      "variant": "v130",
+      "direction": "up",
+      "min_abs": 2
+    }
+  ]
+}

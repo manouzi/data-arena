@@ -1,0 +1,22 @@
+{
+  "id": "mission-test", "world": "monde-test", "title": "Mission de test", "sector": "logistique", "difficulty": 3,
+  "duration_estimate_min": 60, "skills": ["kpi", "sql", "root_cause", "investigation", "decision", "communication", "systems", "data_quality"],
+  "technologies": ["SQL"], "prerequisites": [], "objectives": ["Comprendre la baisse"], "constraints": ["Budget limité"],
+  "briefing_md": "# Briefing\nLe taux de livraison à temps baisse.",
+  "deliverable": {"sections": ["kpi", "causes", "rejected", "decisions", "memo"]},
+  "cause_categories": [{"id": "capacite", "label": "Capacité de préparation"}, {"id": "effectifs", "label": "Effectifs"},
+                       {"id": "transport", "label": "Transport"}, {"id": "meteo", "label": "Météo"}, {"id": "donnees", "label": "Qualité des données"},
+                       {"id": "prix", "label": "Politique tarifaire"}],
+  "decision_options": [{"id": "D1", "label": "Option un", "description": "…", "cost_hint": "moyen"},
+                       {"id": "D2", "label": "Option deux", "description": "…", "cost_hint": "faible"},
+                       {"id": "D3", "label": "Option trois", "description": "…", "cost_hint": "nul"}],
+  "budget_envelope_eur_month": 30000,
+  "unlock": {"system_view_level_1": {"queries": 3, "hypotheses": 1}},
+  "milestones": [
+    {"id": "m-kpi", "label": "Recalculer le KPI officiel de mai", "check": {"kind": "value", "unit": "pct", "tolerance": 0.3, "input": {"type": "number", "unit": "%"}},
+     "feedback_ok_md": "Votre recalcul est juste.", "feedback_ko_md": "Votre recalcul ne correspond pas au chiffre officiel."},
+    {"id": "m-loc", "label": "Localiser l'entrepôt le plus touché", "check": {"kind": "choice", "options": ["WH-A", "WH-B", "WH-C"], "max_attempts": 2}},
+    {"id": "m-act", "label": "Explorer les données", "check": {"kind": "activity", "after_queries": 2}},
+    {"id": "m-memo", "label": "Relire son mémo", "check": {"kind": "self"}}
+  ]
+}

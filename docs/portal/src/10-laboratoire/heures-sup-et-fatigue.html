@@ -1,0 +1,72 @@
+<!--meta {"title": "Expérience 5 · Les heures supplémentaires, sur six mois", "space": "10-laboratoire", "order": 60, "summary": "Face à un en-cours qui gonfle, on autorise les heures supplémentaires. Que devient leur effet au premier mois, puis au sixième ? Prédisez, puis comparez sur vingt saisons simulées.", "owner": "agent6", "updated": "2027-01-01", "tags": ["laboratoire", "délais", "boucle de renforcement", "boucle d'équilibrage", "heures supplémentaires"], "levels": true} -->
+
+<section data-level="directeur">
+<p class="lede">Une décision peut produire son bénéfice tout de suite et son coût plusieurs semaines plus tard. <strong>Si on la juge au premier bilan, on ne voit que le bénéfice.</strong></p>
+<ul>
+<li><strong>Mesuré</strong> (volume + 20 %, vingt saisons) : autoriser deux heures supplémentaires par soir au site A réduit l'en-cours de 113 lignes le premier mois et fait gagner 0,5 point d'OTD. Sur les mois 4 à 6, l'absentéisme du soir est passé de 5 % à 20 %, le gain d'OTD a disparu (− 0,1 point), et les heures supplémentaires sont toujours payées.</li>
+<li><strong>La preuve par le contrefactuel :</strong> dans un monde où la fatigue n'aurait pas d'effet, le gain sur l'en-cours se maintient et se creuse (− 193 lignes sur les mois 4 à 6).</li>
+<li><strong>À décider autrement :</strong> fixer dès le départ la date du vrai bilan (après le délai de réaction du système) et l'indicateur d'alerte avancée (ici, la fatigue ou l'absentéisme de l'équipe concernée).</li>
+</ul>
+</section>
+
+<section data-level="apprenant">
+<div data-lab="heures-sup-et-fatigue"></div>
+
+<figure class="diagram" data-lab-reveal>
+<svg viewBox="0 0 720 300" role="img" aria-labelledby="hs-dg-t">
+<title id="hs-dg-t">Deux boucles. Équilibrage, rapide : en-cours, heures supplémentaires, en-cours résorbé. Renforcement, lente : heures supplémentaires, fatigue, absences avec un délai, présents en baisse, en-cours en hausse, heures supplémentaires.</title>
+<defs><marker id="hs-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--fg-2)"/></marker></defs>
+<rect class="dg-box dg-box--accent" x="40" y="120" width="150" height="44" rx="6"/><text class="dg-text" x="115" y="147" text-anchor="middle">En-cours</text>
+<rect class="dg-box" x="300" y="30" width="170" height="44" rx="6"/><text class="dg-text" x="385" y="57" text-anchor="middle">Heures sup.</text>
+<rect class="dg-box" x="540" y="120" width="150" height="44" rx="6"/><text class="dg-text" x="615" y="147" text-anchor="middle">Fatigue</text>
+<rect class="dg-box" x="470" y="236" width="150" height="44" rx="6"/><text class="dg-text" x="545" y="263" text-anchor="middle">Absences</text>
+<rect class="dg-box" x="200" y="236" width="150" height="44" rx="6"/><text class="dg-text" x="275" y="263" text-anchor="middle">Présents</text>
+<path class="dg-arrow" d="M150,120 Q200,60 298,52" marker-end="url(#hs-ah)"/><text class="dg-label" x="205" y="70" style="font-size:18px;font-weight:700;fill:var(--fg)">+</text>
+<path class="dg-arrow" d="M330,76 Q260,130 192,140" marker-end="url(#hs-ah)"/><text class="dg-label" x="255" y="130" style="font-size:18px;font-weight:700;fill:var(--fg)">−</text>
+<text class="dg-text" x="225" y="105" style="fill:var(--accent)">B</text><text class="dg-sub" x="240" y="105">rapide</text>
+<path class="dg-arrow" d="M470,60 Q580,70 605,118" marker-end="url(#hs-ah)"/><text class="dg-label" x="585" y="90" style="font-size:18px;font-weight:700;fill:var(--fg)">+</text>
+<path class="dg-arrow dg-arrow--accent" d="M610,164 Q605,220 590,234" marker-end="url(#hs-ah)"/><text class="dg-label" x="612" y="205" style="font-size:18px;font-weight:700;fill:var(--fg)">+</text>
+<line x1="592" y1="190" x2="612" y2="196" style="stroke:var(--accent);stroke-width:2"/><line x1="590" y1="197" x2="610" y2="203" style="stroke:var(--accent);stroke-width:2"/>
+<text class="dg-sub" x="620" y="226">délai ≈ 18 j</text>
+<path class="dg-arrow" d="M470,258 L352,258" marker-end="url(#hs-ah)"/><text class="dg-label" x="410" y="250" style="font-size:18px;font-weight:700;fill:var(--fg)">−</text>
+<path class="dg-arrow" d="M210,240 Q150,210 125,166" marker-end="url(#hs-ah)"/><text class="dg-label" x="150" y="210" style="font-size:18px;font-weight:700;fill:var(--fg)">−</text>
+<text class="dg-text" x="430" y="170" style="fill:var(--accent)">R</text><text class="dg-sub" x="446" y="170">lente</text>
+</svg>
+<figcaption><b>Deux boucles en compétition.</b> La boucle d'équilibrage (B) est celle qu'on active volontairement : un « − » sur son trajet, elle ramène l'en-cours vers le bas. La boucle de renforcement (R) s'active en même temps, mais le double trait signale un délai : elle agit après plusieurs semaines, quand personne ne relie plus les absences à la décision.</figcaption>
+</figure>
+
+<div class="callout-retenir" data-lab-reveal>
+<p>Pour toute décision qui soulage vite, cherchez le <strong>stock qui se remplit sans se voir</strong> (ici la fatigue) et le <strong>délai</strong> avant qu'il ne se vide sur le reste du système. C'est lui qui fixe la date du vrai bilan.</p>
+</div>
+
+<div class="callout-exercice" data-lab-reveal>
+<p>Dans le graphique, choisissez l'onglet « Idem, si la fatigue n'avait aucun effet » et l'indicateur « En-cours à minuit, site A ». Comparez avec l'onglet « Heures supplémentaires autorisées ». À partir de quelle semaine les deux courbes se séparent-elles ? Rapprochez cette date des paramètres de la boucle donnés au niveau Architecte.</p>
+</div>
+
+<p>À lire : <a href="../07-systemique/boucles-et-delais.html">Boucles de rétroaction et délais</a>. L'expérience suivante, <a href="point-de-levier.html">Où pousser ?</a>, compare cette boucle à d'autres leviers.</p>
+</section>
+
+<section data-level="architecte">
+<h2>Protocole</h2>
+<table>
+<thead><tr><th>Élément</th><th>Valeur</th></tr></thead>
+<tbody>
+<tr><td>Référence</td><td><code>volume_multiplier</code> = 1,2 ; <code>ot_max_hours</code> = 0</td></tr>
+<tr><td>Variantes</td><td><code>ot_max_hours</code> = 2 ; <code>ot_max_hours</code> = 2 et <code>fatigue_gain</code> = 0</td></tr>
+<tr><td>Fenêtres</td><td>mois 1 ; mois 4 à 6 ; six mois</td></tr>
+<tr><td>Graines</td><td>101 à 120</td></tr>
+<tr><td>Reproduire</td><td><code>uv run python tools/lab_precompute.py heures-sup-et-fatigue</code></td></tr>
+</tbody>
+</table>
+<h2>Le délai, décomposé</h2>
+<p>La fatigue suit un lissage exponentiel de constante τ = 12 jours : il faut environ 12 jours pour qu'elle atteigne 63 % de son niveau d'équilibre. L'absentéisme lit la fatigue d'il y a 18 jours et ne réagit qu'au-delà d'un seuil (0,1). Le premier effet apparaît donc après plusieurs semaines : dans les courbes, l'absentéisme du soir décolle autour de la semaine du 9 février, cinq à six semaines après la décision.</p>
+<h2>Ce que le moteur ne permet pas encore</h2>
+<ul>
+<li><code>ot_max_hours</code> au-delà de 2 heures n'a aucun effet au site A : l'équipe du soir finit à 22 h et le moteur ne prolonge pas le travail au-delà de minuit (vérifié : 4 heures donnent exactement les mêmes séries que 2). Le levier annonce pourtant un maximum de 4.</li>
+<li>Le levier ne s'applique qu'au site A.</li>
+<li>Le moteur contient un renfort intérimaire déclenché par l'en-cours (une seconde boucle d'équilibrage, plus lente), mais ce mécanisme n'est pas exposé comme levier du scénario école.</li>
+</ul>
+</section>
+
+<script src="../assets/lab-data/heures-sup-et-fatigue.js"></script>
+<script src="../assets/widgets/sim-experience.js"></script>

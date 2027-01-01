@@ -1,0 +1,84 @@
+{
+ "profile": "test",
+ "seed": 1,
+ "_canari": "CANARI-VERITE",
+ "kpi": {
+  "definitions": {
+   "officielle": {
+    "monthly": {
+     "2026-04": 0.93,
+     "2026-05": 0.912
+    }
+   },
+   "livraison_reelle": {
+    "monthly": {
+     "2026-04": 0.9,
+     "2026-05": 0.861
+    }
+   },
+   "hors_annulations": {
+    "monthly": {
+     "2026-05": 0.874
+    }
+   }
+  }
+ },
+ "causes": [
+  {
+   "id": "C1",
+   "category": "capacite",
+   "scope": {
+    "warehouse": "WH-A",
+    "carrier": null,
+    "region": null,
+    "segment": null,
+    "service_level": null
+   },
+   "start": "2026-02-09",
+   "contribution_pts": {
+    "2026-04": -2.0,
+    "2026-05": -3.0
+   },
+   "method": "contrefactuel",
+   "description": "CANARI-VERITE",
+   "contribution_pts_by_definition": {
+    "livraison_reelle": {
+     "2026-05": -4.0
+    }
+   }
+  },
+  {
+   "id": "C2",
+   "category": "transport",
+   "scope": {
+    "warehouse": null,
+    "carrier": "CAR-X",
+    "region": "REG-1"
+   },
+   "start": "2026-03-01",
+   "contribution_pts": {
+    "2026-05": -2.0
+   },
+   "method": "contrefactuel"
+  }
+ ],
+ "red_herrings": [
+  {
+   "id": "R1",
+   "category": "meteo",
+   "scope": {
+    "region": "REG-2"
+   },
+   "description": "CANARI-VERITE"
+  }
+ ],
+ "anomalies": [
+  {
+   "id": "A1",
+   "table": "tms.shipments",
+   "description": "doublons",
+   "count": 12
+  }
+ ],
+ "counterfactual_baseline": {}
+}

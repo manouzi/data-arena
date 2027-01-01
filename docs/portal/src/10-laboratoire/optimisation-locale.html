@@ -1,0 +1,66 @@
+<!--meta {"title": "Expérience 3 · Chacun son indicateur", "space": "10-laboratoire", "order": 40, "summary": "On déplace trois personnes d'un site vers l'autre pour améliorer l'indicateur du premier. Que devient l'indicateur de l'entreprise ? Prédisez, puis comparez sur vingt saisons simulées.", "owner": "agent6", "updated": "2027-01-01", "tags": ["laboratoire", "optimisation locale", "optimum global", "indicateurs"], "levels": true} -->
+
+<section data-level="directeur">
+<p class="lede">Quand chaque unité est pilotée sur son propre indicateur, les ressources vont à celle qui plaide le mieux sa cause, pas à celle où elles rapportent le plus. <strong>Le gain de l'une peut être bien plus petit que la perte de l'autre.</strong></p>
+<ul>
+<li><strong>Mesuré</strong> (volume + 15 %, vingt saisons) : trois préparateurs du soir passent du site B au site A. A gagne 1,1 point d'OTD ; B en perd 4,8 ; l'entreprise perd 1,2 point. Le transfert inverse coûte aussi 0,7 point : la répartition de départ était proche de l'équilibre.</li>
+<li><strong>Le risque est dans la queue :</strong> après le transfert, une saison sur dix voit l'OTD global tomber sous 68,5 %, contre 90,6 % avant.</li>
+<li><strong>À décider autrement :</strong> un arbitrage de ressources entre unités demande de connaître la pente de chacune (ce qu'une personne de plus ou de moins y change), pas seulement son niveau.</li>
+</ul>
+</section>
+
+<section data-level="apprenant">
+<div data-lab="optimisation-locale"></div>
+
+<figure class="diagram" data-lab-reveal>
+<svg viewBox="0 0 720 300" role="img" aria-labelledby="ol-dg-t">
+<title id="ol-dg-t">Schéma qualitatif : l'OTD d'un site en fonction de sa capacité suit une courbe qui monte vite puis s'aplatit. A, qui a de la marge, se déplace vers la droite sur la partie plate et gagne peu. B, qui perd de la capacité, descend sur la partie raide et perd beaucoup.</title>
+<defs><marker id="ol-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--accent)"/></marker></defs>
+<line class="dg-arrow" x1="60" y1="260" x2="680" y2="260"/><line class="dg-arrow" x1="60" y1="260" x2="60" y2="20"/>
+<text class="dg-label" x="680" y="285" text-anchor="end">capacité du site (par rapport à sa charge) →</text>
+<text class="dg-label" x="66" y="30">OTD du site</text>
+<path d="M80,250 C180,240 240,90 330,70 S560,52 670,50" style="fill:none;stroke:var(--fg-2);stroke-width:2"/>
+<circle cx="470" cy="58" r="6" style="fill:var(--series-1)"/><circle cx="560" cy="53" r="6" style="fill:var(--series-1);opacity:.45"/>
+<path d="M478,52 Q515,40 550,48" style="fill:none;stroke:var(--accent);stroke-width:2" marker-end="url(#ol-ah)"/>
+<text class="dg-text" x="470" y="90" text-anchor="middle">A : + 3</text><text class="dg-sub" x="515" y="112" text-anchor="middle">gain faible (zone plate)</text>
+<circle cx="300" cy="78" r="6" style="fill:var(--bad)"/><circle cx="235" cy="150" r="6" style="fill:var(--bad);opacity:.45"/>
+<path d="M294,86 Q260,110 240,140" style="fill:none;stroke:var(--accent);stroke-width:2" marker-end="url(#ol-ah)"/>
+<text class="dg-text" x="320" y="160">B : − 3</text><text class="dg-sub" x="320" y="180">perte forte (zone raide)</text>
+</svg>
+<figcaption><b>Schéma qualitatif, pas une mesure.</b> La courbe résume ce que montrent les expériences 1 et 3 : près de la saturation, chaque personne compte beaucoup ; avec de la marge, peu. Déplacer une ressource de la zone raide vers la zone plate fait perdre plus qu'on ne gagne. Le vrai graphique du moteur est dans l'expérience « Dix pour cent de trop ».</figcaption>
+</figure>
+
+<div class="callout-retenir" data-lab-reveal>
+<p>L'optimum de chaque partie n'est pas l'optimum du tout. Un indicateur local est utile pour voir ; il devient dangereux quand il sert seul à arbitrer entre des parties qui partagent une ressource.</p>
+</div>
+
+<div class="callout-hypothese" data-lab-reveal>
+<p>L'asymétrie mesurée a deux causes mêlées : la non-linéarité, et le fait que trois personnes représentent 37,5 % de l'équipe du soir de B mais 25 % de celle de A. Une expérience qui séparerait les deux effets (transferts proportionnels à la taille des équipes) reste à faire.</p>
+</div>
+
+<p>À lire : <a href="../07-systemique/local-global-et-leviers.html">Optimisation locale, indicateurs et points de levier</a>.</p>
+</section>
+
+<section data-level="architecte">
+<h2>Protocole</h2>
+<table>
+<thead><tr><th>Élément</th><th>Valeur</th></tr></thead>
+<tbody>
+<tr><td>Référence</td><td><code>volume_multiplier</code> = 1,15 ; soir A = 12, soir B = 8</td></tr>
+<tr><td>Variantes</td><td>A 15 / B 5 ; A 9 / B 11 (<code>headcount.WH-A.SOIR</code>, <code>headcount.WH-B.SOIR</code>)</td></tr>
+<tr><td>Graines</td><td>101 à 120</td></tr>
+<tr><td>Reproduire</td><td><code>uv run python tools/lab_precompute.py optimisation-locale</code></td></tr>
+</tbody>
+</table>
+<h2>Un transfert simulé avec deux leviers</h2>
+<p>Le moteur n'a pas de levier « transfert » : on modifie les deux effectifs en même temps. Les effectifs restent sous l'effectif maximal de chaque site (20 à A, 14 à B), si bien que les tirages d'absence ne sont pas décalés et que la comparaison est appariée. L'OTD global est calculé par le moteur sur toutes les commandes (il pondère donc les sites par leur volume ; A en traite davantage).</p>
+<h2>Limites de l'analogie</h2>
+<ul>
+<li>Pas de coût de transfert, pas de perte de productivité liée au changement de site.</li>
+<li>Les sites ne se secourent pas : en réalité, une partie des commandes de B pourrait être préparée à A.</li>
+<li>L'optimum dépend du volume : à charge habituelle, ces transferts auraient peu d'effet.</li>
+</ul>
+</section>
+
+<script src="../assets/lab-data/optimisation-locale.js"></script>
+<script src="../assets/widgets/sim-experience.js"></script>

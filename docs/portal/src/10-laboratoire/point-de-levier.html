@@ -1,0 +1,85 @@
+<!--meta {"title":"Expérience 6 · Où pousser ?","space":"10-laboratoire","order":70,"summary":"Cinq interventions de taille comparable, à cinq endroits du système : un paramètre, le même paramètre réparti, la structure des flux, une règle, le gain d'une boucle. Lesquelles protègent vraiment ? Mesuré sur vingt saisons, lu avec la hiérarchie de Meadows.","owner":"agent6","updated":"2027-01-01","tags":["laboratoire","point de levier","Meadows","robustesse","règles"],"levels":true} -->
+
+<section data-level="directeur">
+<p class="lede">Toutes les interventions ne se valent pas, et la meilleure dépend de ce qu'on cherche : améliorer la saison moyenne, ou <strong>éviter la mauvaise saison</strong>. Les deux classements diffèrent.</p>
+<ul>
+<li><strong>Mesuré</strong> (volume + 20 %, vingt saisons) : en médiane, toutes les interventions sauf une gagnent entre 0,5 et 0,75 point d'OTD. Sur la saison difficile (p10), l'écart est net : couper le lien entre fatigue et absences relève le plancher de 88,6 % à 90,7 % ; répartir deux renforts entre les deux sites, à 90,4 % ; mettre les deux au même site, à 89,1 % seulement.</li>
+<li><strong>Une règle peut ne rien changer :</strong> interdire les heures supplémentaires laisse l'OTD inchangé (− 0,02 point), parce que la capacité perdue est compensée par une fatigue moindre.</li>
+<li><strong>Un levier peu coûteux existe :</strong> ajouter un enlèvement à 21 h rapporte autant en médiane que deux personnes de plus, pour un coût presque nul dans le modèle.</li>
+</ul>
+</section>
+
+<section data-level="apprenant">
+<div data-lab="point-de-levier"></div>
+
+<figure class="diagram" data-lab-reveal>
+<svg viewBox="0 0 720 420" role="img" aria-labelledby="pl-dg-t">
+<title id="pl-dg-t">Les douze types de leviers de Donella Meadows, du moins puissant (12, les paramètres) au plus puissant (1, transcender les paradigmes), avec la place proposée pour chaque intervention du laboratoire.</title>
+<g style="font-family:var(--font-sans)">
+<line x1="60" y1="20" x2="60" y2="400" style="stroke:var(--border-strong);stroke-width:2"/>
+<text class="dg-sub" x="20" y="16">plus puissant ↑</text>
+<text class="dg-sub" x="20" y="414">moins puissant ↓</text>
+</g>
+<g class="dg-label">
+<text x="80" y="42">1 · Transcender les paradigmes</text>
+<text x="80" y="72">2 · État d'esprit, paradigme</text>
+<text x="80" y="102" style="font-weight:600;fill:var(--fg)">3 · Objectifs du système</text>
+<text x="80" y="132">4 · Pouvoir de faire évoluer la structure</text>
+<text x="80" y="162" style="font-weight:600;fill:var(--fg)">5 · Règles (incitations, contraintes)</text>
+<text x="80" y="192">6 · Structure des flux d'information</text>
+<text x="80" y="222" style="font-weight:600;fill:var(--fg)">7 · Gain des boucles de renforcement</text>
+<text x="80" y="252">8 · Force des boucles d'équilibrage</text>
+<text x="80" y="282" style="font-weight:600;fill:var(--fg)">9 · Longueur des délais</text>
+<text x="80" y="312" style="font-weight:600;fill:var(--fg)">10 · Structure des stocks et des flux</text>
+<text x="80" y="342">11 · Taille des tampons</text>
+<text x="80" y="372" style="font-weight:600;fill:var(--fg)">12 · Paramètres, nombres</text>
+</g>
+<g>
+<rect x="400" y="86" width="300" height="24" rx="4" class="dg-box dg-box--muted"/><text class="dg-sub" x="410" y="103">objectif d'utilisation (expérience 4)</text>
+<rect x="400" y="146" width="300" height="24" rx="4" class="dg-box"/><text class="dg-sub" x="410" y="163">interdire les heures sup.</text>
+<rect x="400" y="206" width="300" height="24" rx="4" class="dg-box dg-box--accent"/><text class="dg-sub" x="410" y="223">fatigue sans effet sur les absences</text>
+<rect x="400" y="266" width="300" height="54" rx="4" class="dg-box"/><text class="dg-sub" x="410" y="284">enlèvement à 21 h</text><text class="dg-sub" x="410" y="302">(délai et structure des flux)</text>
+<rect x="400" y="356" width="300" height="24" rx="4" class="dg-box"/><text class="dg-sub" x="410" y="373">+ 2 personnes, à A ou réparties</text>
+</g>
+</svg>
+<figcaption><b>La hiérarchie de Meadows (1999) et les leviers du laboratoire.</b> La liste est celle de l'article ; la place de chaque intervention est une proposition, discutable. Les niveaux en gris clair ne sont pas testables dans le moteur actuel (flux d'information, auto-organisation, paradigmes).</figcaption>
+</figure>
+
+<div class="callout-retenir" data-lab-reveal>
+<p>Un point de levier se reconnaît à ce qu'il change le <strong>comportement</strong> du système, pas seulement son niveau : ici, ce qui protège contre la mauvaise saison, ce sont les interventions qui empêchent l'emballement (boucle de fatigue) ou qui soulagent le site fragile. Un nombre ajouté au mauvais endroit, ou une règle qui ne touche aucune boucle, change peu.</p>
+</div>
+
+<div class="callout-attention" data-lab-reveal>
+<p>Les écarts médians sont petits (moins d'un point) et la hiérarchie de Meadows n'est pas une loi : c'est une grille de lecture tirée de l'expérience de modélisation de son autrice. Cette expérience en illustre un aspect ; elle ne la démontre pas.</p>
+</div>
+
+<p>À lire : <a href="../07-systemique/local-global-et-leviers.html">Optimisation locale, indicateurs et points de levier</a>.</p>
+</section>
+
+<section data-level="architecte">
+<h2>Protocole</h2>
+<table>
+<thead><tr><th>Intervention</th><th>Levier du moteur</th><th>Type (Meadows)</th></tr></thead>
+<tbody>
+<tr><td>+ 2 au soir de A</td><td><code>headcount.WH-A.SOIR</code> = 14</td><td>paramètre (12), ou taille de tampon (11)</td></tr>
+<tr><td>+ 1 / + 1 réparti</td><td><code>headcount.WH-A.SOIR</code> = 13, <code>headcount.WH-B.SOIR</code> = 9</td><td>idem, autre endroit</td></tr>
+<tr><td>Enlèvement à 21 h</td><td><code>pickup_hours.WH-A</code> = [12, 19, 21]</td><td>délai (9), structure des flux (10)</td></tr>
+<tr><td>Sans heures sup.</td><td><code>ot_max_hours</code> = 0</td><td>règle (5)</td></tr>
+<tr><td>Fatigue sans effet</td><td><code>fatigue_gain</code> = 0</td><td>gain de boucle de renforcement (7)</td></tr>
+</tbody>
+</table>
+<p>Référence : <code>volume_multiplier</code> = 1,2 ; graines 101 à 120. Critère de la prédiction : écart entre le p10 de l'OTD global avec et sans intervention. Reproduire : <code>uv run python tools/lab_precompute.py point-de-levier</code>.</p>
+<h2>Robustesse du classement</h2>
+<p>Un p10 sur vingt saisons repose sur les deux ou trois plus mauvaises : c'est une statistique bruitée. Le classement a été vérifié sur un second jeu de vingt-quatre graines (201 à 224) : couper la boucle (p10 90,9 %) et répartir les renforts (90,6 %) y restent nettement devant le renfort concentré sur A (88,4 %) et l'enlèvement à 21 h (87,6 %), pour une référence à 87,1 %.</p>
+<h2>Coûts</h2>
+<p>Les deux renforts coûtent environ 6 300 € par mois à l'échelle de l'entreprise. L'enlèvement supplémentaire ne change le coût total que de quelques centaines d'euros dans le modèle, qui ne chiffre peut-être pas tout ce qu'un enlèvement tardif coûte en réalité. « Couper la boucle » apparaît à + 6 800 € par mois : les personnes qui ne sont plus absentes sont payées ; le coût de l'organisation du travail qui rendrait cela possible n'est pas modélisé.</p>
+<h2>Leviers manquants pour monter dans la hiérarchie</h2>
+<ul>
+<li><strong>Boucle d'équilibrage</strong> (8) : le renfort intérimaire réactif existe dans le moteur mais n'est pas exposé.</li>
+<li><strong>Flux d'information</strong> (6) : par exemple, un site qui verrait l'en-cours de l'autre et pourrait lui prendre des commandes.</li>
+<li><strong>Objectifs</strong> (3) : on peut les simuler en traduisant un objectif en décision (expérience 4), mais le moteur n'a pas d'acteurs qui réagissent à un objectif.</li>
+</ul>
+</section>
+
+<script src="../assets/lab-data/point-de-levier.js"></script>
+<script src="../assets/widgets/sim-experience.js"></script>

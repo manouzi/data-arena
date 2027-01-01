@@ -1,0 +1,19 @@
+{
+  "mission": "mission-test", "scenario": "scenario-test", "_canari": "CANARI-GRILLE",
+  "kpi": {"month": "2026-05", "official_definition": "officielle",
+          "accepted_definitions": [{"id": "livraison_reelle", "label": "Livraison réelle (CANARI-GRILLE)", "keywords": ["livraison reelle", "date de livraison effective"]},
+                                   {"id": "hors_annulations", "label": "Hors annulations", "keywords": ["annulation"], "credit": 0.9}],
+          "tolerance_pts": 0.3, "corrected_tolerance_pts": 0.5},
+  "causes": [{"truth_id": "C1", "weight": 1.5, "categories": ["capacite", "effectifs"], "label": "Cause C1 CANARI-GRILLE"},
+             {"truth_id": "C2", "weight": 1.0, "scope_keys": ["carrier"]}],
+  "red_herrings": [{"truth_id": "R1"}],
+  "false_cause_penalty": 0.08,
+  "impact_cap": {"tolerance_pts": 1.5},
+  "decisions": {"window": {"start": "2026-06-01", "end": "2026-08-31"}, "reference_gain_pts": 4.0,
+                "notes": {"D3": "Option sans effet durable."}, "static_scores": {"D1": 0.6, "D2": 0.4}},
+  "memo_rubric": [{"id": "memo_clarte", "label": "Clarté", "max": 3},
+                  {"id": "memo_chiffres", "label": "Chiffres", "max": 3, "skill": "business"}],
+  "transfer": {"id": "transfert", "question_md": "Où avez-vous déjà vu ce mécanisme dans une vraie entreprise ?",
+               "criteria": [{"id": "transfert_mecanisme", "label": "Mécanisme reconnu dans un cas réel", "max": 3}], "skill": "systems"},
+  "milestones": {"m-kpi": {"truth_path": "kpi.definitions.officielle.monthly.2026-05"}, "m-loc": {"expected": ["WH-A"]}}
+}
