@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stocks, flux et inertie · Data Arena</title>
+<meta name="description" content="Pourquoi un système ne réagit jamais tout de suite : ce qui s&#x27;accumule (en-cours, stock, fatigue) ne change que par ses flux. Lire un système par ses stocks, et ne pas les confondre avec des flux dans les données.">
+<meta name="color-scheme" content="light dark">
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem("da.theme") || "auto";
+      var dark = t === "dark" || (t === "auto" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+      document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+      document.documentElement.setAttribute("data-level", localStorage.getItem("da.level") || "apprenant");
+    } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+  })();
+</script>
+<link rel="stylesheet" href="../assets/shared/tokens.css">
+<link rel="stylesheet" href="../assets/shared/base.css">
+<link rel="stylesheet" href="../assets/shared/components.css">
+<link rel="stylesheet" href="../assets/portal.css">
+</head>
+<body class="page-doc" data-root="../">
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<header class="masthead">
+  <a class="masthead__brand" href="../index.html"><span class="brand__mark" aria-hidden="true"></span>Data Arena <span class="masthead__sub">portail</span></a>
+  <div class="masthead__search" role="search">
+    <label class="visually-hidden" for="q">Rechercher dans le portail</label>
+    <input id="q" class="input" type="search" placeholder="Rechercher…  ( / )" autocomplete="off" aria-controls="search-results" aria-expanded="false">
+    <div id="search-results" class="search-results" role="listbox" hidden></div>
+  </div>
+  <nav class="masthead__links" aria-label="Outils">
+    <a href="../glossaire.html">Glossaire</a>
+    <a href="../../index.html#application">Application</a>
+    <button class="theme-toggle" type="button" aria-label="Basculer le thème clair / sombre"><span class="theme-toggle__l">Clair</span><span class="theme-toggle__d">Sombre</span></button>
+  </nav>
+  <button class="masthead__menu btn btn--ghost" type="button" aria-expanded="false" aria-controls="spaces-nav">Espaces</button>
+</header>
+<div class="layout">
+  <nav class="spaces-nav" id="spaces-nav" aria-label="Espaces du portail"><ol><li><a href="../01-commencer/index.html"><span class="num">01</span> Commencer ici</a></li>
+<li><a href="../02-carte/index.html"><span class="num">02</span> La grande carte du système</a></li>
+<li><a href="../03-entreprises/index.html"><span class="num">03</span> Comprendre les entreprises</a></li>
+<li><a href="../04-data-engineering/index.html"><span class="num">04</span> Data engineering</a></li>
+<li><a href="../05-data-analysis/index.html"><span class="num">05</span> Data analysis et data science</a></li>
+<li><a href="../06-architecture/index.html"><span class="num">06</span> Architecture et ingénierie logicielle</a></li>
+<li><a href="../07-systemique/index.html" aria-current="true"><span class="num">07</span> Pensée systémique</a></li>
+<li><a href="../08-decisions/index.html"><span class="num">08</span> Journal des décisions</a></li>
+<li><a href="../09-musee-erreurs/index.html"><span class="num">09</span> Musée des erreurs</a></li>
+<li><a href="../10-laboratoire/index.html"><span class="num">10</span> Laboratoire</a></li></ol></nav>
+  <main id="contenu" tabindex="-1">
+<article class="doc" data-minutes='{"directeur": 1, "apprenant": 2, "architecte": 2, "tout": 4}' data-levels-on="true">
+  <header class="doc__head">
+    <nav class="crumbs" aria-label="Fil d'Ariane"><a href="../index.html">Accueil</a> › <a href="index.html">07 · Pensée systémique</a></nav>
+    <h1>Stocks, flux et inertie</h1>
+    <p class="doc__summary">Pourquoi un système ne réagit jamais tout de suite : ce qui s&#x27;accumule (en-cours, stock, fatigue) ne change que par ses flux. Lire un système par ses stocks, et ne pas les confondre avec des flux dans les données.</p>
+    <div class="doc__meta"><span class="reading-time" aria-live="polite">Lecture : 2 min</span><span>Mis à jour le 1er janvier 2027</span><a class="tag" href="../tags.html#pensee-systemique">pensée systémique</a> <a class="tag" href="../tags.html#stocks-et-flux">stocks et flux</a> <a class="tag" href="../tags.html#inertie">inertie</a> <a class="tag" href="../tags.html#delais">délais</a> <a class="tag" href="../tags.html#donnees">données</a> </div>
+    <fieldset class="level-switch" data-levels="directeur apprenant architecte"><legend>Niveau de lecture</legend><label title="2 minutes : utilité, valeur, conséquences"><input type="radio" name="level" value="directeur"> Directeur</label><label title="exemples, analogies, schémas, exercices"><input type="radio" name="level" value="apprenant"> Apprenant</label><label title="mécanismes, décisions, limites, alternatives"><input type="radio" name="level" value="architecte"> Architecte</label><label><input type="radio" name="level" value="tout"> Tout</label></fieldset>
+  </header>
+  
+  <div class="doc__body prose-doc">
+<section data-level="directeur">
+<p class="lede">Un <a class="term" data-term="stock">stock</a> est ce qui s'accumule : commandes en attente, articles en rayon, fatigue d'une équipe, dette technique. <strong>On agit sur des flux ; on subit des stocks.</strong> C'est pour cela que les décisions mettent du temps à produire leurs effets, et que leurs effets durent après qu'on a cessé d'agir.</p>
+<ul>
+<li><strong>Pour décider :</strong> regarder le niveau des stocks (en-cours, retard accumulé, fatigue), pas seulement les flux du jour (commandes reçues, commandes expédiées). Un flux qui revient à la normale ne vide pas le stock accumulé.</li>
+<li><strong>Pour piloter :</strong> un stock qui monte signifie que l'entrée dépasse la sortie, même si chacun des deux flux « semble normal ».</li>
+<li><strong>Erreur fréquente et documentée :</strong> ignorer les stocks et les délais. Sterman (1989) l'observe de manière systématique chez des participants, pourtant informés, d'un jeu de gestion d'une chaîne logistique.</li>
+</ul>
+</section>
+
+<section data-level="apprenant">
+<div class="callout-exercice">
+<p><strong>Avant de lire.</strong> Un site reçoit 100 commandes par heure de 8 h à 16 h, puis 40 par heure jusqu'à 22 h. Il en prépare 90 par heure de 6 h à 22 h. Il n'a aucun en-cours à 6 h. <em>À quelle heure l'en-cours est-il le plus élevé ?</em> Notez votre réponse.</p>
+</div>
+
+<h2 id="la-baignoire">La baignoire</h2>
+<p>L'image classique de la dynamique des systèmes est une baignoire : le robinet (flux d'entrée) la remplit, la bonde (flux de sortie) la vide, le niveau d'eau (le stock) ne dépend que de l'écart entre les deux, accumulé dans le temps. Le niveau ne saute jamais : il monte ou descend, à la vitesse de l'écart.</p>
+
+<figure class="diagram">
+<svg viewBox="0 0 720 200" role="img" aria-labelledby="sf-dg-t">
+<title id="sf-dg-t">Diagramme stock-flux : les commandes arrivent par un flux d'entrée, s'accumulent dans l'en-cours, et sortent par le flux de préparation. La préparation dépend de la capacité.</title>
+<defs><marker id="sf-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--fg-2)"/></marker></defs>
+<path d="M40,70 q-20,-20 0,-30 q10,-15 30,-5 q20,-10 30,10 q15,15 -5,30 q-20,15 -55,-5z" class="dg-box dg-box--muted"/>
+<path d="M620,70 q-20,-20 0,-30 q10,-15 30,-5 q20,-10 30,10 q15,15 -5,30 q-20,15 -55,-5z" class="dg-box dg-box--muted"/>
+<line x1="110" y1="55" x2="268" y2="55" style="stroke:var(--fg-2);stroke-width:6"/><path class="dg-arrow" d="M250,55 L270,55" marker-end="url(#sf-ah)"/>
+<line x1="450" y1="55" x2="610" y2="55" style="stroke:var(--fg-2);stroke-width:6"/><path class="dg-arrow" d="M590,55 L612,55" marker-end="url(#sf-ah)"/>
+<path d="M180,40 l12,15 l-12,15 l-12,-15z" style="fill:var(--surface);stroke:var(--fg)"/><text class="dg-label" x="180" y="95" text-anchor="middle">arrivées</text><text class="dg-sub" x="180" y="112" text-anchor="middle">commandes / h</text>
+<path d="M530,40 l12,15 l-12,15 l-12,-15z" style="fill:var(--surface);stroke:var(--fg)"/><text class="dg-label" x="545" y="95">préparations</text><text class="dg-sub" x="545" y="112">lignes / h</text>
+<rect class="dg-box dg-box--accent" x="270" y="25" width="180" height="60" rx="4"/><text class="dg-text" x="360" y="52" text-anchor="middle">En-cours</text><text class="dg-sub" x="360" y="72" text-anchor="middle">stock (lignes)</text>
+<rect class="dg-box" x="470" y="140" width="120" height="40" rx="6"/><text class="dg-text" x="530" y="165" text-anchor="middle">Capacité</text>
+<path class="dg-arrow" d="M530,140 L530,74" marker-end="url(#sf-ah)"/>
+</svg>
+<figcaption><b>Diagramme stock-flux.</b> Le rectangle est un stock, les tuyaux à vanne sont des flux, les nuages marquent la frontière du système étudié. L'en-cours ne change que par ses deux flux : dEn-cours/dt = arrivées − préparations.</figcaption>
+</figure>
+
+<details class="answer"><summary>Réponse à l'exercice du début (notez d'abord la vôtre)</summary>
+<p>L'en-cours monte tant que les arrivées (100) dépassent les préparations (90), c'est-à-dire de 8 h à 16 h : + 10 par heure, soit 80 commandes à 16 h. À partir de 16 h, il baisse (40 arrivées, 90 préparées). Le maximum est donc à <strong>16 h</strong>, au moment où le flux d'entrée repasse sous le flux de sortie, et pas à l'heure où les arrivées sont au plus haut. Beaucoup de personnes répondent « au moment du pic d'arrivées » : c'est confondre le flux et le stock.</p></details>
+
+<h2 id="les-stocks-dans-l-entrepot-ecole-et-chez-orvane">Les stocks dans l'entrepôt école et chez Orvane</h2>
+<table>
+<thead><tr><th>Stock</th><th>Flux d'entrée</th><th>Flux de sortie</th><th>Ce qu'il produit</th></tr></thead>
+<tbody>
+<tr><td>En-cours de préparation</td><td>commandes libérées</td><td>lignes préparées</td><td>l'attente, donc le retard (<a href="goulots-et-saturation.html">loi de Little</a>)</td></tr>
+<tr><td>Stock d'articles</td><td>réceptions fournisseur</td><td>lignes prélevées</td><td>les ruptures quand il est vide ; l'immobilisation quand il est plein</td></tr>
+<tr><td>Fatigue d'une équipe</td><td>heures supplémentaires, surcharge</td><td>récupération, lente</td><td>l'absentéisme, avec un délai (<a href="boucles-et-delais.html">boucles et délais</a>)</td></tr>
+<tr><td>Colis en transit</td><td>enlèvements</td><td>livraisons</td><td>l'inertie du réseau : ce qui est parti ne se rattrape plus</td></tr>
+</tbody>
+</table>
+<p>Un réseau de quatre entrepôts comme celui d'Orvane multiplie ces stocks : chaque site a son en-cours, son stock d'articles, ses équipes. Une même décision (une promotion, un changement d'horaire) remplit ou vide plusieurs stocks à des vitesses différentes ; c'est pourquoi ses effets arrivent par vagues.</p>
+
+<div class="callout-retenir">
+<p>Un stock ne change que par ses flux ; il <strong>intègre</strong> le passé. Il donne de l'inertie (il amortit les à-coups) et des délais (il retarde les effets). Pour comprendre pourquoi un système produit un résultat aujourd'hui, cherchez ce qui s'est accumulé hier.</p>
+</div>
+
+<p>Dans le laboratoire : <a href="../10-laboratoire/saturation.html">Dix pour cent de trop</a> montre un en-cours qui cesse de se vider ; <a href="../10-laboratoire/heures-sup-et-fatigue.html">Les heures supplémentaires, sur six mois</a> montre un stock invisible, la fatigue.</p>
+</section>
+
+<section data-level="architecte">
+<h2 id="formulation">Formulation</h2>
+<p>En temps continu : <code>S(t) = S(0) + ∫ (entrée − sortie) dt</code>. En temps discret, comme dans le moteur (pas d'une heure pour la préparation, d'un jour pour la fatigue) : <code>S(t+1) = S(t) + entrée(t) − sortie(t)</code>. La fatigue du moteur est un stock de premier ordre : <code>F ← F + (charge − F) / τ</code>, c'est-à-dire un stock dont la sortie est proportionnelle au niveau (F / τ). Son temps de séjour moyen vaut τ : c'est la forme la plus simple d'un délai.</p>
+<p>Le rapport d'un stock à son flux de sortie donne un temps : un en-cours de 600 lignes pour 300 lignes préparées par heure, c'est 2 heures d'attente moyenne. Cette relation est la <a class="term" data-term="loi de Little">loi de Little</a>.</p>
+
+<h2 id="stocks-et-flux-dans-les-donnees">Stocks et flux dans les données</h2>
+<p>Les systèmes d'information enregistrent les deux sous des formes différentes, et les confondre fausse des indicateurs :</p>
+<ul>
+<li><strong>Les flux sont des événements</strong> (une ligne par commande créée, par colis livré). Ils s'additionnent sur une période : « commandes de mars » a un sens.</li>
+<li><strong>Les stocks sont des photographies</strong> (en-cours à minuit, stock d'un article à une date). Ils ne s'additionnent pas dans le temps : la somme des en-cours quotidiens de mars n'a pas de sens ; leur moyenne, si. La série <code>backlog_eod</code> du moteur est une photographie à minuit.</li>
+<li><strong>Un stock peut être reconstruit</strong> à partir des flux (cumul des entrées moins cumul des sorties), à condition de connaître son niveau initial et de ne perdre aucun événement. Un écart entre la photographie et la reconstruction est un bon test de qualité des données.</li>
+<li><strong>Un stock photographié à une heure fixe</strong> dépend de l'heure : l'en-cours à minuit n'est pas l'en-cours moyen de la journée.</li>
+</ul>
+
+<h2 id="reserves">Réserves</h2>
+<p>Le découpage en stocks et flux est un choix de modélisation. Tout ce qui s'accumule n'a pas besoin d'être modélisé comme stock ; inversement, certains stocks importants sont invisibles dans les données (la fatigue, la confiance d'un client). Le moteur en rend un visible, l'absentéisme, qui n'en est qu'un effet retardé.</p>
+</section>
+  </div>
+  <p class="level-missing" hidden></p>
+  <section class="related"><h2 class="related__title">Pages liées</h2><ul><li><a href="../07-systemique/boucles-et-delais.html"><span class="related__space">07 · Pensée systémique</span><span class="related__name">Boucles de rétroaction et délais</span><span class="related__sum">Les deux seules boucles possibles, renforcement et équilibrage ; comment lire un diagramme causal et ses polarités ; pourquoi un délai transforme une bonne décision en problème, et pourquoi on juge souvent trop tôt.</span></a></li><li><a href="../03-entreprises/comment-fonctionne-une-entreprise-logistique.html"><span class="related__space">03 · Comprendre les entreprises</span><span class="related__name">Comment fonctionne une entreprise logistique</span><span class="related__sum">Trois flux (matière, information, argent), des départements aux objectifs qui divergent, et des arbitrages économiques permanents. Avec Orvane Logistique comme fil rouge.</span></a></li><li><a href="../02-carte/carte-du-produit.html"><span class="related__space">02 · La grande carte du système</span><span class="related__name">La grande carte du produit</span><span class="related__sum">Data Arena vu comme un système : ses composants, ce qui circule entre eux, où se trouvent les stocks, et ce qui se passerait si l&#x27;on modifiait chacun d&#x27;eux.</span></a></li><li><a href="../10-laboratoire/accueil-du-laboratoire.html"><span class="related__space">10 · Laboratoire</span><span class="related__name">Le laboratoire : prédire, puis simuler</span><span class="related__sum">Six expériences courtes sur un entrepôt simulé pour éprouver les grandes intuitions de la pensée systémique : saturation, goulots, optimisation locale, indicateurs, délais, points de levier. On prédit d&#x27;abord, on regarde ensuite.</span></a></li></ul></section>
+  <nav class="prevnext" aria-label="Pages voisines"><a class="next" href="boucles-et-delais.html"><span>Suivant</span>Boucles de rétroaction et délais</a></nav>
+</article></main>
+  <aside class="layout__aside"><nav class="toc" aria-label="Sur cette page"><div class="toc__title">Sur cette page</div><ol><li class="toc-h2" data-level="apprenant"><a href="#la-baignoire">La baignoire</a></li><li class="toc-h2" data-level="apprenant"><a href="#les-stocks-dans-l-entrepot-ecole-et-chez-orvane">Les stocks dans l&#x27;entrepôt école et chez Orvane</a></li><li class="toc-h2" data-level="apprenant"><a href="#formulation">Formulation</a></li><li class="toc-h2" data-level="architecte"><a href="#stocks-et-flux-dans-les-donnees">Stocks et flux dans les données</a></li><li class="toc-h2" data-level="architecte"><a href="#reserves">Réserves</a></li></ol></nav></aside>
+</div>
+<footer class="colophon"><p>Data Arena · portail local, hors ligne · construit le 1er janvier 2027 · données entièrement fictives</p></footer>
+<script src="../assets/glossary-data.js"></script>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/portal.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comment fonctionne une entreprise logistique · Data Arena</title>
+<meta name="description" content="Trois flux (matière, information, argent), des départements aux objectifs qui divergent, et des arbitrages économiques permanents. Avec Orvane Logistique comme fil rouge.">
+<meta name="color-scheme" content="light dark">
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem("da.theme") || "auto";
+      var dark = t === "dark" || (t === "auto" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+      document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+      document.documentElement.setAttribute("data-level", localStorage.getItem("da.level") || "apprenant");
+    } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+  })();
+</script>
+<link rel="stylesheet" href="../assets/shared/tokens.css">
+<link rel="stylesheet" href="../assets/shared/base.css">
+<link rel="stylesheet" href="../assets/shared/components.css">
+<link rel="stylesheet" href="../assets/portal.css">
+</head>
+<body class="page-doc" data-root="../">
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<header class="masthead">
+  <a class="masthead__brand" href="../index.html"><span class="brand__mark" aria-hidden="true"></span>Data Arena <span class="masthead__sub">portail</span></a>
+  <div class="masthead__search" role="search">
+    <label class="visually-hidden" for="q">Rechercher dans le portail</label>
+    <input id="q" class="input" type="search" placeholder="Rechercher…  ( / )" autocomplete="off" aria-controls="search-results" aria-expanded="false">
+    <div id="search-results" class="search-results" role="listbox" hidden></div>
+  </div>
+  <nav class="masthead__links" aria-label="Outils">
+    <a href="../glossaire.html">Glossaire</a>
+    <a href="../../index.html#application">Application</a>
+    <button class="theme-toggle" type="button" aria-label="Basculer le thème clair / sombre"><span class="theme-toggle__l">Clair</span><span class="theme-toggle__d">Sombre</span></button>
+  </nav>
+  <button class="masthead__menu btn btn--ghost" type="button" aria-expanded="false" aria-controls="spaces-nav">Espaces</button>
+</header>
+<div class="layout">
+  <nav class="spaces-nav" id="spaces-nav" aria-label="Espaces du portail"><ol><li><a href="../01-commencer/index.html"><span class="num">01</span> Commencer ici</a></li>
+<li><a href="../02-carte/index.html"><span class="num">02</span> La grande carte du système</a></li>
+<li><a href="../03-entreprises/index.html" aria-current="true"><span class="num">03</span> Comprendre les entreprises</a></li>
+<li><a href="../04-data-engineering/index.html"><span class="num">04</span> Data engineering</a></li>
+<li><a href="../05-data-analysis/index.html"><span class="num">05</span> Data analysis et data science</a></li>
+<li><a href="../06-architecture/index.html"><span class="num">06</span> Architecture et ingénierie logicielle</a></li>
+<li><a href="../07-systemique/index.html"><span class="num">07</span> Pensée systémique</a></li>
+<li><a href="../08-decisions/index.html"><span class="num">08</span> Journal des décisions</a></li>
+<li><a href="../09-musee-erreurs/index.html"><span class="num">09</span> Musée des erreurs</a></li>
+<li><a href="../10-laboratoire/index.html"><span class="num">10</span> Laboratoire</a></li></ol></nav>
+  <main id="contenu" tabindex="-1">
+<article class="doc" data-minutes='{"directeur": 1, "apprenant": 4, "architecte": 2, "tout": 8}' data-levels-on="true">
+  <header class="doc__head">
+    <nav class="crumbs" aria-label="Fil d'Ariane"><a href="../index.html">Accueil</a> › <a href="index.html">03 · Comprendre les entreprises</a></nav>
+    <h1>Comment fonctionne une entreprise logistique</h1>
+    <p class="doc__summary">Trois flux (matière, information, argent), des départements aux objectifs qui divergent, et des arbitrages économiques permanents. Avec Orvane Logistique comme fil rouge.</p>
+    <div class="doc__meta"><span class="reading-time" aria-live="polite">Lecture : 4 min</span><span>Mis à jour le 1er janvier 2027</span><a class="tag" href="../tags.html#logistique">logistique</a> <a class="tag" href="../tags.html#metier">métier</a> <a class="tag" href="../tags.html#flux">flux</a> <a class="tag" href="../tags.html#incitations">incitations</a> <a class="tag" href="../tags.html#pensee-systemique">pensée systémique</a> <a class="tag" href="../tags.html#orvane">Orvane</a> </div>
+    <fieldset class="level-switch" data-levels="directeur apprenant architecte"><legend>Niveau de lecture</legend><label title="2 minutes : utilité, valeur, conséquences"><input type="radio" name="level" value="directeur"> Directeur</label><label title="exemples, analogies, schémas, exercices"><input type="radio" name="level" value="apprenant"> Apprenant</label><label title="mécanismes, décisions, limites, alternatives"><input type="radio" name="level" value="architecte"> Architecte</label><label><input type="radio" name="level" value="tout"> Tout</label></fieldset>
+  </header>
+  
+  <div class="doc__body prose-doc">
+<section data-level="directeur">
+  <h2 id="en-deux-minutes">En deux minutes</h2>
+  <p>Un prestataire logistique comme Orvane ne vend pas des produits : il vend une <strong>promesse</strong>. « Votre marchandise sera stockée, préparée et livrée à la date convenue, pour tel prix. » Tout le métier consiste à tenir cette promesse au coût le plus bas possible, alors que la demande fluctue, que les effectifs varient et que le transport est sous-traité.</p>
+  <p>Trois flux traversent l'entreprise : la <strong>matière</strong> (les colis), l'<strong>information</strong> (commandes, statuts, suivis) et l'<strong>argent</strong> (factures, salaires, pénalités). Ils ne circulent ni au même rythme ni dans les mêmes systèmes. Beaucoup de problèmes naissent dans les décalages entre eux.</p>
+  <p>Chaque département est jugé sur ses propres indicateurs : chiffre d'affaires signé pour le commercial, productivité pour les entrepôts, coût par colis pour les achats. Ces objectifs sont légitimes, mais ils <strong>divergent</strong>. Une entreprise logistique fonctionne bien quand quelqu'un regarde l'ensemble.</p>
+  <aside class="callout">
+    <p><strong>À retenir.</strong> Une décision prise dans un département (une offre, un contrat, une règle d'entrepôt) produit souvent ses effets dans un autre, quelques semaines plus tard. Pour comprendre un résultat, suivez les flux, pas l'organigramme.</p>
+  </aside>
+</section>
+
+<section data-level="apprenant">
+  <h2 id="le-probleme-tenir-une-promesse-avec-des-ressources-qui-ne-suivent-pas-la-demande">Le problème : tenir une promesse avec des ressources qui ne suivent pas la demande</h2>
+  <p>Imaginez un restaurant qui prendrait des réservations pour le lendemain sans savoir combien de cuisiniers seront présents ni si le fournisseur livrera à l'heure. C'est, à grande échelle, la situation d'un prestataire logistique. La demande arrive quand les clients le décident ; la capacité (préparateurs, quais, camions) se planifie des jours ou des semaines à l'avance.</p>
+
+  <h3 id="orvane-en-quelques-chiffres">Orvane en quelques chiffres</h3>
+  <p>Orvane Logistique est une entreprise fictive de l'Esterre : environ 900 salariés, quatre entrepôts (Ferlac, Saint-Aubrac, Morvel, Port-Ilien), quatre transporteurs sous contrat, environ 1 750 commandes par jour en 2025, trois familles de clients : des <dfn data-term="grand compte">grands comptes</dfn> avec contrats et pénalités, des professionnels, et des e-commerçants pour qui Orvane livre les consommateurs finaux. Sa marge opérationnelle est d'environ 4 % : un point de productivité ou de coût de transport compte beaucoup.</p>
+
+  <h3 id="le-flux-de-matiere-de-l-allee-au-destinataire">Le flux de matière : de l'allée au destinataire</h3>
+  <ol>
+    <li><strong>Réception et stockage.</strong> Les marchandises des clients arrivent en palettes et sont rangées dans des emplacements.</li>
+    <li><strong>Préparation (picking).</strong> Pour chaque commande, un préparateur prélève les articles, les contrôle, les emballe. Les commandes sont regroupées en <dfn data-term="vague de préparation">vagues de préparation</dfn> pour limiter les déplacements.</li>
+    <li><strong>Expédition.</strong> Les colis attendent sur les quais le passage du transporteur, à heure fixe : c'est l'<dfn data-term="enlèvement">enlèvement</dfn>. Un colis prêt cinq minutes trop tard attend le suivant, souvent le lendemain.</li>
+    <li><strong>Transport et livraison.</strong> Le transporteur achemine le colis par ses plateformes puis le livre. En cas d'absence du destinataire, il le représente, souvent le lendemain.</li>
+    <li><strong>Retours.</strong> Un colis refusé ou défectueux revient, est contrôlé, remis en stock ou détruit.</li>
+  </ol>
+
+  <figure>
+    <svg viewBox="0 0 720 230" role="img" aria-labelledby="flux-titre flux-desc" style="width:100%;height:auto">
+      <title id="flux-titre">Les trois flux d'un prestataire logistique</title>
+      <desc id="flux-desc">Le flux de matière va de l'entrepôt au destinataire, le flux d'information l'accompagne dans les systèmes, le flux d'argent va en sens inverse.</desc>
+      <g font-size="13" font-family="inherit" fill="currentColor">
+        <text x="10" y="40">Matière</text>
+        <text x="10" y="115">Information</text>
+        <text x="10" y="190">Argent</text>
+      </g>
+      <g fill="none" stroke="currentColor" stroke-width="1.5">
+        <rect x="100" y="20" width="110" height="34" rx="6"/><rect x="240" y="20" width="110" height="34" rx="6"/><rect x="380" y="20" width="110" height="34" rx="6"/><rect x="520" y="20" width="170" height="34" rx="6"/>
+        <path d="M210 37h30M350 37h30M490 37h30" marker-end="url(#fl)"/>
+        <rect x="100" y="95" width="110" height="34" rx="6"/><rect x="240" y="95" width="110" height="34" rx="6"/><rect x="380" y="95" width="110" height="34" rx="6"/><rect x="520" y="95" width="170" height="34" rx="6"/>
+        <path d="M210 112h30M350 112h30M490 112h30" marker-end="url(#fl)"/>
+        <rect x="100" y="170" width="250" height="34" rx="6"/><rect x="440" y="170" width="250" height="34" rx="6"/>
+        <path d="M440 187h-90" marker-end="url(#fl)"/>
+      </g>
+      <defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+      <g font-size="12" font-family="inherit" fill="currentColor" text-anchor="middle">
+        <text x="155" y="42">Stock</text><text x="295" y="42">Préparation</text><text x="435" y="42">Quai</text><text x="605" y="42">Transport, livraison</text>
+        <text x="155" y="117">Commande (ERP)</text><text x="295" y="117">Vague (WMS)</text><text x="435" y="117">Expédition (TMS)</text><text x="605" y="117">Suivi transporteur</text>
+        <text x="225" y="192">Orvane : salaires, transporteurs</text><text x="565" y="192">Clients : factures, pénalités</text>
+      </g>
+    </svg>
+    <figcaption>Les trois flux. La matière avance, l'information l'accompagne (avec du retard et des erreurs), l'argent circule en sens inverse et à un autre rythme (mensuel).</figcaption>
+  </figure>
+
+  <h3 id="le-flux-d-information-chaque-systeme-ne-voit-qu-une-partie">Le flux d'information : chaque système ne voit qu'une partie</h3>
+  <p>Chez Orvane comme ailleurs, chaque étape a son logiciel : l'<strong>ERP</strong> connaît les clients, les commandes et la date promise ; le <strong>WMS</strong> (système de gestion d'entrepôt) connaît le stock et les vagues ; le <strong>TMS</strong> (système de gestion du transport) connaît les expéditions et reçoit les événements de suivi des transporteurs ; le <strong>SIRH</strong> connaît les effectifs et les absences. Aucun ne connaît tout. Le tableau de bord de direction est une <em>reconstruction</em> qui assemble ces morceaux, avec des choix de calcul.</p>
+  <p>Conséquence pratique : une question simple (« cette commande est-elle arrivée à temps ? ») exige de joindre au moins deux systèmes, dont l'un (le suivi transporteur) est alimenté par des tiers.</p>
+
+  <h3 id="le-flux-d-argent-qui-paie-quoi-et-quand">Le flux d'argent : qui paie quoi, et quand</h3>
+  <ul>
+    <li>Les clients paient un prix par commande, un loyer de stockage et une partie du transport, chaque mois.</li>
+    <li>Orvane paie les salaires (permanents, <dfn data-term="intérim">intérim</dfn>, heures supplémentaires) et les transporteurs.</li>
+    <li>Les grands comptes appliquent des <dfn data-term="pénalité contractuelle">pénalités</dfn> si la ponctualité passe sous un seuil. Chez Orvane, elles sont comptabilisées en réduction du chiffre d'affaires, et non dans les coûts de transport.</li>
+  </ul>
+  <p>Ce dernier point paraît comptable. Il est en réalité <strong>systémique</strong> : un coût enregistré ailleurs que là où il naît n'est vu par personne de ceux qui pourraient l'éviter.</p>
+
+  <h3 id="les-departements-et-leurs-incitations">Les départements et leurs incitations</h3>
+  <table>
+    <thead><tr><th>Département</th><th>Ce qu'on lui demande</th><th>Comment on le juge</th><th>Ce qu'il risque d'ignorer</th></tr></thead>
+    <tbody>
+      <tr><td>Commercial</td><td>Gagner et garder des clients</td><td>Chiffre d'affaires signé, offres vendues</td><td>Le coût de tenir ce qui est promis</td></tr>
+      <tr><td>Opérations</td><td>Préparer et expédier</td><td>Productivité, coût par commande, par site</td><td>Ce qui se passe après le quai</td></tr>
+      <tr><td>Achats transport</td><td>Choisir les transporteurs</td><td>Coût par colis, conformité au contrat</td><td>Les pénalités clients, comptées ailleurs</td></tr>
+      <tr><td>Ressources humaines</td><td>Recruter, gérer l'intérim</td><td>Absentéisme, budget intérim</td><td>La charge réelle de chaque équipe</td></tr>
+      <tr><td>Systèmes d'information</td><td>Faire fonctionner les logiciels</td><td>Disponibilité, absence d'incident</td><td>L'effet d'un changement sur les données en aval</td></tr>
+      <tr><td>BI</td><td>Produire le tableau de bord</td><td>Ponctualité de publication</td><td>La qualité des flux entrants</td></tr>
+    </tbody>
+  </table>
+  <p>Personne dans ce tableau n'est de mauvaise foi. Chacun optimise ce sur quoi il est jugé. C'est précisément ce qui rend les problèmes transverses difficiles à voir : ils n'appartiennent à aucun indicateur.</p>
+
+  <h3 id="les-arbitrages-economiques-permanents">Les arbitrages économiques permanents</h3>
+  <dl>
+    <dt>Service contre coût de transport</dt>
+    <dd>Un transporteur premium coûte plus cher par colis ; un transporteur économique peut coûter moins cher et faire payer ailleurs (retards, réclamations, pénalités).</dd>
+    <dt>Productivité contre flexibilité</dt>
+    <dd>Une équipe dimensionnée au plus juste est très productive les jours normaux et n'a aucune marge les jours de pointe. Une marge de capacité « coûte » tous les jours et ne « rapporte » que certains jours.</dd>
+    <dt>Promesse contre capacité</dt>
+    <dd>Une promesse plus ambitieuse (délai plus court, commande plus tardive) attire des clients et change la manière dont le travail arrive dans la journée.</dd>
+    <dt>Permanents contre intérim</dt>
+    <dd>L'intérim s'ajuste vite mais coûte plus cher et demande une formation ; les permanents sont plus productifs mais se recrutent en plusieurs semaines.</dd>
+    <dt>Rapidité du pilotage contre exactitude</dt>
+    <dd>Publier un indicateur le 3<sup>e</sup> jour du mois oblige à des conventions de calcul ; attendre permet d'être plus juste, mais plus tard.</dd>
+  </dl>
+
+  <h3 id="exercice">Exercice</h3>
+  <p>Choisissez une décision imaginaire (par exemple : « nous passons tous les envois d'une région à un transporteur 10 % moins cher »). Pour chacun des trois flux, écrivez ce qui change, qui le voit, dans quel système, et au bout de combien de temps. Puis cherchez quel département verrait son indicateur s'améliorer et lequel verrait le sien se dégrader.</p>
+</section>
+
+<section data-level="architecte">
+  <h2 id="pour-aller-plus-loin-la-logistique-comme-systeme">Pour aller plus loin : la logistique comme système</h2>
+
+  <h3 id="stocks-flux-et-delais">Stocks, flux et délais</h3>
+  <p>Vue en pensée systémique, une entreprise logistique est une suite de <strong>stocks</strong> (marchandises en rayon, commandes en attente de préparation, colis sur quai, colis en transit) reliés par des <strong>flux</strong> (réception, préparation, remise, livraison). Chaque stock amortit un déséquilibre entre ce qui entre et ce qui sort. Un stock qui grossit est un symptôme : quelque part, le flux sortant est inférieur au flux entrant.</p>
+  <p>Les <strong>délais</strong> sont partout : un recrutement prend des semaines, une renégociation de contrat des mois, la fatigue d'une équipe s'accumule lentement. Un système avec délais réagit en retard et a tendance à osciller ou à surcorriger.</p>
+
+  <h3 id="files-d-attente-et-non-linearite">Files d'attente et non-linéarité</h3>
+  <p>Une ressource (une équipe, un quai) utilisée à 70 % absorbe facilement les variations ; à 95 %, la moindre pointe crée une file qui met longtemps à se résorber. Le temps d'attente ne croît pas proportionnellement à la charge : il explose à l'approche de la saturation. C'est pourquoi une moyenne confortable sur le mois peut cacher des journées où tout déraille.</p>
+
+  <h3 id="optimisation-locale-et-optimum-global">Optimisation locale et optimum global</h3>
+  <p>Quand chaque département optimise son indicateur, le résultat global n'est pas la somme des optimums locaux. La littérature de gestion parle d'<strong>optimisation locale</strong> : une amélioration mesurée dans un sous-système qui dégrade le système entier, souvent parce que le coût est reporté sur un autre sous-système ou décalé dans le temps. La théorie des contraintes en tire une règle simple : une heure gagnée ailleurs qu'au goulot est une illusion.</p>
+
+  <h3 id="les-systemes-d-information-comme-source-de-verite-partielle">Les systèmes d'information comme source de vérité partielle</h3>
+  <p>Les données d'une entreprise logistique sont produites par des logiciels différents, à des moments différents, parfois par des tiers (les transporteurs). Chaque interface est un endroit où l'information peut être retardée, perdue ou mal interprétée. Un tableau de bord n'est jamais plus fiable que la plus fragile de ses sources, et il hérite de tous les choix de conception de ceux qui l'ont construit.</p>
+
+  <h3 id="les-douze-questions-appliquees-a-une-entreprise-logistique">Les douze questions, appliquées à une entreprise logistique</h3>
+  <table>
+    <tbody>
+      <tr><th>Quel problème ?</th><td>Tenir une promesse de livraison à coût maîtrisé avec une demande variable et un transport sous-traité.</td></tr>
+      <tr><th>Pourquoi existe-t-il ?</th><td>La demande et la capacité ne se décident ni au même moment ni par les mêmes personnes.</td></tr>
+      <tr><th>À quoi sert l'organisation ?</th><td>À transformer une commande en livraison, et à répartir les responsabilités entre spécialistes.</td></tr>
+      <tr><th>Comment fonctionne-t-elle ?</th><td>Trois flux (matière, information, argent), huit processus, six systèmes, neuf départements.</td></tr>
+      <tr><th>Place dans le système</th><td>Maillon entre les clients (qui promettent à leurs propres clients) et les transporteurs.</td></tr>
+      <tr><th>Pourquoi cette organisation ?</th><td>La spécialisation par fonction rend chaque métier efficace et mesurable.</td></tr>
+      <tr><th>Alternatives</th><td>Organisation par flux client (une équipe de bout en bout par grand compte), transport intégré, pilotage par processus.</td></tr>
+      <tr><th>Compromis</th><td>Efficacité locale et responsabilité claire, au prix d'angles morts transverses.</td></tr>
+      <tr><th>Sans coordination ?</th><td>Chaque fonction atteint ses objectifs pendant que la promesse globale se dégrade.</td></tr>
+      <tr><th>Améliorations possibles</th><td>Indicateurs partagés de bout en bout, revue des décisions transverses, coûts rattachés à leur origine.</td></tr>
+      <tr><th>À retenir</th><td>Suivre les flux, pas l'organigramme ; chercher le goulot ; se méfier des moyennes.</td></tr>
+      <tr><th>Ailleurs</th><td>Hôpitaux (lits, blocs, urgences), centres d'appels, restauration, maintenance industrielle : même structure de promesse, de capacité et d'incitations.</td></tr>
+    </tbody>
+  </table>
+</section>
+  </div>
+  <p class="level-missing" hidden></p>
+  <section class="related"><h2 class="related__title">Pages liées</h2><ul><li><a href="../02-carte/carte-du-produit.html"><span class="related__space">02 · La grande carte du système</span><span class="related__name">La grande carte du produit</span><span class="related__sum">Data Arena vu comme un système : ses composants, ce qui circule entre eux, où se trouvent les stocks, et ce qui se passerait si l&#x27;on modifiait chacun d&#x27;eux.</span></a></li><li><a href="../10-laboratoire/accueil-du-laboratoire.html"><span class="related__space">10 · Laboratoire</span><span class="related__name">Le laboratoire : prédire, puis simuler</span><span class="related__sum">Six expériences courtes sur un entrepôt simulé pour éprouver les grandes intuitions de la pensée systémique : saturation, goulots, optimisation locale, indicateurs, délais, points de levier. On prédit d&#x27;abord, on regarde ensuite.</span></a></li><li><a href="../07-systemique/stocks-et-flux.html"><span class="related__space">07 · Pensée systémique</span><span class="related__name">Stocks, flux et inertie</span><span class="related__sum">Pourquoi un système ne réagit jamais tout de suite : ce qui s&#x27;accumule (en-cours, stock, fatigue) ne change que par ses flux. Lire un système par ses stocks, et ne pas les confondre avec des flux dans les données.</span></a></li><li><a href="../07-systemique/boucles-et-delais.html"><span class="related__space">07 · Pensée systémique</span><span class="related__name">Boucles de rétroaction et délais</span><span class="related__sum">Les deux seules boucles possibles, renforcement et équilibrage ; comment lire un diagramme causal et ses polarités ; pourquoi un délai transforme une bonne décision en problème, et pourquoi on juge souvent trop tôt.</span></a></li></ul></section>
+  <nav class="prevnext" aria-label="Pages voisines"><a class="next" href="construire-un-kpi.html"><span>Suivant</span>Construire un KPI : ce que mesure vraiment un taux de livraison à temps</a></nav>
+</article></main>
+  <aside class="layout__aside"><nav class="toc" aria-label="Sur cette page"><div class="toc__title">Sur cette page</div><ol><li class="toc-h2" data-level="directeur"><a href="#en-deux-minutes">En deux minutes</a></li><li class="toc-h2" data-level="apprenant"><a href="#le-probleme-tenir-une-promesse-avec-des-ressources-qui-ne-suivent-pas-la-demande">Le problème : tenir une promesse avec des ressources qui ne suivent pas la demande</a></li><li class="toc-h3" data-level="apprenant"><a href="#orvane-en-quelques-chiffres">Orvane en quelques chiffres</a></li><li class="toc-h3" data-level="apprenant"><a href="#le-flux-de-matiere-de-l-allee-au-destinataire">Le flux de matière : de l&#x27;allée au destinataire</a></li><li class="toc-h3" data-level="apprenant"><a href="#le-flux-d-information-chaque-systeme-ne-voit-qu-une-partie">Le flux d&#x27;information : chaque système ne voit qu&#x27;une partie</a></li><li class="toc-h3" data-level="apprenant"><a href="#le-flux-d-argent-qui-paie-quoi-et-quand">Le flux d&#x27;argent : qui paie quoi, et quand</a></li><li class="toc-h3" data-level="apprenant"><a href="#les-departements-et-leurs-incitations">Les départements et leurs incitations</a></li><li class="toc-h3" data-level="apprenant"><a href="#les-arbitrages-economiques-permanents">Les arbitrages économiques permanents</a></li><li class="toc-h3" data-level="apprenant"><a href="#exercice">Exercice</a></li><li class="toc-h2" data-level="apprenant"><a href="#pour-aller-plus-loin-la-logistique-comme-systeme">Pour aller plus loin : la logistique comme système</a></li><li class="toc-h3" data-level="apprenant"><a href="#stocks-flux-et-delais">Stocks, flux et délais</a></li><li class="toc-h3" data-level="architecte"><a href="#files-d-attente-et-non-linearite">Files d&#x27;attente et non-linéarité</a></li><li class="toc-h3" data-level="architecte"><a href="#optimisation-locale-et-optimum-global">Optimisation locale et optimum global</a></li><li class="toc-h3" data-level="architecte"><a href="#les-systemes-d-information-comme-source-de-verite-partielle">Les systèmes d&#x27;information comme source de vérité partielle</a></li><li class="toc-h3" data-level="architecte"><a href="#les-douze-questions-appliquees-a-une-entreprise-logistique">Les douze questions, appliquées à une entreprise logistique</a></li></ol></nav></aside>
+</div>
+<footer class="colophon"><p>Data Arena · portail local, hors ligne · construit le 1er janvier 2027 · données entièrement fictives</p></footer>
+<script src="../assets/glossary-data.js"></script>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/portal.js"></script>
+
+</body>
+</html>

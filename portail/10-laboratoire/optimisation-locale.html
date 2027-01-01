@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Expérience 3 · Chacun son indicateur · Data Arena</title>
+<meta name="description" content="On déplace trois personnes d&#x27;un site vers l&#x27;autre pour améliorer l&#x27;indicateur du premier. Que devient l&#x27;indicateur de l&#x27;entreprise ? Prédisez, puis comparez sur vingt saisons simulées.">
+<meta name="color-scheme" content="light dark">
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem("da.theme") || "auto";
+      var dark = t === "dark" || (t === "auto" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+      document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+      document.documentElement.setAttribute("data-level", localStorage.getItem("da.level") || "apprenant");
+    } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+  })();
+</script>
+<link rel="stylesheet" href="../assets/shared/tokens.css">
+<link rel="stylesheet" href="../assets/shared/base.css">
+<link rel="stylesheet" href="../assets/shared/components.css">
+<link rel="stylesheet" href="../assets/portal.css">
+</head>
+<body class="page-doc" data-root="../">
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<header class="masthead">
+  <a class="masthead__brand" href="../index.html"><span class="brand__mark" aria-hidden="true"></span>Data Arena <span class="masthead__sub">portail</span></a>
+  <div class="masthead__search" role="search">
+    <label class="visually-hidden" for="q">Rechercher dans le portail</label>
+    <input id="q" class="input" type="search" placeholder="Rechercher…  ( / )" autocomplete="off" aria-controls="search-results" aria-expanded="false">
+    <div id="search-results" class="search-results" role="listbox" hidden></div>
+  </div>
+  <nav class="masthead__links" aria-label="Outils">
+    <a href="../glossaire.html">Glossaire</a>
+    <a href="../../index.html#application">Application</a>
+    <button class="theme-toggle" type="button" aria-label="Basculer le thème clair / sombre"><span class="theme-toggle__l">Clair</span><span class="theme-toggle__d">Sombre</span></button>
+  </nav>
+  <button class="masthead__menu btn btn--ghost" type="button" aria-expanded="false" aria-controls="spaces-nav">Espaces</button>
+</header>
+<div class="layout">
+  <nav class="spaces-nav" id="spaces-nav" aria-label="Espaces du portail"><ol><li><a href="../01-commencer/index.html"><span class="num">01</span> Commencer ici</a></li>
+<li><a href="../02-carte/index.html"><span class="num">02</span> La grande carte du système</a></li>
+<li><a href="../03-entreprises/index.html"><span class="num">03</span> Comprendre les entreprises</a></li>
+<li><a href="../04-data-engineering/index.html"><span class="num">04</span> Data engineering</a></li>
+<li><a href="../05-data-analysis/index.html"><span class="num">05</span> Data analysis et data science</a></li>
+<li><a href="../06-architecture/index.html"><span class="num">06</span> Architecture et ingénierie logicielle</a></li>
+<li><a href="../07-systemique/index.html"><span class="num">07</span> Pensée systémique</a></li>
+<li><a href="../08-decisions/index.html"><span class="num">08</span> Journal des décisions</a></li>
+<li><a href="../09-musee-erreurs/index.html"><span class="num">09</span> Musée des erreurs</a></li>
+<li><a href="../10-laboratoire/index.html" aria-current="true"><span class="num">10</span> Laboratoire</a></li></ol></nav>
+  <main id="contenu" tabindex="-1">
+<article class="doc" data-minutes='{"directeur": 1, "apprenant": 1, "architecte": 1, "tout": 3}' data-levels-on="true">
+  <header class="doc__head">
+    <nav class="crumbs" aria-label="Fil d'Ariane"><a href="../index.html">Accueil</a> › <a href="index.html">10 · Laboratoire</a></nav>
+    <h1>Expérience 3 · Chacun son indicateur</h1>
+    <p class="doc__summary">On déplace trois personnes d&#x27;un site vers l&#x27;autre pour améliorer l&#x27;indicateur du premier. Que devient l&#x27;indicateur de l&#x27;entreprise ? Prédisez, puis comparez sur vingt saisons simulées.</p>
+    <div class="doc__meta"><span class="reading-time" aria-live="polite">Lecture : 1 min</span><span>Mis à jour le 1er janvier 2027</span><a class="tag" href="../tags.html#laboratoire">laboratoire</a> <a class="tag" href="../tags.html#optimisation-locale">optimisation locale</a> <a class="tag" href="../tags.html#optimum-global">optimum global</a> <a class="tag" href="../tags.html#indicateurs">indicateurs</a> </div>
+    <fieldset class="level-switch" data-levels="directeur apprenant architecte"><legend>Niveau de lecture</legend><label title="2 minutes : utilité, valeur, conséquences"><input type="radio" name="level" value="directeur"> Directeur</label><label title="exemples, analogies, schémas, exercices"><input type="radio" name="level" value="apprenant"> Apprenant</label><label title="mécanismes, décisions, limites, alternatives"><input type="radio" name="level" value="architecte"> Architecte</label><label><input type="radio" name="level" value="tout"> Tout</label></fieldset>
+  </header>
+  
+  <div class="doc__body prose-doc">
+<section data-level="directeur">
+<p class="lede">Quand chaque unité est pilotée sur son propre indicateur, les ressources vont à celle qui plaide le mieux sa cause, pas à celle où elles rapportent le plus. <strong>Le gain de l'une peut être bien plus petit que la perte de l'autre.</strong></p>
+<ul>
+<li><strong>Mesuré</strong> (volume + 15 %, vingt saisons) : trois préparateurs du soir passent du site B au site A. A gagne 1,1 point d'OTD ; B en perd 4,8 ; l'entreprise perd 1,2 point. Le transfert inverse coûte aussi 0,7 point : la répartition de départ était proche de l'équilibre.</li>
+<li><strong>Le risque est dans la queue :</strong> après le transfert, une saison sur dix voit l'OTD global tomber sous 68,5 %, contre 90,6 % avant.</li>
+<li><strong>À décider autrement :</strong> un arbitrage de ressources entre unités demande de connaître la pente de chacune (ce qu'une personne de plus ou de moins y change), pas seulement son niveau.</li>
+</ul>
+</section>
+
+<section data-level="apprenant">
+<div data-lab="optimisation-locale"></div>
+
+<figure class="diagram" data-lab-reveal>
+<svg viewBox="0 0 720 300" role="img" aria-labelledby="ol-dg-t">
+<title id="ol-dg-t">Schéma qualitatif : l'OTD d'un site en fonction de sa capacité suit une courbe qui monte vite puis s'aplatit. A, qui a de la marge, se déplace vers la droite sur la partie plate et gagne peu. B, qui perd de la capacité, descend sur la partie raide et perd beaucoup.</title>
+<defs><marker id="ol-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--accent)"/></marker></defs>
+<line class="dg-arrow" x1="60" y1="260" x2="680" y2="260"/><line class="dg-arrow" x1="60" y1="260" x2="60" y2="20"/>
+<text class="dg-label" x="680" y="285" text-anchor="end">capacité du site (par rapport à sa charge) →</text>
+<text class="dg-label" x="66" y="30">OTD du site</text>
+<path d="M80,250 C180,240 240,90 330,70 S560,52 670,50" style="fill:none;stroke:var(--fg-2);stroke-width:2"/>
+<circle cx="470" cy="58" r="6" style="fill:var(--series-1)"/><circle cx="560" cy="53" r="6" style="fill:var(--series-1);opacity:.45"/>
+<path d="M478,52 Q515,40 550,48" style="fill:none;stroke:var(--accent);stroke-width:2" marker-end="url(#ol-ah)"/>
+<text class="dg-text" x="470" y="90" text-anchor="middle">A : + 3</text><text class="dg-sub" x="515" y="112" text-anchor="middle">gain faible (zone plate)</text>
+<circle cx="300" cy="78" r="6" style="fill:var(--bad)"/><circle cx="235" cy="150" r="6" style="fill:var(--bad);opacity:.45"/>
+<path d="M294,86 Q260,110 240,140" style="fill:none;stroke:var(--accent);stroke-width:2" marker-end="url(#ol-ah)"/>
+<text class="dg-text" x="320" y="160">B : − 3</text><text class="dg-sub" x="320" y="180">perte forte (zone raide)</text>
+</svg>
+<figcaption><b>Schéma qualitatif, pas une mesure.</b> La courbe résume ce que montrent les expériences 1 et 3 : près de la saturation, chaque personne compte beaucoup ; avec de la marge, peu. Déplacer une ressource de la zone raide vers la zone plate fait perdre plus qu'on ne gagne. Le vrai graphique du moteur est dans l'expérience « Dix pour cent de trop ».</figcaption>
+</figure>
+
+<div class="callout-retenir" data-lab-reveal>
+<p>L'optimum de chaque partie n'est pas l'optimum du tout. Un indicateur local est utile pour voir ; il devient dangereux quand il sert seul à arbitrer entre des parties qui partagent une ressource.</p>
+</div>
+
+<div class="callout-hypothese" data-lab-reveal>
+<p>L'asymétrie mesurée a deux causes mêlées : la non-linéarité, et le fait que trois personnes représentent 37,5 % de l'équipe du soir de B mais 25 % de celle de A. Une expérience qui séparerait les deux effets (transferts proportionnels à la taille des équipes) reste à faire.</p>
+</div>
+
+<p>À lire : <a href="../07-systemique/local-global-et-leviers.html">Optimisation locale, indicateurs et points de levier</a>.</p>
+</section>
+
+<section data-level="architecte">
+<h2 id="protocole">Protocole</h2>
+<table>
+<thead><tr><th>Élément</th><th>Valeur</th></tr></thead>
+<tbody>
+<tr><td>Référence</td><td><code>volume_multiplier</code> = 1,15 ; soir A = 12, soir B = 8</td></tr>
+<tr><td>Variantes</td><td>A 15 / B 5 ; A 9 / B 11 (<code>headcount.WH-A.SOIR</code>, <code>headcount.WH-B.SOIR</code>)</td></tr>
+<tr><td>Graines</td><td>101 à 120</td></tr>
+<tr><td>Reproduire</td><td><code>uv run python tools/lab_precompute.py optimisation-locale</code></td></tr>
+</tbody>
+</table>
+<h2 id="un-transfert-simule-avec-deux-leviers">Un transfert simulé avec deux leviers</h2>
+<p>Le moteur n'a pas de levier « transfert » : on modifie les deux effectifs en même temps. Les effectifs restent sous l'effectif maximal de chaque site (20 à A, 14 à B), si bien que les tirages d'absence ne sont pas décalés et que la comparaison est appariée. L'OTD global est calculé par le moteur sur toutes les commandes (il pondère donc les sites par leur volume ; A en traite davantage).</p>
+<h2 id="limites-de-l-analogie">Limites de l'analogie</h2>
+<ul>
+<li>Pas de coût de transfert, pas de perte de productivité liée au changement de site.</li>
+<li>Les sites ne se secourent pas : en réalité, une partie des commandes de B pourrait être préparée à A.</li>
+<li>L'optimum dépend du volume : à charge habituelle, ces transferts auraient peu d'effet.</li>
+</ul>
+</section>
+
+<script src="../assets/lab-data/optimisation-locale.js"></script>
+<script src="../assets/widgets/sim-experience.js"></script>
+  </div>
+  <p class="level-missing" hidden></p>
+  <section class="related"><h2 class="related__title">Pages liées</h2><ul><li><a href="../07-systemique/local-global-et-leviers.html"><span class="related__space">07 · Pensée systémique</span><span class="related__name">Optimisation locale, indicateurs et points de levier</span><span class="related__sum">Pourquoi la somme des optimums locaux n&#x27;est pas l&#x27;optimum global, pourquoi un indicateur devenu objectif se dégrade (Goodhart), et comment chercher un vrai point de levier avec la hiérarchie de Donella Meadows.</span></a></li><li><a href="../10-laboratoire/indicateur-utilisation.html"><span class="related__space">10 · Laboratoire</span><span class="related__name">Expérience 4 · L&#x27;objectif d&#x27;utilisation</span><span class="related__sum">La direction fixe un objectif d&#x27;utilisation des équipes à 90 %. Qu&#x27;arrive-t-il aux salaires, et au service, semaine après semaine ? Prédisez, puis comparez sur vingt saisons simulées.</span></a></li><li><a href="../10-laboratoire/accueil-du-laboratoire.html"><span class="related__space">10 · Laboratoire</span><span class="related__name">Le laboratoire : prédire, puis simuler</span><span class="related__sum">Six expériences courtes sur un entrepôt simulé pour éprouver les grandes intuitions de la pensée systémique : saturation, goulots, optimisation locale, indicateurs, délais, points de levier. On prédit d&#x27;abord, on regarde ensuite.</span></a></li><li><a href="../10-laboratoire/saturation.html"><span class="related__space">10 · Laboratoire</span><span class="related__name">Expérience 1 · Dix pour cent de trop</span><span class="related__sum">On ajoute 10 %, 20 %, puis 30 % de commandes à un entrepôt. Son service va-t-il se dégrader en proportion ? Prédisez, puis comparez sur vingt saisons simulées.</span></a></li></ul></section>
+  <nav class="prevnext" aria-label="Pages voisines"><a class="prev" href="goulot-qui-se-deplace.html"><span>Précédent</span>Expérience 2 · Le goulot qui se déplace</a><a class="next" href="indicateur-utilisation.html"><span>Suivant</span>Expérience 4 · L&#x27;objectif d&#x27;utilisation</a></nav>
+</article></main>
+  <aside class="layout__aside"><nav class="toc" aria-label="Sur cette page"><div class="toc__title">Sur cette page</div><ol><li class="toc-h2" data-level="architecte"><a href="#protocole">Protocole</a></li><li class="toc-h2" data-level="architecte"><a href="#un-transfert-simule-avec-deux-leviers">Un transfert simulé avec deux leviers</a></li><li class="toc-h2" data-level="architecte"><a href="#limites-de-l-analogie">Limites de l&#x27;analogie</a></li></ol></nav></aside>
+</div>
+<footer class="colophon"><p>Data Arena · portail local, hors ligne · construit le 1er janvier 2027 · données entièrement fictives</p></footer>
+<script src="../assets/glossary-data.js"></script>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/portal.js"></script>
+
+</body>
+</html>

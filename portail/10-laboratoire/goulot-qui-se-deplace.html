@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Expérience 2 · Le goulot qui se déplace · Data Arena</title>
+<meta name="description" content="Une équipe bloque : on la renforce. De combien le résultat global s&#x27;améliore-t-il, et où se loge ensuite le retard ? Prédisez, puis comparez sur vingt saisons simulées.">
+<meta name="color-scheme" content="light dark">
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem("da.theme") || "auto";
+      var dark = t === "dark" || (t === "auto" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+      document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+      document.documentElement.setAttribute("data-level", localStorage.getItem("da.level") || "apprenant");
+    } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+  })();
+</script>
+<link rel="stylesheet" href="../assets/shared/tokens.css">
+<link rel="stylesheet" href="../assets/shared/base.css">
+<link rel="stylesheet" href="../assets/shared/components.css">
+<link rel="stylesheet" href="../assets/portal.css">
+</head>
+<body class="page-doc" data-root="../">
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<header class="masthead">
+  <a class="masthead__brand" href="../index.html"><span class="brand__mark" aria-hidden="true"></span>Data Arena <span class="masthead__sub">portail</span></a>
+  <div class="masthead__search" role="search">
+    <label class="visually-hidden" for="q">Rechercher dans le portail</label>
+    <input id="q" class="input" type="search" placeholder="Rechercher…  ( / )" autocomplete="off" aria-controls="search-results" aria-expanded="false">
+    <div id="search-results" class="search-results" role="listbox" hidden></div>
+  </div>
+  <nav class="masthead__links" aria-label="Outils">
+    <a href="../glossaire.html">Glossaire</a>
+    <a href="../../index.html#application">Application</a>
+    <button class="theme-toggle" type="button" aria-label="Basculer le thème clair / sombre"><span class="theme-toggle__l">Clair</span><span class="theme-toggle__d">Sombre</span></button>
+  </nav>
+  <button class="masthead__menu btn btn--ghost" type="button" aria-expanded="false" aria-controls="spaces-nav">Espaces</button>
+</header>
+<div class="layout">
+  <nav class="spaces-nav" id="spaces-nav" aria-label="Espaces du portail"><ol><li><a href="../01-commencer/index.html"><span class="num">01</span> Commencer ici</a></li>
+<li><a href="../02-carte/index.html"><span class="num">02</span> La grande carte du système</a></li>
+<li><a href="../03-entreprises/index.html"><span class="num">03</span> Comprendre les entreprises</a></li>
+<li><a href="../04-data-engineering/index.html"><span class="num">04</span> Data engineering</a></li>
+<li><a href="../05-data-analysis/index.html"><span class="num">05</span> Data analysis et data science</a></li>
+<li><a href="../06-architecture/index.html"><span class="num">06</span> Architecture et ingénierie logicielle</a></li>
+<li><a href="../07-systemique/index.html"><span class="num">07</span> Pensée systémique</a></li>
+<li><a href="../08-decisions/index.html"><span class="num">08</span> Journal des décisions</a></li>
+<li><a href="../09-musee-erreurs/index.html"><span class="num">09</span> Musée des erreurs</a></li>
+<li><a href="../10-laboratoire/index.html" aria-current="true"><span class="num">10</span> Laboratoire</a></li></ol></nav>
+  <main id="contenu" tabindex="-1">
+<article class="doc" data-minutes='{"directeur": 1, "apprenant": 1, "architecte": 1, "tout": 3}' data-levels-on="true">
+  <header class="doc__head">
+    <nav class="crumbs" aria-label="Fil d'Ariane"><a href="../index.html">Accueil</a> › <a href="index.html">10 · Laboratoire</a></nav>
+    <h1>Expérience 2 · Le goulot qui se déplace</h1>
+    <p class="doc__summary">Une équipe bloque : on la renforce. De combien le résultat global s&#x27;améliore-t-il, et où se loge ensuite le retard ? Prédisez, puis comparez sur vingt saisons simulées.</p>
+    <div class="doc__meta"><span class="reading-time" aria-live="polite">Lecture : 1 min</span><span>Mis à jour le 1er janvier 2027</span><a class="tag" href="../tags.html#laboratoire">laboratoire</a> <a class="tag" href="../tags.html#goulot">goulot</a> <a class="tag" href="../tags.html#theorie-des-contraintes">théorie des contraintes</a> <a class="tag" href="../tags.html#capacite">capacité</a> </div>
+    <fieldset class="level-switch" data-levels="directeur apprenant architecte"><legend>Niveau de lecture</legend><label title="2 minutes : utilité, valeur, conséquences"><input type="radio" name="level" value="directeur"> Directeur</label><label title="exemples, analogies, schémas, exercices"><input type="radio" name="level" value="apprenant"> Apprenant</label><label title="mécanismes, décisions, limites, alternatives"><input type="radio" name="level" value="architecte"> Architecte</label><label><input type="radio" name="level" value="tout"> Tout</label></fieldset>
+  </header>
+  
+  <div class="doc__body prose-doc">
+<section data-level="directeur">
+<p class="lede">Ajouter des ressources là où ça bloque fonctionne, mais seulement jusqu'à ce qu'une autre contrainte prenne le relais. <strong>Le problème ne disparaît pas, il change d'adresse.</strong></p>
+<ul>
+<li><strong>Mesuré</strong> (saison à + 25 % de volume, vingt saisons) : renforcer de six personnes l'équipe du soir du site A fait passer ce site de 89,5 % à 92,4 % d'OTD ; le site B, inchangé, reste à 89,8 % et devient le site le plus en retard. Renforcer aussi B porte l'OTD global à 92,3 %.</li>
+<li><strong>Le gain principal est une assurance :</strong> sans renfort, une saison sur dix finit sous 66 % d'OTD global ; avec le renfort de A, sous 85 % seulement.</li>
+<li><strong>Le plafond est ailleurs :</strong> même avec très peu de commandes, l'OTD ne dépasse pas 93,6 % ; le reste se joue dans le transport.</li>
+</ul>
+<p>Question à poser avant tout investissement de capacité : <em>une fois ce blocage levé, quelle sera la contrainte suivante, et à quel niveau de résultat ?</em></p>
+</section>
+
+<section data-level="apprenant">
+<div data-lab="goulot-qui-se-deplace"></div>
+
+<figure class="diagram" data-lab-reveal>
+<svg viewBox="0 0 720 270" role="img" aria-labelledby="gl-dg-t">
+<title id="gl-dg-t">Trois situations. Au départ, la contrainte active est la préparation du soir à A. Après le renfort de A, c'est la préparation du soir à B. Après les deux renforts, c'est le transport.</title>
+<defs><marker id="gl-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--fg-2)"/></marker></defs>
+<g>
+<text class="dg-sub" x="10" y="48">départ</text>
+<rect class="dg-box dg-box--accent" x="150" y="22" width="150" height="40" rx="6"/><text class="dg-text" x="225" y="47" text-anchor="middle">Soir A</text>
+<rect class="dg-box" x="330" y="22" width="150" height="40" rx="6"/><text class="dg-text" x="405" y="47" text-anchor="middle">Soir B</text>
+<rect class="dg-box" x="540" y="22" width="150" height="40" rx="6"/><text class="dg-text" x="615" y="47" text-anchor="middle">Transport</text>
+<path class="dg-arrow" d="M480,42 L538,42" marker-end="url(#gl-ah)"/>
+</g>
+<g>
+<text class="dg-sub" x="10" y="138">renfort A</text>
+<rect class="dg-box" x="150" y="112" width="150" height="40" rx="6"/><text class="dg-text" x="225" y="137" text-anchor="middle">Soir A (+ 6)</text>
+<rect class="dg-box dg-box--accent" x="330" y="112" width="150" height="40" rx="6"/><text class="dg-text" x="405" y="137" text-anchor="middle">Soir B</text>
+<rect class="dg-box" x="540" y="112" width="150" height="40" rx="6"/><text class="dg-text" x="615" y="137" text-anchor="middle">Transport</text>
+<path class="dg-arrow" d="M480,132 L538,132" marker-end="url(#gl-ah)"/>
+</g>
+<g>
+<text class="dg-sub" x="10" y="228">renfort A et B</text>
+<rect class="dg-box" x="150" y="202" width="150" height="40" rx="6"/><text class="dg-text" x="225" y="227" text-anchor="middle">Soir A (+ 6)</text>
+<rect class="dg-box" x="330" y="202" width="150" height="40" rx="6"/><text class="dg-text" x="405" y="227" text-anchor="middle">Soir B (+ 4)</text>
+<rect class="dg-box dg-box--accent" x="540" y="202" width="150" height="40" rx="6"/><text class="dg-text" x="615" y="227" text-anchor="middle">Transport</text>
+<path class="dg-arrow" d="M480,222 L538,222" marker-end="url(#gl-ah)"/>
+</g>
+<path class="dg-arrow dg-arrow--accent" d="M225,64 Q300,92 398,110" marker-end="url(#gl-ah)"/>
+<path class="dg-arrow dg-arrow--accent" d="M405,154 Q520,182 606,200" marker-end="url(#gl-ah)"/>
+</svg>
+<figcaption><b>Où est la contrainte active ?</b> En bleu, l'étape qui fixe le résultat dans chaque situation. Les sites A et B fonctionnent en parallèle (chacun sert ses clients), le transport est en série après eux : les retards globaux sont la somme des retards nés à chaque endroit, et le plus gros terme change à chaque renfort.</figcaption>
+</figure>
+
+<div class="callout-retenir" data-lab-reveal>
+<p>Avant d'ajouter de la capacité, estimez le <strong>gain maximal</strong> : l'écart entre la situation actuelle et ce que vaudrait le résultat si cette étape n'était plus du tout une contrainte. Ici, tout renfort de préparation est plafonné par le transport, à environ 93,6 % d'OTD.</p>
+</div>
+
+<div class="callout-exercice" data-lab-reveal>
+<p>Dans l'onglet « Renfort du soir à A », choisissez l'indicateur « Utilisation de l'équipe du matin, site A ». Elle baisse alors que l'équipe du matin n'a pas été touchée. Expliquez pourquoi en une phrase, avant de lire la réponse dans la section 5.</p>
+</div>
+
+<p>À lire ensuite : <a href="optimisation-locale.html">Chacun son indicateur</a>, où l'on déplace des ressources au lieu d'en ajouter ; et la page <a href="../07-systemique/goulots-et-saturation.html">Goulots, loi de Little et saturation</a>.</p>
+</section>
+
+<section data-level="architecte">
+<h2 id="protocole">Protocole</h2>
+<table>
+<thead><tr><th>Élément</th><th>Valeur</th></tr></thead>
+<tbody>
+<tr><td>Référence</td><td><code>volume_multiplier</code> = 1,25</td></tr>
+<tr><td>Variantes</td><td><code>headcount.WH-A.SOIR</code> = 18 ; puis avec <code>headcount.WH-B.SOIR</code> = 12 ; repère <code>volume_multiplier</code> = 0,6</td></tr>
+<tr><td>Graines</td><td>101 à 120, identiques pour toutes les variantes</td></tr>
+<tr><td>Reproduire</td><td><code>uv run python tools/lab_precompute.py goulot-qui-se-deplace</code></td></tr>
+</tbody>
+</table>
+<h2 id="pourquoi-le-site-b-ne-bouge-pas-du-tout">Pourquoi le site B ne bouge pas du tout</h2>
+<p>Dans le moteur, chaque site a sa propre file de préparation et ses propres clients ; les commandes ne basculent pas d'un site à l'autre. Les tirages d'absence sont rangés par poste dans un tableau commun, à des positions qui dépendent de l'effectif <em>maximal</em> de chaque site : tant que l'équipe la plus nombreuse de A reste celle du matin (20 personnes), renforcer le soir de A jusqu'à 20 ne décale pas les tirages de B. C'est ce qui permet une comparaison parfaitement appariée : l'OTD de B est identique au centième près d'une variante à l'autre. Au-delà, la comparaison resterait juste en moyenne mais ne serait plus appariée tirage par tirage (voir « Ce qui manque au moteur » sur la page d'accueil du laboratoire).</p>
+<h2 id="pourquoi-l-utilisation-du-matin-baisse">Pourquoi l'utilisation du matin baisse</h2>
+<p>L'en-cours non préparé le soir attend le lendemain matin. Avec six personnes de plus le soir, l'en-cours de A à minuit passe de 631 à 218 lignes (médianes) : le matin démarre avec moins de reliquat, donc sert moins de lignes pour la même capacité. Une ressource ajoutée au goulot soulage ce qui vient après lui dans le temps.</p>
+<h2 id="ce-que-le-plafond-veut-dire">Ce que le plafond veut dire</h2>
+<p>Le repère « volume × 0,6 » donne l'OTD quand la préparation n'est plus une contrainte (utilisation du matin de A vers 55 %). Les retards restants viennent du transit (délai lognormal avec queue, exceptions, tentatives manquées) et des commandes passées juste avant un enlèvement. Le transport du modèle n'a pas de capacité finie : ce plafond est un effet de variabilité, pas de saturation.</p>
+</section>
+
+<script src="../assets/lab-data/goulot-qui-se-deplace.js"></script>
+<script src="../assets/widgets/sim-experience.js"></script>
+  </div>
+  <p class="level-missing" hidden></p>
+  <section class="related"><h2 class="related__title">Pages liées</h2><ul><li><a href="../10-laboratoire/accueil-du-laboratoire.html"><span class="related__space">10 · Laboratoire</span><span class="related__name">Le laboratoire : prédire, puis simuler</span><span class="related__sum">Six expériences courtes sur un entrepôt simulé pour éprouver les grandes intuitions de la pensée systémique : saturation, goulots, optimisation locale, indicateurs, délais, points de levier. On prédit d&#x27;abord, on regarde ensuite.</span></a></li><li><a href="../10-laboratoire/saturation.html"><span class="related__space">10 · Laboratoire</span><span class="related__name">Expérience 1 · Dix pour cent de trop</span><span class="related__sum">On ajoute 10 %, 20 %, puis 30 % de commandes à un entrepôt. Son service va-t-il se dégrader en proportion ? Prédisez, puis comparez sur vingt saisons simulées.</span></a></li><li><a href="../07-systemique/goulots-et-saturation.html"><span class="related__space">07 · Pensée systémique</span><span class="related__name">Goulots, loi de Little et saturation</span><span class="related__sum">Pourquoi le débit d&#x27;un système est fixé par son étape la plus contrainte, pourquoi l&#x27;attente explose quand l&#x27;utilisation approche 100 %, et comment la loi de Little relie ce qu&#x27;on voit (l&#x27;en-cours) à ce que subit le client (le délai).</span></a></li><li><a href="../10-laboratoire/optimisation-locale.html"><span class="related__space">10 · Laboratoire</span><span class="related__name">Expérience 3 · Chacun son indicateur</span><span class="related__sum">On déplace trois personnes d&#x27;un site vers l&#x27;autre pour améliorer l&#x27;indicateur du premier. Que devient l&#x27;indicateur de l&#x27;entreprise ? Prédisez, puis comparez sur vingt saisons simulées.</span></a></li></ul></section>
+  <nav class="prevnext" aria-label="Pages voisines"><a class="prev" href="saturation.html"><span>Précédent</span>Expérience 1 · Dix pour cent de trop</a><a class="next" href="optimisation-locale.html"><span>Suivant</span>Expérience 3 · Chacun son indicateur</a></nav>
+</article></main>
+  <aside class="layout__aside"><nav class="toc" aria-label="Sur cette page"><div class="toc__title">Sur cette page</div><ol><li class="toc-h2" data-level="architecte"><a href="#protocole">Protocole</a></li><li class="toc-h2" data-level="architecte"><a href="#pourquoi-le-site-b-ne-bouge-pas-du-tout">Pourquoi le site B ne bouge pas du tout</a></li><li class="toc-h2" data-level="architecte"><a href="#pourquoi-l-utilisation-du-matin-baisse">Pourquoi l&#x27;utilisation du matin baisse</a></li><li class="toc-h2" data-level="architecte"><a href="#ce-que-le-plafond-veut-dire">Ce que le plafond veut dire</a></li></ol></nav></aside>
+</div>
+<footer class="colophon"><p>Data Arena · portail local, hors ligne · construit le 1er janvier 2027 · données entièrement fictives</p></footer>
+<script src="../assets/glossary-data.js"></script>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/portal.js"></script>
+
+</body>
+</html>

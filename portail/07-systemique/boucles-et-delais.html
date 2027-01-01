@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boucles de rétroaction et délais · Data Arena</title>
+<meta name="description" content="Les deux seules boucles possibles, renforcement et équilibrage ; comment lire un diagramme causal et ses polarités ; pourquoi un délai transforme une bonne décision en problème, et pourquoi on juge souvent trop tôt.">
+<meta name="color-scheme" content="light dark">
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem("da.theme") || "auto";
+      var dark = t === "dark" || (t === "auto" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+      document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+      document.documentElement.setAttribute("data-level", localStorage.getItem("da.level") || "apprenant");
+    } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+  })();
+</script>
+<link rel="stylesheet" href="../assets/shared/tokens.css">
+<link rel="stylesheet" href="../assets/shared/base.css">
+<link rel="stylesheet" href="../assets/shared/components.css">
+<link rel="stylesheet" href="../assets/portal.css">
+</head>
+<body class="page-doc" data-root="../">
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<header class="masthead">
+  <a class="masthead__brand" href="../index.html"><span class="brand__mark" aria-hidden="true"></span>Data Arena <span class="masthead__sub">portail</span></a>
+  <div class="masthead__search" role="search">
+    <label class="visually-hidden" for="q">Rechercher dans le portail</label>
+    <input id="q" class="input" type="search" placeholder="Rechercher…  ( / )" autocomplete="off" aria-controls="search-results" aria-expanded="false">
+    <div id="search-results" class="search-results" role="listbox" hidden></div>
+  </div>
+  <nav class="masthead__links" aria-label="Outils">
+    <a href="../glossaire.html">Glossaire</a>
+    <a href="../../index.html#application">Application</a>
+    <button class="theme-toggle" type="button" aria-label="Basculer le thème clair / sombre"><span class="theme-toggle__l">Clair</span><span class="theme-toggle__d">Sombre</span></button>
+  </nav>
+  <button class="masthead__menu btn btn--ghost" type="button" aria-expanded="false" aria-controls="spaces-nav">Espaces</button>
+</header>
+<div class="layout">
+  <nav class="spaces-nav" id="spaces-nav" aria-label="Espaces du portail"><ol><li><a href="../01-commencer/index.html"><span class="num">01</span> Commencer ici</a></li>
+<li><a href="../02-carte/index.html"><span class="num">02</span> La grande carte du système</a></li>
+<li><a href="../03-entreprises/index.html"><span class="num">03</span> Comprendre les entreprises</a></li>
+<li><a href="../04-data-engineering/index.html"><span class="num">04</span> Data engineering</a></li>
+<li><a href="../05-data-analysis/index.html"><span class="num">05</span> Data analysis et data science</a></li>
+<li><a href="../06-architecture/index.html"><span class="num">06</span> Architecture et ingénierie logicielle</a></li>
+<li><a href="../07-systemique/index.html" aria-current="true"><span class="num">07</span> Pensée systémique</a></li>
+<li><a href="../08-decisions/index.html"><span class="num">08</span> Journal des décisions</a></li>
+<li><a href="../09-musee-erreurs/index.html"><span class="num">09</span> Musée des erreurs</a></li>
+<li><a href="../10-laboratoire/index.html"><span class="num">10</span> Laboratoire</a></li></ol></nav>
+  <main id="contenu" tabindex="-1">
+<article class="doc" data-minutes='{"directeur": 1, "apprenant": 3, "architecte": 1, "tout": 5}' data-levels-on="true">
+  <header class="doc__head">
+    <nav class="crumbs" aria-label="Fil d'Ariane"><a href="../index.html">Accueil</a> › <a href="index.html">07 · Pensée systémique</a></nav>
+    <h1>Boucles de rétroaction et délais</h1>
+    <p class="doc__summary">Les deux seules boucles possibles, renforcement et équilibrage ; comment lire un diagramme causal et ses polarités ; pourquoi un délai transforme une bonne décision en problème, et pourquoi on juge souvent trop tôt.</p>
+    <div class="doc__meta"><span class="reading-time" aria-live="polite">Lecture : 3 min</span><span>Mis à jour le 1er janvier 2027</span><a class="tag" href="../tags.html#pensee-systemique">pensée systémique</a> <a class="tag" href="../tags.html#boucles-de-retroaction">boucles de rétroaction</a> <a class="tag" href="../tags.html#diagramme-causal">diagramme causal</a> <a class="tag" href="../tags.html#delais">délais</a> <a class="tag" href="../tags.html#dynamique">dynamique</a> </div>
+    <fieldset class="level-switch" data-levels="directeur apprenant architecte"><legend>Niveau de lecture</legend><label title="2 minutes : utilité, valeur, conséquences"><input type="radio" name="level" value="directeur"> Directeur</label><label title="exemples, analogies, schémas, exercices"><input type="radio" name="level" value="apprenant"> Apprenant</label><label title="mécanismes, décisions, limites, alternatives"><input type="radio" name="level" value="architecte"> Architecte</label><label><input type="radio" name="level" value="tout"> Tout</label></fieldset>
+  </header>
+  
+  <div class="doc__body prose-doc">
+<section data-level="directeur">
+<p class="lede">Dans un système, les effets reviennent vers leurs causes. Une <strong>boucle de renforcement</strong> amplifie ce qui se passe (croissance ou effondrement) ; une <strong>boucle d'équilibrage</strong> ramène vers un objectif. Presque tous les comportements surprenants viennent de boucles qu'on n'avait pas vues, ou de <strong>délais</strong> qu'on avait sous-estimés.</p>
+<ul>
+<li><strong>Pour décider :</strong> pour chaque mesure corrective, demander quelle boucle elle active, et laquelle elle risque d'activer sans le vouloir.</li>
+<li><strong>Pour évaluer :</strong> fixer la date du bilan après le délai de réaction du système, pas au premier point de mesure. Une correction trop rapide face à un délai fait osciller.</li>
+<li><strong>Exemple mesuré :</strong> dans le laboratoire, des heures supplémentaires résorbent l'en-cours dès le premier mois ; trois mois plus tard, l'absentéisme a quadruplé et le gain a disparu.</li>
+</ul>
+</section>
+
+<section data-level="apprenant">
+<div class="callout-exercice">
+<p><strong>Avant de lire.</strong> Dans une douche où l'eau met dix secondes à arriver du mitigeur au pommeau, pourquoi finit-on souvent par se brûler puis se geler, alors qu'on cherche seulement une eau tiède ?</p>
+</div>
+
+<h2 id="lire-un-diagramme-causal">Lire un diagramme causal</h2>
+<p>Un <a class="term" data-term="diagramme causal">diagramme causal</a> relie des variables par des flèches. Chaque flèche porte une <a class="term" data-term="polarité">polarité</a> :</p>
+<ul>
+<li><strong>+</strong> : quand la cause augmente, l'effet devient plus grand qu'il ne l'aurait été sans ce changement ; quand elle diminue, plus petit. <em>Heures supplémentaires → (+) fatigue.</em></li>
+<li><strong>−</strong> : quand la cause augmente, l'effet devient plus petit qu'il ne l'aurait été ; et inversement. <em>Absences → (−) personnes présentes.</em></li>
+</ul>
+<p>Une boucle est un chemin qui revient à son point de départ. Sa nature se lit en comptant les « − » : un nombre <strong>pair</strong> (zéro compris) donne une boucle de renforcement (R), un nombre <strong>impair</strong> une boucle d'équilibrage (B). Deux « − » s'annulent, comme en arithmétique.</p>
+
+<figure class="diagram">
+<svg viewBox="0 0 720 300" role="img" aria-labelledby="bd-dg-t">
+<title id="bd-dg-t">Deux boucles autour de l'en-cours. Boucle d'équilibrage : en-cours, heures supplémentaires (+), en-cours (−). Boucle de renforcement : heures supplémentaires, fatigue (+), absences (+, délai), présents (−), en-cours (−).</title>
+<defs><marker id="bd-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--fg-2)"/></marker></defs>
+<rect class="dg-box dg-box--accent" x="40" y="120" width="150" height="44" rx="6"/><text class="dg-text" x="115" y="147" text-anchor="middle">En-cours</text>
+<rect class="dg-box" x="300" y="30" width="170" height="44" rx="6"/><text class="dg-text" x="385" y="57" text-anchor="middle">Heures sup.</text>
+<rect class="dg-box" x="540" y="120" width="150" height="44" rx="6"/><text class="dg-text" x="615" y="147" text-anchor="middle">Fatigue</text>
+<rect class="dg-box" x="470" y="236" width="150" height="44" rx="6"/><text class="dg-text" x="545" y="263" text-anchor="middle">Absences</text>
+<rect class="dg-box" x="200" y="236" width="150" height="44" rx="6"/><text class="dg-text" x="275" y="263" text-anchor="middle">Présents</text>
+<path class="dg-arrow" d="M150,120 Q200,60 298,52" marker-end="url(#bd-ah)"/><text class="dg-label" x="205" y="70" style="font-size:18px;font-weight:700;fill:var(--fg)">+</text>
+<path class="dg-arrow" d="M330,76 Q260,130 192,140" marker-end="url(#bd-ah)"/><text class="dg-label" x="255" y="130" style="font-size:18px;font-weight:700;fill:var(--fg)">−</text>
+<text class="dg-text" x="225" y="105" style="fill:var(--accent)">B</text>
+<path class="dg-arrow" d="M470,60 Q580,70 605,118" marker-end="url(#bd-ah)"/><text class="dg-label" x="585" y="90" style="font-size:18px;font-weight:700;fill:var(--fg)">+</text>
+<path class="dg-arrow dg-arrow--accent" d="M610,164 Q605,220 590,234" marker-end="url(#bd-ah)"/><text class="dg-label" x="612" y="205" style="font-size:18px;font-weight:700;fill:var(--fg)">+</text>
+<line x1="592" y1="190" x2="612" y2="196" style="stroke:var(--accent);stroke-width:2"/><line x1="590" y1="197" x2="610" y2="203" style="stroke:var(--accent);stroke-width:2"/>
+<path class="dg-arrow" d="M470,258 L352,258" marker-end="url(#bd-ah)"/><text class="dg-label" x="410" y="250" style="font-size:18px;font-weight:700;fill:var(--fg)">−</text>
+<path class="dg-arrow" d="M210,240 Q150,210 125,166" marker-end="url(#bd-ah)"/><text class="dg-label" x="150" y="210" style="font-size:18px;font-weight:700;fill:var(--fg)">−</text>
+<text class="dg-text" x="430" y="170" style="fill:var(--accent)">R</text>
+</svg>
+<figcaption><b>Deux boucles partagent un même nœud.</b> B (un seul « − ») : plus d'en-cours appelle plus d'heures supplémentaires, qui réduisent l'en-cours. R (deux « − ») : les heures supplémentaires fatiguent, la fatigue produit des absences après un délai (double trait), moins de présents font monter l'en-cours, qui appelle encore des heures supplémentaires.</figcaption>
+</figure>
+
+<details class="answer"><summary>Réponse à la question de la douche (notez d'abord la vôtre)</summary>
+<p>Le réglage du mitigeur forme une boucle d'équilibrage (eau trop froide → on tourne vers le chaud → l'eau se réchauffe). Mais l'effet arrive dix secondes plus tard. Pendant ce délai, l'eau reste froide, alors on tourne encore ; quand la chaleur arrive, on a trop tourné. <strong>Une boucle d'équilibrage avec un délai, pilotée comme s'il n'y en avait pas, oscille.</strong> La correction est simple et contre-intuitive : agir moins fort, et attendre.</p></details>
+
+<h2 id="les-delais-dans-une-entreprise-logistique">Les délais dans une entreprise logistique</h2>
+<ul>
+<li><strong>Délai matériel</strong> : un renfort recruté aujourd'hui est opérationnel dans plusieurs semaines ; une commande fournisseur arrive après son délai d'approvisionnement.</li>
+<li><strong>Délai de perception</strong> : un indicateur mensuel montre en avril ce qui s'est passé en mars ; un taux calculé sur des commandes livrées ignore celles qui ne le sont pas encore.</li>
+<li><strong>Délai de réaction</strong> : la fatigue s'accumule pendant des semaines avant de se voir en absences.</li>
+</ul>
+<p>Chez Orvane comme dans l'entrepôt école, une direction qui lit des indicateurs mensuels pilote avec au moins un mois de retard : une décision corrective prise sur le chiffre d'un mois agit sur une situation qui a déjà changé.</p>
+
+<div class="callout-exercice">
+<p>Déterminez la nature de cette boucle : retards de livraison → (+) réclamations → (+) pression sur l'entrepôt → (+) précipitation → (+) erreurs de préparation → (+) retours et réexpéditions → (+) charge de travail → (+) retards de livraison.</p>
+<details><summary>Réponse</summary><p>Aucun « − » : c'est une boucle de renforcement. Les retards produisent des retards. Elle n'est pas démontrée dans le moteur actuel (les erreurs de préparation n'y dépendent pas de la pression) : c'est une <strong>hypothèse</strong> plausible, à traiter comme telle.</p></details>
+</div>
+
+<div class="callout-retenir">
+<p>Quand un problème revient malgré les corrections, cherchez la boucle qui le régénère. Quand une correction oscille, cherchez le délai. Quand une bonne décision tourne mal après quelques semaines, cherchez la boucle de renforcement qu'elle a réveillée.</p>
+</div>
+
+<p>Dans le laboratoire : <a href="../10-laboratoire/heures-sup-et-fatigue.html">Les heures supplémentaires, sur six mois</a> (deux boucles en compétition) et <a href="../10-laboratoire/indicateur-utilisation.html">L'objectif d'utilisation</a> (une boucle déclenchée par un objectif).</p>
+</section>
+
+<section data-level="architecte">
+<h2 id="dominance-des-boucles">Dominance des boucles</h2>
+<p>Un système contient toujours plusieurs boucles ; son comportement dépend de celle qui domine, et la dominance change selon l'état. Dans le moteur, la boucle de fatigue a un seuil : l'absentéisme ne réagit que si la fatigue dépasse 0,1, et son effet est plafonné à 15 points. À faible charge, elle est inactive et la boucle d'équilibrage des heures supplémentaires domine ; près de la saturation, c'est l'inverse. Ce changement de dominance explique pourquoi une politique qui marche en saison normale échoue en saison haute.</p>
+
+<h2 id="delais-forme-et-ordre">Délais : forme et ordre</h2>
+<ul>
+<li><strong>Délai pur</strong> (décalage) : l'effet reproduit la cause, plus tard. Le moteur en utilise un : l'absentéisme lit la fatigue d'il y a 18 jours.</li>
+<li><strong>Délai de premier ordre</strong> (lissage exponentiel) : l'effet suit la cause progressivement, avec un temps moyen τ. La fatigue du moteur (τ = 12 jours) en est un ; 63 % de l'ajustement est fait au bout de τ.</li>
+<li><strong>Délais d'ordre supérieur</strong> : chaînes de stocks (commandes en transit à plusieurs étapes). Plus l'ordre est élevé, plus la réponse ressemble à un décalage pur.</li>
+</ul>
+<p>Le délai total perçu combine ces éléments : dans le laboratoire, l'absentéisme commence à monter cinq à six semaines après la décision, bien plus que les 18 jours du seul décalage, parce que la fatigue doit d'abord dépasser son seuil.</p>
+
+<h2 id="causalite-et-hypotheses">Causalité et hypothèses</h2>
+<p>Un diagramme causal est une hypothèse sur la structure, pas une preuve. Dans Data Arena, la vérité du moteur est connue parce que le moteur est écrit ; dans une entreprise réelle, chaque flèche doit être étayée (données, expérience, mécanisme métier), et celles qui ne le sont pas doivent être signalées comme hypothèses. Référence de fond : Sterman, <em>Business Dynamics</em> (2000), et pour l'erreur systématique face aux délais, Sterman (1989), <em>Modeling managerial behavior: misperceptions of feedback in a dynamic decision making experiment</em>, Management Science 35(3).</p>
+</section>
+  </div>
+  <p class="level-missing" hidden></p>
+  <section class="related"><h2 class="related__title">Pages liées</h2><ul><li><a href="../07-systemique/stocks-et-flux.html"><span class="related__space">07 · Pensée systémique</span><span class="related__name">Stocks, flux et inertie</span><span class="related__sum">Pourquoi un système ne réagit jamais tout de suite : ce qui s&#x27;accumule (en-cours, stock, fatigue) ne change que par ses flux. Lire un système par ses stocks, et ne pas les confondre avec des flux dans les données.</span></a></li><li><a href="../03-entreprises/comment-fonctionne-une-entreprise-logistique.html"><span class="related__space">03 · Comprendre les entreprises</span><span class="related__name">Comment fonctionne une entreprise logistique</span><span class="related__sum">Trois flux (matière, information, argent), des départements aux objectifs qui divergent, et des arbitrages économiques permanents. Avec Orvane Logistique comme fil rouge.</span></a></li><li><a href="../02-carte/carte-du-produit.html"><span class="related__space">02 · La grande carte du système</span><span class="related__name">La grande carte du produit</span><span class="related__sum">Data Arena vu comme un système : ses composants, ce qui circule entre eux, où se trouvent les stocks, et ce qui se passerait si l&#x27;on modifiait chacun d&#x27;eux.</span></a></li><li><a href="../10-laboratoire/accueil-du-laboratoire.html"><span class="related__space">10 · Laboratoire</span><span class="related__name">Le laboratoire : prédire, puis simuler</span><span class="related__sum">Six expériences courtes sur un entrepôt simulé pour éprouver les grandes intuitions de la pensée systémique : saturation, goulots, optimisation locale, indicateurs, délais, points de levier. On prédit d&#x27;abord, on regarde ensuite.</span></a></li></ul></section>
+  <nav class="prevnext" aria-label="Pages voisines"><a class="prev" href="stocks-et-flux.html"><span>Précédent</span>Stocks, flux et inertie</a><a class="next" href="goulots-et-saturation.html"><span>Suivant</span>Goulots, loi de Little et saturation</a></nav>
+</article></main>
+  <aside class="layout__aside"><nav class="toc" aria-label="Sur cette page"><div class="toc__title">Sur cette page</div><ol><li class="toc-h2" data-level="apprenant"><a href="#lire-un-diagramme-causal">Lire un diagramme causal</a></li><li class="toc-h2" data-level="apprenant"><a href="#les-delais-dans-une-entreprise-logistique">Les délais dans une entreprise logistique</a></li><li class="toc-h2" data-level="apprenant"><a href="#dominance-des-boucles">Dominance des boucles</a></li><li class="toc-h2" data-level="architecte"><a href="#delais-forme-et-ordre">Délais : forme et ordre</a></li><li class="toc-h2" data-level="architecte"><a href="#causalite-et-hypotheses">Causalité et hypothèses</a></li></ol></nav></aside>
+</div>
+<footer class="colophon"><p>Data Arena · portail local, hors ligne · construit le 1er janvier 2027 · données entièrement fictives</p></footer>
+<script src="../assets/glossary-data.js"></script>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/portal.js"></script>
+
+</body>
+</html>

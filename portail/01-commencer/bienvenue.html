@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bienvenue dans Data Arena · Data Arena</title>
+<meta name="description" content="Ce que vous trouverez ici, comment lire ce portail, et par où commencer selon le temps dont vous disposez.">
+<meta name="color-scheme" content="light dark">
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem("da.theme") || "auto";
+      var dark = t === "dark" || (t === "auto" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+      document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+      document.documentElement.setAttribute("data-level", localStorage.getItem("da.level") || "apprenant");
+    } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+  })();
+</script>
+<link rel="stylesheet" href="../assets/shared/tokens.css">
+<link rel="stylesheet" href="../assets/shared/base.css">
+<link rel="stylesheet" href="../assets/shared/components.css">
+<link rel="stylesheet" href="../assets/portal.css">
+</head>
+<body class="page-doc" data-root="../">
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<header class="masthead">
+  <a class="masthead__brand" href="../index.html"><span class="brand__mark" aria-hidden="true"></span>Data Arena <span class="masthead__sub">portail</span></a>
+  <div class="masthead__search" role="search">
+    <label class="visually-hidden" for="q">Rechercher dans le portail</label>
+    <input id="q" class="input" type="search" placeholder="Rechercher…  ( / )" autocomplete="off" aria-controls="search-results" aria-expanded="false">
+    <div id="search-results" class="search-results" role="listbox" hidden></div>
+  </div>
+  <nav class="masthead__links" aria-label="Outils">
+    <a href="../glossaire.html">Glossaire</a>
+    <a href="../../index.html#application">Application</a>
+    <button class="theme-toggle" type="button" aria-label="Basculer le thème clair / sombre"><span class="theme-toggle__l">Clair</span><span class="theme-toggle__d">Sombre</span></button>
+  </nav>
+  <button class="masthead__menu btn btn--ghost" type="button" aria-expanded="false" aria-controls="spaces-nav">Espaces</button>
+</header>
+<div class="layout">
+  <nav class="spaces-nav" id="spaces-nav" aria-label="Espaces du portail"><ol><li><a href="../01-commencer/index.html" aria-current="true"><span class="num">01</span> Commencer ici</a></li>
+<li><a href="../02-carte/index.html"><span class="num">02</span> La grande carte du système</a></li>
+<li><a href="../03-entreprises/index.html"><span class="num">03</span> Comprendre les entreprises</a></li>
+<li><a href="../04-data-engineering/index.html"><span class="num">04</span> Data engineering</a></li>
+<li><a href="../05-data-analysis/index.html"><span class="num">05</span> Data analysis et data science</a></li>
+<li><a href="../06-architecture/index.html"><span class="num">06</span> Architecture et ingénierie logicielle</a></li>
+<li><a href="../07-systemique/index.html"><span class="num">07</span> Pensée systémique</a></li>
+<li><a href="../08-decisions/index.html"><span class="num">08</span> Journal des décisions</a></li>
+<li><a href="../09-musee-erreurs/index.html"><span class="num">09</span> Musée des erreurs</a></li>
+<li><a href="../10-laboratoire/index.html"><span class="num">10</span> Laboratoire</a></li></ol></nav>
+  <main id="contenu" tabindex="-1">
+<article class="doc" data-minutes='{"directeur": 1, "apprenant": 1, "architecte": 1, "tout": 2}' data-levels-on="true">
+  <header class="doc__head">
+    <nav class="crumbs" aria-label="Fil d'Ariane"><a href="../index.html">Accueil</a> › <a href="index.html">01 · Commencer ici</a></nav>
+    <h1>Bienvenue dans Data Arena</h1>
+    <p class="doc__summary">Ce que vous trouverez ici, comment lire ce portail, et par où commencer selon le temps dont vous disposez.</p>
+    <div class="doc__meta"><span class="reading-time" aria-live="polite">Lecture : 1 min</span><span>Mis à jour le 1er janvier 2027</span><a class="tag" href="../tags.html#prise-en-main">prise en main</a> <a class="tag" href="../tags.html#niveaux-de-lecture">niveaux de lecture</a> </div>
+    <fieldset class="level-switch" data-levels="directeur apprenant architecte"><legend>Niveau de lecture</legend><label title="2 minutes : utilité, valeur, conséquences"><input type="radio" name="level" value="directeur"> Directeur</label><label title="exemples, analogies, schémas, exercices"><input type="radio" name="level" value="apprenant"> Apprenant</label><label title="mécanismes, décisions, limites, alternatives"><input type="radio" name="level" value="architecte"> Architecte</label><label><input type="radio" name="level" value="tout"> Tout</label></fieldset>
+  </header>
+  
+  <div class="doc__body prose-doc">
+<section data-level="directeur">
+  <p class="lead">Data Arena simule des entreprises dont on connaît la vérité. Vous y menez des enquêtes data réalistes, et la plateforme vous dit ce que votre raisonnement a trouvé, manqué ou affirmé à tort.</p>
+  <ul>
+    <li><strong>Pour jouer</strong> : ouvrez l'application, lisez le briefing de la mission, enquêtez en SQL, remettez un livrable.</li>
+    <li><strong>Pour comprendre</strong> : ce portail explique chaque composant, à trois profondeurs au choix.</li>
+    
+  </ul>
+</section>
+
+<section data-level="apprenant">
+  <p class="lead">Ce portail est un livre que l'on peut lire dans le désordre. Chaque page existe en plusieurs <dfn data-term="niveau de lecture">niveaux de lecture</dfn> : choisissez le vôtre en haut de page, il est mémorisé d'une page à l'autre.</p>
+  <h2 id="comment-lire-une-page">Comment lire une page</h2>
+  <p>Les termes soulignés en pointillés ont une définition : survolez-les, ou placez le focus dessus au clavier. La table des matières à droite suit votre lecture. En bas de page, les pages liées prolongent l'idée dans un autre espace.</p>
+  <div class="callout callout-retenir"><p>Trois profondeurs : <b>Directeur</b> pour décider en deux minutes, <b>Apprenant</b> pour comprendre avec des exemples, <b>Architecte</b> pour les mécanismes et les compromis.</p></div>
+  <h2 id="par-ou-commencer">Par où commencer</h2>
+  <ol>
+    
+    <li>Ouvrez l'application et lisez le briefing de la première mission, sans chercher à tout comprendre.</li>
+    <li>Revenez ici quand une question se pose : la recherche (touche <kbd>/</kbd>) trouve les pages et les définitions.</li>
+  </ol>
+  <div class="callout callout-exercice"><p>Avant d'ouvrir la première mission, écrivez en une phrase ce que vous pensez être la cause la plus probable d'une baisse de qualité de service dans une entreprise logistique. Vous comparerez cette intuition à ce que vos données diront.</p></div>
+</section>
+
+<section data-level="architecte">
+  <p class="lead">Le portail est un site statique produit par <code>docs/portal/build.py</code> (Python standard) à partir de fragments HTML. Il s'ouvre aussi bien servi par l'application qu'en double-cliquant sur un fichier.</p>
+  <h2 id="ce-qui-rend-le-portail-lisible-hors-ligne">Ce qui rend le portail lisible hors ligne</h2>
+  <ul>
+    <li>Aucune ressource réseau : polices sous licence libre et scripts copiés dans <code>site/assets</code>.</li>
+    <li>Scripts classiques plutôt que modules ES : les navigateurs refusent les modules chargés depuis <code>file://</code>.</li>
+    <li>Index de recherche et glossaire publiés en fichiers <code>.js</code> (variables globales) plutôt qu'en JSON lu par <code>fetch</code>, pour la même raison.</li>
+  </ul>
+  <h2 id="contrat-d-une-page">Contrat d'une page</h2>
+  <p>Chaque source commence par une méta JSON (titre, espace, ordre, résumé, propriétaire, date, notions). Les sections <code>data-level</code> sont facultatives : une page sans section « directeur » reçoit automatiquement un encadré « En deux minutes » tiré de son résumé. Le temps de lecture est calculé par niveau (220 mots par minute).</p>
+  <div class="callout callout-attention"><p>Une page du portail ne doit jamais révéler une cause cachée de mission : le constructeur ne le vérifie pas, c'est une responsabilité de chaque auteur.</p></div>
+</section>
+  </div>
+  <p class="level-missing" hidden></p>
+  
+  <nav class="prevnext" aria-label="Pages voisines"><a class="next" href="ce-que-je-vais-apprendre.html"><span>Suivant</span>Ce que je vais apprendre</a></nav>
+</article></main>
+  <aside class="layout__aside"><nav class="toc" aria-label="Sur cette page"><div class="toc__title">Sur cette page</div><ol><li class="toc-h2" data-level="apprenant"><a href="#comment-lire-une-page">Comment lire une page</a></li><li class="toc-h2" data-level="apprenant"><a href="#par-ou-commencer">Par où commencer</a></li><li class="toc-h2" data-level="architecte"><a href="#ce-qui-rend-le-portail-lisible-hors-ligne">Ce qui rend le portail lisible hors ligne</a></li><li class="toc-h2" data-level="architecte"><a href="#contrat-d-une-page">Contrat d&#x27;une page</a></li></ol></nav></aside>
+</div>
+<footer class="colophon"><p>Data Arena · portail local, hors ligne · construit le 1er janvier 2027 · données entièrement fictives</p></footer>
+<script src="../assets/glossary-data.js"></script>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/portal.js"></script>
+
+</body>
+</html>

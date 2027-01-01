@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La grande carte du produit · Data Arena</title>
+<meta name="description" content="Data Arena vu comme un système : ses composants, ce qui circule entre eux, où se trouvent les stocks, et ce qui se passerait si l&#x27;on modifiait chacun d&#x27;eux.">
+<meta name="color-scheme" content="light dark">
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem("da.theme") || "auto";
+      var dark = t === "dark" || (t === "auto" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+      document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+      document.documentElement.setAttribute("data-level", localStorage.getItem("da.level") || "apprenant");
+    } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+  })();
+</script>
+<link rel="stylesheet" href="../assets/shared/tokens.css">
+<link rel="stylesheet" href="../assets/shared/base.css">
+<link rel="stylesheet" href="../assets/shared/components.css">
+<link rel="stylesheet" href="../assets/portal.css">
+</head>
+<body class="page-doc" data-root="../">
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<header class="masthead">
+  <a class="masthead__brand" href="../index.html"><span class="brand__mark" aria-hidden="true"></span>Data Arena <span class="masthead__sub">portail</span></a>
+  <div class="masthead__search" role="search">
+    <label class="visually-hidden" for="q">Rechercher dans le portail</label>
+    <input id="q" class="input" type="search" placeholder="Rechercher…  ( / )" autocomplete="off" aria-controls="search-results" aria-expanded="false">
+    <div id="search-results" class="search-results" role="listbox" hidden></div>
+  </div>
+  <nav class="masthead__links" aria-label="Outils">
+    <a href="../glossaire.html">Glossaire</a>
+    <a href="../../index.html#application">Application</a>
+    <button class="theme-toggle" type="button" aria-label="Basculer le thème clair / sombre"><span class="theme-toggle__l">Clair</span><span class="theme-toggle__d">Sombre</span></button>
+  </nav>
+  <button class="masthead__menu btn btn--ghost" type="button" aria-expanded="false" aria-controls="spaces-nav">Espaces</button>
+</header>
+<div class="layout">
+  <nav class="spaces-nav" id="spaces-nav" aria-label="Espaces du portail"><ol><li><a href="../01-commencer/index.html"><span class="num">01</span> Commencer ici</a></li>
+<li><a href="../02-carte/index.html" aria-current="true"><span class="num">02</span> La grande carte du système</a></li>
+<li><a href="../03-entreprises/index.html"><span class="num">03</span> Comprendre les entreprises</a></li>
+<li><a href="../04-data-engineering/index.html"><span class="num">04</span> Data engineering</a></li>
+<li><a href="../05-data-analysis/index.html"><span class="num">05</span> Data analysis et data science</a></li>
+<li><a href="../06-architecture/index.html"><span class="num">06</span> Architecture et ingénierie logicielle</a></li>
+<li><a href="../07-systemique/index.html"><span class="num">07</span> Pensée systémique</a></li>
+<li><a href="../08-decisions/index.html"><span class="num">08</span> Journal des décisions</a></li>
+<li><a href="../09-musee-erreurs/index.html"><span class="num">09</span> Musée des erreurs</a></li>
+<li><a href="../10-laboratoire/index.html"><span class="num">10</span> Laboratoire</a></li></ol></nav>
+  <main id="contenu" tabindex="-1">
+<article class="doc" data-minutes='{"directeur": 1, "apprenant": 1, "architecte": 1, "tout": 3}' data-levels-on="true">
+  <header class="doc__head">
+    <nav class="crumbs" aria-label="Fil d'Ariane"><a href="../index.html">Accueil</a> › <a href="index.html">02 · La grande carte du système</a></nav>
+    <h1>La grande carte du produit</h1>
+    <p class="doc__summary">Data Arena vu comme un système : ses composants, ce qui circule entre eux, où se trouvent les stocks, et ce qui se passerait si l&#x27;on modifiait chacun d&#x27;eux.</p>
+    <div class="doc__meta"><span class="reading-time" aria-live="polite">Lecture : 1 min</span><span>Mis à jour le 1er janvier 2027</span><a class="tag" href="../tags.html#architecture">architecture</a> <a class="tag" href="../tags.html#pensee-systemique">pensée systémique</a> <a class="tag" href="../tags.html#composants">composants</a> <a class="tag" href="../tags.html#c4">C4</a> </div>
+    <fieldset class="level-switch" data-levels="directeur apprenant architecte"><legend>Niveau de lecture</legend><label title="2 minutes : utilité, valeur, conséquences"><input type="radio" name="level" value="directeur"> Directeur</label><label title="exemples, analogies, schémas, exercices"><input type="radio" name="level" value="apprenant"> Apprenant</label><label title="mécanismes, décisions, limites, alternatives"><input type="radio" name="level" value="architecte"> Architecte</label><label><input type="radio" name="level" value="tout"> Tout</label></fieldset>
+  </header>
+  
+  <div class="doc__body prose-doc">
+<section data-level="directeur">
+<p class="lede">Data Arena tient en une phrase : <strong>un moteur causal fabrique une entreprise, une API la rend explorable sans rien laisser fuir, et une interface transforme cette exploration en apprentissage.</strong> Tout le reste sert l'une de ces trois fonctions.</p>
+<ul>
+<li><strong>Le composant le plus critique</strong> est le moteur de simulation : s'il reproduit une fausse dynamique, les missions <em>et</em> le laboratoire enseignent faux en même temps.</li>
+<li><strong>Le point de passage le plus sensible</strong> est l'API : c'est elle, et elle seule, qui décide quand la vérité scellée devient visible.</li>
+<li><strong>Le stock le plus précieux</strong> est la progression (un fichier SQLite sauvegardé à chaque démarrage).</li>
+</ul>
+</section>
+
+<section data-level="apprenant">
+<h2 id="explorer-la-carte">Explorer la carte</h2>
+<p>Cliquez un composant pour voir son rôle, ce qu'il reçoit, ce qu'il produit, ce dont il dépend et ce qui se passerait si on le modifiait. Le niveau 0 montre la vue d'ensemble ; le niveau 1 ouvre l'intérieur de l'API et les composants de support.</p>
+<div data-system-map data-src-var="DA_SYSTEM_MAP" data-level="0" data-max-level="1" data-title="Data Arena"></div>
+<script src="../assets/system-map-data.js"></script>
+<script src="../assets/widgets/system-map.js"></script>
+
+<h2 id="lire-un-systeme-stocks-flux-frontieres">Lire un système : stocks, flux, frontières</h2>
+<p>Une carte de composants ne dit pas tout. Trois questions aident à la lire comme un système plutôt que comme un organigramme :</p>
+<ol>
+<li><strong>Où sont les <a class="term" data-term="stock">stocks</a> ?</strong> Ce qui s'accumule : la base du joueur, la progression, le contenu, la vérité scellée. Les stocks donnent l'inertie : changer le moteur ne change pas les données déjà générées tant qu'on ne régénère pas ; changer une grille ne change pas les évaluations passées.</li>
+<li><strong>Quels flux traversent une frontière de confiance ?</strong> Deux seulement comptent vraiment : le SQL du joueur vers la base (d'où le bac à sable) et la vérité scellée vers le joueur (d'où la règle « après soumission seulement »).</li>
+<li><strong>Où est la boucle principale ?</strong> Elle n'est pas technique : <em>retour rapide sur le raisonnement → sentiment de progresser → envie de revenir → plus de pratique → meilleur jugement</em>. C'est une <a class="term" data-term="boucle de renforcement">boucle de renforcement</a> : elle peut tourner dans les deux sens. Si le retour se fait attendre, la même boucle fait décrocher.</li>
+</ol>
+
+<div class="callout-exercice">
+<p><strong>Exercice avant de lire la suite</strong> — Selon vous, quel composant pourrait-on supprimer en dégradant le moins l'apprentissage ? Lequel, au contraire, ne peut pas être remplacé par autre chose ? Notez votre réponse, puis comparez avec la section architecte.</p>
+</div>
+</section>
+
+<section data-level="architecte">
+<h2 id="dependances-et-reversibilite">Dépendances et réversibilité</h2>
+<table>
+<thead><tr><th>Composant</th><th>Remplaçable par</th><th>Coût d'un changement</th><th>Ce qui casse s'il disparaît</th></tr></thead>
+<tbody>
+<tr><td>Moteur causal</td><td>rien d'équivalent (un générateur statistique perdrait le contrefactuel)</td><td>élevé : toute la vérité est recalculée</td><td>missions, évaluation des décisions, laboratoire</td></tr>
+<tr><td>DuckDB</td><td>PostgreSQL, SQLite (plus lent)</td><td>faible : SQL proche, tables régénérables</td><td>l'explorateur SQL</td></tr>
+<tr><td>SQLite (progression)</td><td>tout stockage transactionnel</td><td>moyen : migration des données</td><td>l'historique et la progression</td></tr>
+<tr><td>API FastAPI</td><td>autre cadre HTTP</td><td>moyen : routes et tests à réécrire</td><td>l'interface entière (point de passage unique)</td></tr>
+<tr><td>Interface Preact</td><td>React (même API), autre cadre</td><td>moyen</td><td>l'usage, pas la logique</td></tr>
+<tr><td>Portail</td><td>n'importe quel générateur statique</td><td>faible : les sources sont du HTML</td><td>la compréhension du produit</td></tr>
+</tbody>
+</table>
+<p>La réponse à l'exercice : le portail ou le design system se remplacent sans toucher à la logique ; le moteur causal, lui, est le seul composant sans substitut, parce que c'est lui qui rend possibles à la fois une vérité connue et le rejeu des décisions. C'est aussi la <strong>dépendance durable</strong> du projet : un choix difficile à défaire, à traiter avec le plus de tests de propriétés (loi de Little, saturation, reproductibilité).</p>
+
+<h2 id="modele-c4-niveau-conteneurs">Modèle C4, niveau conteneurs</h2>
+<p>Le <a class="term" data-term="C4">modèle C4</a> décrit un logiciel à quatre échelles (contexte, conteneurs, composants, code). Au niveau conteneurs, Data Arena compte un seul processus serveur (l'API, qui sert aussi l'interface et le portail), deux fichiers de données (DuckDB, SQLite) et des fichiers statiques. Aucun service à administrer, rien d'exposé hors de <code>127.0.0.1</code> : c'est ce qui permet de relancer le projet après des mois avec une seule commande.</p>
+</section>
+  </div>
+  <p class="level-missing" hidden></p>
+  <section class="related"><h2 class="related__title">Pages liées</h2><ul><li><a href="../03-entreprises/comment-fonctionne-une-entreprise-logistique.html"><span class="related__space">03 · Comprendre les entreprises</span><span class="related__name">Comment fonctionne une entreprise logistique</span><span class="related__sum">Trois flux (matière, information, argent), des départements aux objectifs qui divergent, et des arbitrages économiques permanents. Avec Orvane Logistique comme fil rouge.</span></a></li><li><a href="../08-decisions/journal.html"><span class="related__space">08 · Journal des décisions</span><span class="related__name">Journal des décisions</span><span class="related__sum">Les décisions qui engagent Data Arena : leur contexte, les options pesées, les raisons du choix, leurs conséquences et ce qui justifierait d&#x27;y revenir.</span></a></li><li><a href="../10-laboratoire/accueil-du-laboratoire.html"><span class="related__space">10 · Laboratoire</span><span class="related__name">Le laboratoire : prédire, puis simuler</span><span class="related__sum">Six expériences courtes sur un entrepôt simulé pour éprouver les grandes intuitions de la pensée systémique : saturation, goulots, optimisation locale, indicateurs, délais, points de levier. On prédit d&#x27;abord, on regarde ensuite.</span></a></li><li><a href="../07-systemique/stocks-et-flux.html"><span class="related__space">07 · Pensée systémique</span><span class="related__name">Stocks, flux et inertie</span><span class="related__sum">Pourquoi un système ne réagit jamais tout de suite : ce qui s&#x27;accumule (en-cours, stock, fatigue) ne change que par ses flux. Lire un système par ses stocks, et ne pas les confondre avec des flux dans les données.</span></a></li></ul></section>
+  <nav class="prevnext" aria-label="Pages voisines"></nav>
+</article></main>
+  <aside class="layout__aside"><nav class="toc" aria-label="Sur cette page"><div class="toc__title">Sur cette page</div><ol><li class="toc-h2" data-level="apprenant"><a href="#explorer-la-carte">Explorer la carte</a></li><li class="toc-h2" data-level="apprenant"><a href="#lire-un-systeme-stocks-flux-frontieres">Lire un système : stocks, flux, frontières</a></li><li class="toc-h2" data-level="apprenant"><a href="#dependances-et-reversibilite">Dépendances et réversibilité</a></li><li class="toc-h2" data-level="architecte"><a href="#modele-c4-niveau-conteneurs">Modèle C4, niveau conteneurs</a></li></ol></nav></aside>
+</div>
+<footer class="colophon"><p>Data Arena · portail local, hors ligne · construit le 1er janvier 2027 · données entièrement fictives</p></footer>
+<script src="../assets/glossary-data.js"></script>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/portal.js"></script>
+
+</body>
+</html>

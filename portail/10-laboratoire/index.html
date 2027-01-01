@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10 Laboratoire · Data Arena</title>
+<meta name="description" content="">
+<meta name="color-scheme" content="light dark">
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem("da.theme") || "auto";
+      var dark = t === "dark" || (t === "auto" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+      document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+      document.documentElement.setAttribute("data-level", localStorage.getItem("da.level") || "apprenant");
+    } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+  })();
+</script>
+<link rel="stylesheet" href="../assets/shared/tokens.css">
+<link rel="stylesheet" href="../assets/shared/base.css">
+<link rel="stylesheet" href="../assets/shared/components.css">
+<link rel="stylesheet" href="../assets/portal.css">
+</head>
+<body class="page-space" data-root="../">
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<header class="masthead">
+  <a class="masthead__brand" href="../index.html"><span class="brand__mark" aria-hidden="true"></span>Data Arena <span class="masthead__sub">portail</span></a>
+  <div class="masthead__search" role="search">
+    <label class="visually-hidden" for="q">Rechercher dans le portail</label>
+    <input id="q" class="input" type="search" placeholder="Rechercher…  ( / )" autocomplete="off" aria-controls="search-results" aria-expanded="false">
+    <div id="search-results" class="search-results" role="listbox" hidden></div>
+  </div>
+  <nav class="masthead__links" aria-label="Outils">
+    <a href="../glossaire.html">Glossaire</a>
+    <a href="../../index.html#application">Application</a>
+    <button class="theme-toggle" type="button" aria-label="Basculer le thème clair / sombre"><span class="theme-toggle__l">Clair</span><span class="theme-toggle__d">Sombre</span></button>
+  </nav>
+  <button class="masthead__menu btn btn--ghost" type="button" aria-expanded="false" aria-controls="spaces-nav">Espaces</button>
+</header>
+<div class="layout">
+  <nav class="spaces-nav" id="spaces-nav" aria-label="Espaces du portail"><ol><li><a href="../01-commencer/index.html"><span class="num">01</span> Commencer ici</a></li>
+<li><a href="../02-carte/index.html"><span class="num">02</span> La grande carte du système</a></li>
+<li><a href="../03-entreprises/index.html"><span class="num">03</span> Comprendre les entreprises</a></li>
+<li><a href="../04-data-engineering/index.html"><span class="num">04</span> Data engineering</a></li>
+<li><a href="../05-data-analysis/index.html"><span class="num">05</span> Data analysis et data science</a></li>
+<li><a href="../06-architecture/index.html"><span class="num">06</span> Architecture et ingénierie logicielle</a></li>
+<li><a href="../07-systemique/index.html"><span class="num">07</span> Pensée systémique</a></li>
+<li><a href="../08-decisions/index.html"><span class="num">08</span> Journal des décisions</a></li>
+<li><a href="../09-musee-erreurs/index.html"><span class="num">09</span> Musée des erreurs</a></li>
+<li><a href="../10-laboratoire/index.html" aria-current="true"><span class="num">10</span> Laboratoire</a></li></ol></nav>
+  <main id="contenu" tabindex="-1"><div class="space">
+  <nav class="crumbs" aria-label="Fil d'Ariane"><a href="../index.html">Accueil</a> › 10 · Laboratoire</nav>
+  <div class="space__num">10</div><h1>Laboratoire</h1><p class="space__intro">Expériences de simulation : hypothèses, résultats, limites du modèle.</p>
+  <ol class="space-list"><li><a href="accueil-du-laboratoire.html"><span class="space-list__n">01</span><span class="space-list__t">Le laboratoire : prédire, puis simuler</span><span class="space-list__s">Six expériences courtes sur un entrepôt simulé pour éprouver les grandes intuitions de la pensée systémique : saturation, goulots, optimisation locale, indicateurs, délais, points de levier. On prédit d&#x27;abord, on regarde ensuite.</span><span class="space-list__m">2 min</span></a></li><li><a href="saturation.html"><span class="space-list__n">02</span><span class="space-list__t">Expérience 1 · Dix pour cent de trop</span><span class="space-list__s">On ajoute 10 %, 20 %, puis 30 % de commandes à un entrepôt. Son service va-t-il se dégrader en proportion ? Prédisez, puis comparez sur vingt saisons simulées.</span><span class="space-list__m">1 min</span></a></li><li><a href="goulot-qui-se-deplace.html"><span class="space-list__n">03</span><span class="space-list__t">Expérience 2 · Le goulot qui se déplace</span><span class="space-list__s">Une équipe bloque : on la renforce. De combien le résultat global s&#x27;améliore-t-il, et où se loge ensuite le retard ? Prédisez, puis comparez sur vingt saisons simulées.</span><span class="space-list__m">1 min</span></a></li><li><a href="optimisation-locale.html"><span class="space-list__n">04</span><span class="space-list__t">Expérience 3 · Chacun son indicateur</span><span class="space-list__s">On déplace trois personnes d&#x27;un site vers l&#x27;autre pour améliorer l&#x27;indicateur du premier. Que devient l&#x27;indicateur de l&#x27;entreprise ? Prédisez, puis comparez sur vingt saisons simulées.</span><span class="space-list__m">1 min</span></a></li><li><a href="indicateur-utilisation.html"><span class="space-list__n">05</span><span class="space-list__t">Expérience 4 · L&#x27;objectif d&#x27;utilisation</span><span class="space-list__s">La direction fixe un objectif d&#x27;utilisation des équipes à 90 %. Qu&#x27;arrive-t-il aux salaires, et au service, semaine après semaine ? Prédisez, puis comparez sur vingt saisons simulées.</span><span class="space-list__m">1 min</span></a></li><li><a href="heures-sup-et-fatigue.html"><span class="space-list__n">06</span><span class="space-list__t">Expérience 5 · Les heures supplémentaires, sur six mois</span><span class="space-list__s">Face à un en-cours qui gonfle, on autorise les heures supplémentaires. Que devient leur effet au premier mois, puis au sixième ? Prédisez, puis comparez sur vingt saisons simulées.</span><span class="space-list__m">1 min</span></a></li><li><a href="point-de-levier.html"><span class="space-list__n">07</span><span class="space-list__t">Expérience 6 · Où pousser ?</span><span class="space-list__s">Cinq interventions de taille comparable, à cinq endroits du système : un paramètre, le même paramètre réparti, la structure des flux, une règle, le gain d&#x27;une boucle. Lesquelles protègent vraiment ? Mesuré sur vingt saisons, lu avec la hiérarchie de Meadows.</span><span class="space-list__m">1 min</span></a></li></ol></div></main>
+  <aside class="layout__aside"></aside>
+</div>
+<footer class="colophon"><p>Data Arena · portail local, hors ligne · construit le 1er janvier 2027 · données entièrement fictives</p></footer>
+<script src="../assets/glossary-data.js"></script>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/portal.js"></script>
+
+</body>
+</html>

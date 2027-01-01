@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Expérience 4 · L&#x27;objectif d&#x27;utilisation · Data Arena</title>
+<meta name="description" content="La direction fixe un objectif d&#x27;utilisation des équipes à 90 %. Qu&#x27;arrive-t-il aux salaires, et au service, semaine après semaine ? Prédisez, puis comparez sur vingt saisons simulées.">
+<meta name="color-scheme" content="light dark">
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem("da.theme") || "auto";
+      var dark = t === "dark" || (t === "auto" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+      document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+      document.documentElement.setAttribute("data-level", localStorage.getItem("da.level") || "apprenant");
+    } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+  })();
+</script>
+<link rel="stylesheet" href="../assets/shared/tokens.css">
+<link rel="stylesheet" href="../assets/shared/base.css">
+<link rel="stylesheet" href="../assets/shared/components.css">
+<link rel="stylesheet" href="../assets/portal.css">
+</head>
+<body class="page-doc" data-root="../">
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<header class="masthead">
+  <a class="masthead__brand" href="../index.html"><span class="brand__mark" aria-hidden="true"></span>Data Arena <span class="masthead__sub">portail</span></a>
+  <div class="masthead__search" role="search">
+    <label class="visually-hidden" for="q">Rechercher dans le portail</label>
+    <input id="q" class="input" type="search" placeholder="Rechercher…  ( / )" autocomplete="off" aria-controls="search-results" aria-expanded="false">
+    <div id="search-results" class="search-results" role="listbox" hidden></div>
+  </div>
+  <nav class="masthead__links" aria-label="Outils">
+    <a href="../glossaire.html">Glossaire</a>
+    <a href="../../index.html#application">Application</a>
+    <button class="theme-toggle" type="button" aria-label="Basculer le thème clair / sombre"><span class="theme-toggle__l">Clair</span><span class="theme-toggle__d">Sombre</span></button>
+  </nav>
+  <button class="masthead__menu btn btn--ghost" type="button" aria-expanded="false" aria-controls="spaces-nav">Espaces</button>
+</header>
+<div class="layout">
+  <nav class="spaces-nav" id="spaces-nav" aria-label="Espaces du portail"><ol><li><a href="../01-commencer/index.html"><span class="num">01</span> Commencer ici</a></li>
+<li><a href="../02-carte/index.html"><span class="num">02</span> La grande carte du système</a></li>
+<li><a href="../03-entreprises/index.html"><span class="num">03</span> Comprendre les entreprises</a></li>
+<li><a href="../04-data-engineering/index.html"><span class="num">04</span> Data engineering</a></li>
+<li><a href="../05-data-analysis/index.html"><span class="num">05</span> Data analysis et data science</a></li>
+<li><a href="../06-architecture/index.html"><span class="num">06</span> Architecture et ingénierie logicielle</a></li>
+<li><a href="../07-systemique/index.html"><span class="num">07</span> Pensée systémique</a></li>
+<li><a href="../08-decisions/index.html"><span class="num">08</span> Journal des décisions</a></li>
+<li><a href="../09-musee-erreurs/index.html"><span class="num">09</span> Musée des erreurs</a></li>
+<li><a href="../10-laboratoire/index.html" aria-current="true"><span class="num">10</span> Laboratoire</a></li></ol></nav>
+  <main id="contenu" tabindex="-1">
+<article class="doc" data-minutes='{"directeur": 1, "apprenant": 1, "architecte": 1, "tout": 3}' data-levels-on="true">
+  <header class="doc__head">
+    <nav class="crumbs" aria-label="Fil d'Ariane"><a href="../index.html">Accueil</a> › <a href="index.html">10 · Laboratoire</a></nav>
+    <h1>Expérience 4 · L&#x27;objectif d&#x27;utilisation</h1>
+    <p class="doc__summary">La direction fixe un objectif d&#x27;utilisation des équipes à 90 %. Qu&#x27;arrive-t-il aux salaires, et au service, semaine après semaine ? Prédisez, puis comparez sur vingt saisons simulées.</p>
+    <div class="doc__meta"><span class="reading-time" aria-live="polite">Lecture : 1 min</span><span>Mis à jour le 1er janvier 2027</span><a class="tag" href="../tags.html#laboratoire">laboratoire</a> <a class="tag" href="../tags.html#loi-de-goodhart">loi de Goodhart</a> <a class="tag" href="../tags.html#indicateurs">indicateurs</a> <a class="tag" href="../tags.html#taux-d-utilisation">taux d&#x27;utilisation</a> <a class="tag" href="../tags.html#delais">délais</a> </div>
+    <fieldset class="level-switch" data-levels="directeur apprenant architecte"><legend>Niveau de lecture</legend><label title="2 minutes : utilité, valeur, conséquences"><input type="radio" name="level" value="directeur"> Directeur</label><label title="exemples, analogies, schémas, exercices"><input type="radio" name="level" value="apprenant"> Apprenant</label><label title="mécanismes, décisions, limites, alternatives"><input type="radio" name="level" value="architecte"> Architecte</label><label><input type="radio" name="level" value="tout"> Tout</label></fieldset>
+  </header>
+  
+  <div class="doc__body prose-doc">
+<section data-level="directeur">
+<p class="lede">Le taux d'utilisation est un bon indicateur et un mauvais objectif. <strong>Le viser pousse à supprimer la marge qui absorbait les aléas</strong>, et la facture arrive plus tard, là où l'indicateur ne regarde pas.</p>
+<ul>
+<li><strong>Mesuré</strong> (volume habituel, vingt saisons) : passer de 75 % à près de 90 % d'utilisation en retirant cinq postes au site A économise environ 19 000 € de salaires par mois. Le premier mois, l'OTD de A perd 1,1 point ; sur les mois 4 à 6, il en a perdu 2,4, l'en-cours a plus que doublé et l'absentéisme du soir est passé de 6 % à 19 %.</li>
+<li><strong>À 100 % d'utilisation</strong>, l'indicateur est parfait et le site s'effondre : OTD médian proche de zéro sur les mois 4 à 6.</li>
+<li><strong>À décider autrement :</strong> fixer un objectif de délai ou de service, et traiter l'utilisation comme une contrainte à surveiller (« pas au-delà de… »), pas comme un score à maximiser.</li>
+</ul>
+</section>
+
+<section data-level="apprenant">
+<div data-lab="indicateur-utilisation"></div>
+
+<figure class="diagram" data-lab-reveal>
+<svg viewBox="0 0 720 320" role="img" aria-labelledby="iu-dg-t">
+<title id="iu-dg-t">Diagramme causal : l'objectif d'utilisation fait baisser l'effectif, donc la marge ; moins de marge augmente les heures supplémentaires, donc la fatigue, puis les absences avec un délai, ce qui réduit les présents et la marge encore (boucle de renforcement). L'utilisation mesurée augmente à chaque tour.</title>
+<defs><marker id="iu-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--fg-2)"/></marker></defs>
+<rect class="dg-box dg-box--muted" x="20" y="20" width="170" height="44" rx="6"/><text class="dg-text" x="105" y="47" text-anchor="middle">Objectif 90 %</text>
+<rect class="dg-box" x="270" y="20" width="150" height="44" rx="6"/><text class="dg-text" x="345" y="47" text-anchor="middle">Effectif</text>
+<rect class="dg-box dg-box--accent" x="270" y="130" width="150" height="44" rx="6"/><text class="dg-text" x="345" y="157" text-anchor="middle">Marge</text>
+<rect class="dg-box" x="520" y="130" width="170" height="44" rx="6"/><text class="dg-text" x="605" y="157" text-anchor="middle">Heures sup.</text>
+<rect class="dg-box" x="520" y="250" width="170" height="44" rx="6"/><text class="dg-text" x="605" y="277" text-anchor="middle">Fatigue</text>
+<rect class="dg-box" x="270" y="250" width="150" height="44" rx="6"/><text class="dg-text" x="345" y="277" text-anchor="middle">Absences</text>
+<rect class="dg-box" x="20" y="190" width="170" height="44" rx="6"/><text class="dg-text" x="105" y="217" text-anchor="middle">Présents</text>
+<rect class="dg-box" x="520" y="20" width="170" height="44" rx="6"/><text class="dg-text" x="605" y="47" text-anchor="middle">Utilisation mesurée</text>
+<path class="dg-arrow" d="M190,42 L268,42" marker-end="url(#iu-ah)"/><text class="dg-label" x="250" y="34" style="font-size:18px;font-weight:700;fill:var(--fg)">−</text>
+<path class="dg-arrow" d="M345,64 L345,128" marker-end="url(#iu-ah)"/><text class="dg-label" x="352" y="110" style="font-size:18px;font-weight:700;fill:var(--fg)">+</text>
+<path class="dg-arrow" d="M420,152 L518,152" marker-end="url(#iu-ah)"/><text class="dg-label" x="500" y="144" style="font-size:18px;font-weight:700;fill:var(--fg)">−</text>
+<path class="dg-arrow" d="M605,174 L605,248" marker-end="url(#iu-ah)"/><text class="dg-label" x="612" y="230" style="font-size:18px;font-weight:700;fill:var(--fg)">+</text>
+<path class="dg-arrow dg-arrow--accent" d="M520,272 L422,272" marker-end="url(#iu-ah)"/><text class="dg-label" x="440" y="264" style="font-size:18px;font-weight:700;fill:var(--fg)">+</text><text class="dg-sub" x="445" y="292">délai</text>
+<path class="dg-arrow" d="M270,266 Q200,262 160,236" marker-end="url(#iu-ah)"/><text class="dg-label" x="200" y="272" style="font-size:18px;font-weight:700;fill:var(--fg)">−</text>
+<path class="dg-arrow" d="M150,190 Q200,160 268,156" marker-end="url(#iu-ah)"/><text class="dg-label" x="226" y="150" style="font-size:18px;font-weight:700;fill:var(--fg)">+</text>
+<path class="dg-arrow" d="M420,32 L518,32" marker-end="url(#iu-ah)"/><text class="dg-label" x="500" y="26" style="font-size:18px;font-weight:700;fill:var(--fg)">−</text>
+<text class="dg-text" x="440" y="222" style="fill:var(--accent)">R</text>
+</svg>
+<figcaption><b>Diagramme causal.</b> La boucle marge → heures sup. → fatigue → absences → présents → marge compte deux « − » : elle renforce. En haut à droite, l'utilisation mesurée monte quand l'effectif baisse (−) : l'indicateur s'améliore à chaque tour de boucle, pendant que le service se dégrade.</figcaption>
+</figure>
+
+<div class="callout-retenir" data-lab-reveal>
+<p>Une capacité inoccupée peut être une <strong>assurance</strong> plutôt qu'un gaspillage. Avant de transformer un indicateur en objectif, demandez-vous quelle est la façon la plus simple de l'atteindre, et ce que cette façon détruit.</p>
+</div>
+
+<div class="callout-attention" data-lab-reveal>
+<p>L'économie salariale est réelle et immédiate ; la dégradation est diffuse et retardée. Un bilan fait au bout d'un mois conclut que la décision est bonne. C'est le piège typique des délais : juger trop tôt.</p>
+</div>
+
+<p>À lire : <a href="../07-systemique/boucles-et-delais.html">Boucles de rétroaction et délais</a> ; l'expérience suivante, <a href="heures-sup-et-fatigue.html">Les heures supplémentaires, sur six mois</a>, isole la boucle de fatigue.</p>
+</section>
+
+<section data-level="architecte">
+<h2 id="protocole">Protocole</h2>
+<table>
+<thead><tr><th>Élément</th><th>Valeur</th></tr></thead>
+<tbody>
+<tr><td>Référence</td><td>aucun levier modifié ; site A : matin 20, soir 12</td></tr>
+<tr><td>Variantes</td><td>objectif 90 % : matin 17, soir 10 ; objectif 100 % : matin 15, soir 8</td></tr>
+<tr><td>Fenêtres</td><td>mois 1 (janvier) et mois 4 à 6 (avril–juin), en plus des six mois</td></tr>
+<tr><td>Graines</td><td>101 à 120</td></tr>
+<tr><td>Reproduire</td><td><code>uv run python tools/lab_precompute.py indicateur-utilisation</code></td></tr>
+</tbody>
+</table>
+<h2 id="mecanismes-du-moteur-en-jeu">Mécanismes du moteur en jeu</h2>
+<ul>
+<li><strong>Fatigue</strong> : <code>F ← F + (charge − F) / τ</code>, τ = 12 jours ; charge = ratio d'heures supplémentaires + excès d'utilisation au-delà de 95 % (pondéré 0,3).</li>
+<li><strong>Absentéisme</strong> : taux de base × jour × mois + <code>min(0,15 ; 1,8 × (F(j − 18) − 0,1)⁺)</code>. Le décalage de dix-huit jours et le seuil expliquent le démarrage tardif de la boucle.</li>
+<li><strong>Salaires</strong> : payés aux présents ; les absents ne coûtent rien dans le modèle, ce qui rend l'économie plus flatteuse qu'avec des arrêts indemnisés.</li>
+</ul>
+<h2 id="reserve-sur-l-appariement">Réserve sur l'appariement</h2>
+<p>Réduire l'équipe du matin de A change l'effectif maximal du site, donc la position des tirages d'absence de tous les postes qui suivent (le soir de A et tout le site B). La comparaison reste valable en distribution sur vingt saisons, mais elle n'est plus appariée tirage par tirage pour l'absentéisme. Les écarts mesurés (+ 12 points d'absentéisme sur les mois 4 à 6) dépassent très largement la dispersion entre saisons.</p>
+</section>
+
+<script src="../assets/lab-data/indicateur-utilisation.js"></script>
+<script src="../assets/widgets/sim-experience.js"></script>
+  </div>
+  <p class="level-missing" hidden></p>
+  <section class="related"><h2 class="related__title">Pages liées</h2><ul><li><a href="../10-laboratoire/optimisation-locale.html"><span class="related__space">10 · Laboratoire</span><span class="related__name">Expérience 3 · Chacun son indicateur</span><span class="related__sum">On déplace trois personnes d&#x27;un site vers l&#x27;autre pour améliorer l&#x27;indicateur du premier. Que devient l&#x27;indicateur de l&#x27;entreprise ? Prédisez, puis comparez sur vingt saisons simulées.</span></a></li><li><a href="../07-systemique/local-global-et-leviers.html"><span class="related__space">07 · Pensée systémique</span><span class="related__name">Optimisation locale, indicateurs et points de levier</span><span class="related__sum">Pourquoi la somme des optimums locaux n&#x27;est pas l&#x27;optimum global, pourquoi un indicateur devenu objectif se dégrade (Goodhart), et comment chercher un vrai point de levier avec la hiérarchie de Donella Meadows.</span></a></li><li><a href="../10-laboratoire/heures-sup-et-fatigue.html"><span class="related__space">10 · Laboratoire</span><span class="related__name">Expérience 5 · Les heures supplémentaires, sur six mois</span><span class="related__sum">Face à un en-cours qui gonfle, on autorise les heures supplémentaires. Que devient leur effet au premier mois, puis au sixième ? Prédisez, puis comparez sur vingt saisons simulées.</span></a></li><li><a href="../10-laboratoire/accueil-du-laboratoire.html"><span class="related__space">10 · Laboratoire</span><span class="related__name">Le laboratoire : prédire, puis simuler</span><span class="related__sum">Six expériences courtes sur un entrepôt simulé pour éprouver les grandes intuitions de la pensée systémique : saturation, goulots, optimisation locale, indicateurs, délais, points de levier. On prédit d&#x27;abord, on regarde ensuite.</span></a></li></ul></section>
+  <nav class="prevnext" aria-label="Pages voisines"><a class="prev" href="optimisation-locale.html"><span>Précédent</span>Expérience 3 · Chacun son indicateur</a><a class="next" href="heures-sup-et-fatigue.html"><span>Suivant</span>Expérience 5 · Les heures supplémentaires, sur six mois</a></nav>
+</article></main>
+  <aside class="layout__aside"><nav class="toc" aria-label="Sur cette page"><div class="toc__title">Sur cette page</div><ol><li class="toc-h2" data-level="architecte"><a href="#protocole">Protocole</a></li><li class="toc-h2" data-level="architecte"><a href="#mecanismes-du-moteur-en-jeu">Mécanismes du moteur en jeu</a></li><li class="toc-h2" data-level="architecte"><a href="#reserve-sur-l-appariement">Réserve sur l&#x27;appariement</a></li></ol></nav></aside>
+</div>
+<footer class="colophon"><p>Data Arena · portail local, hors ligne · construit le 1er janvier 2027 · données entièrement fictives</p></footer>
+<script src="../assets/glossary-data.js"></script>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/portal.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Expérience 1 · Dix pour cent de trop · Data Arena</title>
+<meta name="description" content="On ajoute 10 %, 20 %, puis 30 % de commandes à un entrepôt. Son service va-t-il se dégrader en proportion ? Prédisez, puis comparez sur vingt saisons simulées.">
+<meta name="color-scheme" content="light dark">
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem("da.theme") || "auto";
+      var dark = t === "dark" || (t === "auto" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+      document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+      document.documentElement.setAttribute("data-level", localStorage.getItem("da.level") || "apprenant");
+    } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+  })();
+</script>
+<link rel="stylesheet" href="../assets/shared/tokens.css">
+<link rel="stylesheet" href="../assets/shared/base.css">
+<link rel="stylesheet" href="../assets/shared/components.css">
+<link rel="stylesheet" href="../assets/portal.css">
+</head>
+<body class="page-doc" data-root="../">
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<header class="masthead">
+  <a class="masthead__brand" href="../index.html"><span class="brand__mark" aria-hidden="true"></span>Data Arena <span class="masthead__sub">portail</span></a>
+  <div class="masthead__search" role="search">
+    <label class="visually-hidden" for="q">Rechercher dans le portail</label>
+    <input id="q" class="input" type="search" placeholder="Rechercher…  ( / )" autocomplete="off" aria-controls="search-results" aria-expanded="false">
+    <div id="search-results" class="search-results" role="listbox" hidden></div>
+  </div>
+  <nav class="masthead__links" aria-label="Outils">
+    <a href="../glossaire.html">Glossaire</a>
+    <a href="../../index.html#application">Application</a>
+    <button class="theme-toggle" type="button" aria-label="Basculer le thème clair / sombre"><span class="theme-toggle__l">Clair</span><span class="theme-toggle__d">Sombre</span></button>
+  </nav>
+  <button class="masthead__menu btn btn--ghost" type="button" aria-expanded="false" aria-controls="spaces-nav">Espaces</button>
+</header>
+<div class="layout">
+  <nav class="spaces-nav" id="spaces-nav" aria-label="Espaces du portail"><ol><li><a href="../01-commencer/index.html"><span class="num">01</span> Commencer ici</a></li>
+<li><a href="../02-carte/index.html"><span class="num">02</span> La grande carte du système</a></li>
+<li><a href="../03-entreprises/index.html"><span class="num">03</span> Comprendre les entreprises</a></li>
+<li><a href="../04-data-engineering/index.html"><span class="num">04</span> Data engineering</a></li>
+<li><a href="../05-data-analysis/index.html"><span class="num">05</span> Data analysis et data science</a></li>
+<li><a href="../06-architecture/index.html"><span class="num">06</span> Architecture et ingénierie logicielle</a></li>
+<li><a href="../07-systemique/index.html"><span class="num">07</span> Pensée systémique</a></li>
+<li><a href="../08-decisions/index.html"><span class="num">08</span> Journal des décisions</a></li>
+<li><a href="../09-musee-erreurs/index.html"><span class="num">09</span> Musée des erreurs</a></li>
+<li><a href="../10-laboratoire/index.html" aria-current="true"><span class="num">10</span> Laboratoire</a></li></ol></nav>
+  <main id="contenu" tabindex="-1">
+<article class="doc" data-minutes='{"directeur": 1, "apprenant": 1, "architecte": 1, "tout": 3}' data-levels-on="true">
+  <header class="doc__head">
+    <nav class="crumbs" aria-label="Fil d'Ariane"><a href="../index.html">Accueil</a> › <a href="index.html">10 · Laboratoire</a></nav>
+    <h1>Expérience 1 · Dix pour cent de trop</h1>
+    <p class="doc__summary">On ajoute 10 %, 20 %, puis 30 % de commandes à un entrepôt. Son service va-t-il se dégrader en proportion ? Prédisez, puis comparez sur vingt saisons simulées.</p>
+    <div class="doc__meta"><span class="reading-time" aria-live="polite">Lecture : 1 min</span><span>Mis à jour le 1er janvier 2027</span><a class="tag" href="../tags.html#laboratoire">laboratoire</a> <a class="tag" href="../tags.html#saturation">saturation</a> <a class="tag" href="../tags.html#loi-de-little">loi de Little</a> <a class="tag" href="../tags.html#files-d-attente">files d&#x27;attente</a> <a class="tag" href="../tags.html#non-linearite">non-linéarité</a> </div>
+    <fieldset class="level-switch" data-levels="directeur apprenant architecte"><legend>Niveau de lecture</legend><label title="2 minutes : utilité, valeur, conséquences"><input type="radio" name="level" value="directeur"> Directeur</label><label title="exemples, analogies, schémas, exercices"><input type="radio" name="level" value="apprenant"> Apprenant</label><label title="mécanismes, décisions, limites, alternatives"><input type="radio" name="level" value="architecte"> Architecte</label><label><input type="radio" name="level" value="tout"> Tout</label></fieldset>
+  </header>
+  
+  <div class="doc__body prose-doc">
+<section data-level="directeur">
+<p class="lede">Une organisation qui tient sans peine une hausse de charge de 10 % peut décrocher à 30 %. La dégradation n'est pas proportionnelle : <strong>les derniers points de charge coûtent beaucoup plus que les premiers</strong>, et la variabilité d'une saison à l'autre explose près du point de rupture.</p>
+<ul>
+<li><strong>Mesuré dans le modèle école</strong> (vingt saisons de six mois) : + 10 % de volume fait perdre 0,9 point d'OTD ; + 20 %, 2,3 points ; + 30 %, 8,8 points en médiane, et une saison sur dix tombe sous 62 %.</li>
+<li><strong>Conséquence pour décider :</strong> une marge de capacité n'est pas du gaspillage. Avant une campagne commerciale, la bonne question n'est pas « combien de commandes en plus ? » mais « à quelle distance sommes-nous du coude ? ».</li>
+<li><strong>Limite :</strong> l'emplacement du coude dépend du modèle ; la forme de la courbe, elle, se retrouve dans toute file d'attente.</li>
+</ul>
+<p>Pour l'éprouver plutôt que le lire, passez au niveau <em>Apprenant</em> : l'expérience vous demande une prédiction avant de montrer le résultat.</p>
+</section>
+
+<section data-level="apprenant">
+<div data-lab="saturation"></div>
+
+<figure class="diagram" data-lab-reveal>
+<svg viewBox="0 0 720 300" role="img" aria-labelledby="sat-dg-t">
+<title id="sat-dg-t">Diagramme causal : le volume augmente l'utilisation, donc l'attente et l'en-cours ; l'utilisation augmente aussi les heures supplémentaires, la fatigue et les absences, qui réduisent la capacité et augmentent encore l'utilisation (boucle de renforcement).</title>
+<defs><marker id="sat-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--fg-2)"/></marker></defs>
+<g class="dg-nodes">
+<rect class="dg-box" x="20" y="40" width="120" height="44" rx="6"/><text class="dg-text" x="80" y="67" text-anchor="middle">Volume</text>
+<rect class="dg-box dg-box--accent" x="230" y="40" width="140" height="44" rx="6"/><text class="dg-text" x="300" y="67" text-anchor="middle">Utilisation</text>
+<rect class="dg-box" x="460" y="40" width="120" height="44" rx="6"/><text class="dg-text" x="520" y="67" text-anchor="middle">Attente</text>
+<rect class="dg-box" x="600" y="120" width="110" height="44" rx="6"/><text class="dg-text" x="655" y="147" text-anchor="middle">En-cours</text>
+<rect class="dg-box" x="230" y="220" width="140" height="44" rx="6"/><text class="dg-text" x="300" y="247" text-anchor="middle">Fatigue</text>
+<rect class="dg-box" x="20" y="220" width="120" height="44" rx="6"/><text class="dg-text" x="80" y="247" text-anchor="middle">Absences</text>
+<rect class="dg-box" x="460" y="150" width="130" height="44" rx="6"/><text class="dg-text" x="525" y="177" text-anchor="middle">Heures sup.</text>
+<rect class="dg-box" x="20" y="130" width="120" height="44" rx="6"/><text class="dg-text" x="80" y="157" text-anchor="middle">Capacité</text>
+</g>
+<g>
+<path class="dg-arrow" d="M140,62 L228,62" marker-end="url(#sat-ah)"/><text class="dg-label" x="210" y="54" style="font-size:18px;font-weight:700;fill:var(--fg)">+</text>
+<path class="dg-arrow" d="M370,62 L458,62" marker-end="url(#sat-ah)"/><text class="dg-label" x="440" y="54" style="font-size:18px;font-weight:700;fill:var(--fg)">+</text>
+<path class="dg-arrow" d="M580,70 Q640,80 650,118" marker-end="url(#sat-ah)"/><text class="dg-label" x="640" y="100" style="font-size:18px;font-weight:700;fill:var(--fg)">+</text>
+<path class="dg-arrow" d="M350,84 Q420,140 458,166" marker-end="url(#sat-ah)"/><text class="dg-label" x="440" y="150" style="font-size:18px;font-weight:700;fill:var(--fg)">+</text>
+<path class="dg-arrow" d="M480,194 Q420,230 372,240" marker-end="url(#sat-ah)"/><text class="dg-label" x="385" y="228" style="font-size:18px;font-weight:700;fill:var(--fg)">+</text>
+<path class="dg-arrow dg-arrow--accent" d="M230,242 L142,242" marker-end="url(#sat-ah)"/><text class="dg-label" x="158" y="234" style="font-size:18px;font-weight:700;fill:var(--fg)">+</text><text class="dg-sub" x="160" y="262">délai</text>
+<path class="dg-arrow" d="M80,220 L80,176" marker-end="url(#sat-ah)"/><text class="dg-label" x="88" y="204" style="font-size:18px;font-weight:700;fill:var(--fg)">−</text>
+<path class="dg-arrow" d="M140,140 Q200,110 236,86" marker-end="url(#sat-ah)"/><text class="dg-label" x="196" y="112" style="font-size:18px;font-weight:700;fill:var(--fg)">−</text>
+</g>
+<text class="dg-text" x="215" y="180" style="fill:var(--accent)">R</text><text class="dg-sub" x="232" y="180">fatigue</text>
+</svg>
+<figcaption><b>Diagramme causal.</b> Chaque flèche se lit « quand la cause augmente, l'effet augmente (+) ou diminue (−) ». La boucle utilisation → heures supplémentaires → fatigue → absences → capacité → utilisation compte deux signes « − » : c'est une boucle de renforcement (R). Elle dort à faible charge et se réveille près de la saturation.</figcaption>
+</figure>
+
+<div class="callout-retenir" data-lab-reveal>
+<p>Près de la saturation, la relation entre charge et attente est <strong>convexe</strong> : chaque point de charge supplémentaire coûte plus que le précédent. Deux conséquences pratiques : une moyenne de charge acceptable peut cacher des semaines inacceptables, et la même hausse de volume n'a pas le même effet selon le point de départ.</p>
+</div>
+
+<p>Pour aller plus loin : <a href="../07-systemique/goulots-et-saturation.html">Goulots, loi de Little et saturation</a> explique pourquoi la courbe a cette forme ; <a href="goulot-qui-se-deplace.html">l'expérience suivante</a> montre ce qui se passe quand on renforce l'endroit qui bloque.</p>
+</section>
+
+<section data-level="architecte">
+<h2 id="protocole">Protocole</h2>
+<table>
+<thead><tr><th>Élément</th><th>Valeur</th></tr></thead>
+<tbody>
+<tr><td>Modèle</td><td>scénario <code>ecole</code>, profil <code>demo</code> (échelle 0,15), 1<sup>er</sup> janvier – 30 juin 2026</td></tr>
+<tr><td>Référence</td><td>aucun levier modifié (volume × 1,0)</td></tr>
+<tr><td>Variantes</td><td><code>volume_multiplier</code> = 1,1 ; 1,2 ; 1,3 ; balayage de 0,6 à 1,6 (15 valeurs)</td></tr>
+<tr><td>Graines</td><td>101 à 120 (vingt saisons), les mêmes pour chaque variante (nombres aléatoires communs)</td></tr>
+<tr><td>Statistiques</td><td>médiane et p10–p90 de la moyenne mensuelle sur six mois ; écart apparié graine par graine</td></tr>
+<tr><td>Reproduire</td><td><code>uv run python tools/lab_precompute.py saturation</code> (≈ 15 s), vérifié par <code>uv run pytest -q tests/lab</code></td></tr>
+</tbody>
+</table>
+<h2 id="ce-que-le-moteur-fait-et-pourquoi-la-courbe-plie">Ce que le moteur fait, et pourquoi la courbe plie</h2>
+<p>Le volume agit par <a class="term" data-term="amincissement">amincissement</a> : les commandes sont tirées au volume maximal puis gardées avec une probabilité proportionnelle au multiplicateur. Les commandes présentes à + 10 % le sont donc aussi à + 30 % : l'écart mesuré vient du surcroît, pas d'un autre tirage. La préparation est une <a class="term" data-term="file fluide">file fluide</a> heure par heure, de capacité « présents × productivité » ; les heures supplémentaires prolongent l'équipe du soir jusqu'à deux heures. L'en-cours non servi passe à la journée suivante : c'est ce report qui rend la réponse non linéaire. À + 30 %, l'en-cours croît encore en fin de période : le système n'est plus stationnaire, et la <a class="term" data-term="loi de Little">loi de Little</a> ne s'applique plus qu'aux moyennes de la période, sans régime établi.</p>
+<p>L'indicateur « utilisation » du moteur rapporte les lignes servies à la capacité nominale de l'équipe : il dépasse 100 % quand des heures supplémentaires sont faites.</p>
+<h2 id="ce-qu-il-faudrait-ajouter-au-moteur">Ce qu'il faudrait ajouter au moteur</h2>
+<ul>
+<li>Une série de <strong>débit</strong> (lignes préparées par jour) et de <strong>temps de séjour</strong> moyen en file, pour vérifier la loi de Little directement dans le laboratoire au lieu de la déduire.</li>
+<li>Un mécanisme de <strong>rejet ou de report de commandes</strong> au-delà d'un en-cours donné, sans lequel les états saturés divergent sans limite.</li>
+</ul>
+</section>
+
+<script src="../assets/lab-data/saturation.js"></script>
+<script src="../assets/widgets/sim-experience.js"></script>
+  </div>
+  <p class="level-missing" hidden></p>
+  <section class="related"><h2 class="related__title">Pages liées</h2><ul><li><a href="../07-systemique/goulots-et-saturation.html"><span class="related__space">07 · Pensée systémique</span><span class="related__name">Goulots, loi de Little et saturation</span><span class="related__sum">Pourquoi le débit d&#x27;un système est fixé par son étape la plus contrainte, pourquoi l&#x27;attente explose quand l&#x27;utilisation approche 100 %, et comment la loi de Little relie ce qu&#x27;on voit (l&#x27;en-cours) à ce que subit le client (le délai).</span></a></li><li><a href="../10-laboratoire/accueil-du-laboratoire.html"><span class="related__space">10 · Laboratoire</span><span class="related__name">Le laboratoire : prédire, puis simuler</span><span class="related__sum">Six expériences courtes sur un entrepôt simulé pour éprouver les grandes intuitions de la pensée systémique : saturation, goulots, optimisation locale, indicateurs, délais, points de levier. On prédit d&#x27;abord, on regarde ensuite.</span></a></li><li><a href="../04-data-engineering/moteur-de-simulation.html"><span class="related__space">04 · Data engineering</span><span class="related__name">Le moteur de simulation</span><span class="related__sum">Pourquoi les données de Data Arena sont produites par un moteur causal, comment il fonctionne (stocks, flux, files d&#x27;attente, nombres aléatoires communs) et ce qu&#x27;il ne sait pas faire.</span></a></li><li><a href="../10-laboratoire/goulot-qui-se-deplace.html"><span class="related__space">10 · Laboratoire</span><span class="related__name">Expérience 2 · Le goulot qui se déplace</span><span class="related__sum">Une équipe bloque : on la renforce. De combien le résultat global s&#x27;améliore-t-il, et où se loge ensuite le retard ? Prédisez, puis comparez sur vingt saisons simulées.</span></a></li></ul></section>
+  <nav class="prevnext" aria-label="Pages voisines"><a class="prev" href="accueil-du-laboratoire.html"><span>Précédent</span>Le laboratoire : prédire, puis simuler</a><a class="next" href="goulot-qui-se-deplace.html"><span>Suivant</span>Expérience 2 · Le goulot qui se déplace</a></nav>
+</article></main>
+  <aside class="layout__aside"><nav class="toc" aria-label="Sur cette page"><div class="toc__title">Sur cette page</div><ol><li class="toc-h2" data-level="architecte"><a href="#protocole">Protocole</a></li><li class="toc-h2" data-level="architecte"><a href="#ce-que-le-moteur-fait-et-pourquoi-la-courbe-plie">Ce que le moteur fait, et pourquoi la courbe plie</a></li><li class="toc-h2" data-level="architecte"><a href="#ce-qu-il-faudrait-ajouter-au-moteur">Ce qu&#x27;il faudrait ajouter au moteur</a></li></ol></nav></aside>
+</div>
+<footer class="colophon"><p>Data Arena · portail local, hors ligne · construit le 1er janvier 2027 · données entièrement fictives</p></footer>
+<script src="../assets/glossary-data.js"></script>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/portal.js"></script>
+
+</body>
+</html>

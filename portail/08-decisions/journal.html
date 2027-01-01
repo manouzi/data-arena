@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Journal des décisions · Data Arena</title>
+<meta name="description" content="Les décisions qui engagent Data Arena : leur contexte, les options pesées, les raisons du choix, leurs conséquences et ce qui justifierait d&#x27;y revenir.">
+<meta name="color-scheme" content="light dark">
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem("da.theme") || "auto";
+      var dark = t === "dark" || (t === "auto" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+      document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+      document.documentElement.setAttribute("data-level", localStorage.getItem("da.level") || "apprenant");
+    } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+  })();
+</script>
+<link rel="stylesheet" href="../assets/shared/tokens.css">
+<link rel="stylesheet" href="../assets/shared/base.css">
+<link rel="stylesheet" href="../assets/shared/components.css">
+<link rel="stylesheet" href="../assets/portal.css">
+</head>
+<body class="page-doc" data-root="../">
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<header class="masthead">
+  <a class="masthead__brand" href="../index.html"><span class="brand__mark" aria-hidden="true"></span>Data Arena <span class="masthead__sub">portail</span></a>
+  <div class="masthead__search" role="search">
+    <label class="visually-hidden" for="q">Rechercher dans le portail</label>
+    <input id="q" class="input" type="search" placeholder="Rechercher…  ( / )" autocomplete="off" aria-controls="search-results" aria-expanded="false">
+    <div id="search-results" class="search-results" role="listbox" hidden></div>
+  </div>
+  <nav class="masthead__links" aria-label="Outils">
+    <a href="../glossaire.html">Glossaire</a>
+    <a href="../../index.html#application">Application</a>
+    <button class="theme-toggle" type="button" aria-label="Basculer le thème clair / sombre"><span class="theme-toggle__l">Clair</span><span class="theme-toggle__d">Sombre</span></button>
+  </nav>
+  <button class="masthead__menu btn btn--ghost" type="button" aria-expanded="false" aria-controls="spaces-nav">Espaces</button>
+</header>
+<div class="layout">
+  <nav class="spaces-nav" id="spaces-nav" aria-label="Espaces du portail"><ol><li><a href="../01-commencer/index.html"><span class="num">01</span> Commencer ici</a></li>
+<li><a href="../02-carte/index.html"><span class="num">02</span> La grande carte du système</a></li>
+<li><a href="../03-entreprises/index.html"><span class="num">03</span> Comprendre les entreprises</a></li>
+<li><a href="../04-data-engineering/index.html"><span class="num">04</span> Data engineering</a></li>
+<li><a href="../05-data-analysis/index.html"><span class="num">05</span> Data analysis et data science</a></li>
+<li><a href="../06-architecture/index.html"><span class="num">06</span> Architecture et ingénierie logicielle</a></li>
+<li><a href="../07-systemique/index.html"><span class="num">07</span> Pensée systémique</a></li>
+<li><a href="../08-decisions/index.html" aria-current="true"><span class="num">08</span> Journal des décisions</a></li>
+<li><a href="../09-musee-erreurs/index.html"><span class="num">09</span> Musée des erreurs</a></li>
+<li><a href="../10-laboratoire/index.html"><span class="num">10</span> Laboratoire</a></li></ol></nav>
+  <main id="contenu" tabindex="-1">
+<article class="doc" data-minutes='{"tout": 7}' data-levels-on="false">
+  <header class="doc__head">
+    <nav class="crumbs" aria-label="Fil d'Ariane"><a href="../index.html">Accueil</a> › <a href="index.html">08 · Journal des décisions</a></nav>
+    <h1>Journal des décisions</h1>
+    <p class="doc__summary">Les décisions qui engagent Data Arena : leur contexte, les options pesées, les raisons du choix, leurs conséquences et ce qui justifierait d&#x27;y revenir.</p>
+    <div class="doc__meta"><span class="reading-time" aria-live="polite">Lecture : 7 min</span><span>Mis à jour le 1er janvier 2027</span><a class="tag" href="../tags.html#architecture">architecture</a> <a class="tag" href="../tags.html#decision">décision</a> <a class="tag" href="../tags.html#organisation">organisation</a> </div>
+    
+  </header>
+  <aside class="two-minutes" aria-label="En deux minutes"><div class="two-minutes__label">En deux minutes</div><p>Les décisions qui engagent Data Arena : leur contexte, les options pesées, les raisons du choix, leurs conséquences et ce qui justifierait d&#x27;y revenir.</p></aside>
+  <div class="doc__body prose-doc">
+<p class="lede">Une décision d'architecture est un pari sur l'avenir. L'écrire, c'est se donner les moyens de la contester plus tard avec de meilleurs arguments que « c'était comme ça ». Chaque entrée suit la même structure : contexte, problème, options, critères, décision, raisons, conséquences, et surtout <strong>conditions de révision</strong> — les signaux qui devraient nous faire changer d'avis.</p>
+
+<div class="callout-retenir">
+<p><strong>À retenir</strong> — Une bonne décision se juge sur la qualité du raisonnement au moment où elle a été prise, avec l'information disponible, pas seulement sur son résultat. Le journal sert à distinguer « mauvaise décision » de « bonne décision, malchance » — exactement la distinction que les missions de Data Arena vous demanderont de faire.</p>
+</div>
+
+<article class="decision" id="dec-001">
+<h2 id="dec-001-un-moteur-causal-trois-usages">DEC-001 · Un moteur causal, trois usages</h2>
+<p class="decision-meta">2027-01-01 · Livraison 0 · Réversibilité : faible (décision structurante)</p>
+<dl>
+<dt>Contexte</dt><dd>Le mandat décrit un simulateur de missions où « la plateforme possède une connaissance contrôlée des événements réellement simulés », et séparément un laboratoire où l'on modifie des paramètres pour observer les conséquences.</dd>
+<dt>Problème</dt><dd>Si les données de mission sont fabriquées par un script et le laboratoire par un autre modèle, les deux divergent : le joueur apprend dans le laboratoire une dynamique qui n'est pas celle qu'il a investiguée, et la plateforme ne peut pas évaluer une recommandation autrement que par une grille figée.</dd>
+<dt>Options</dt><dd>(a) Jeux de données écrits à la main avec anomalies injectées ; (b) générateur statistique par table (distributions plausibles) ; (c) <strong>modèle causal exécutable</strong> de l'entreprise, dont les tables sont la trace.</dd>
+<dt>Critères</dt><dd>Cohérence métier profonde, capacité à évaluer des décisions, coût de création d'une nouvelle mission, adéquation avec la pensée systémique, effort de construction.</dd>
+<dt>Décision</dt><dd>Option (c). Le moteur génère l'historique (missions), rejoue le futur avec les décisions du joueur (<a class="term" data-term="contrefactuel">contrefactuel</a>), et expose ses leviers (laboratoire).</dd>
+<dt>Raisons</dt><dd>Les tables d'un modèle causal sont cohérentes par construction (une livraison ne peut pas précéder son expédition parce que le modèle ne le permet pas). Une recommandation peut être <em>simulée</em> au lieu d'être comparée à un corrigé. Une même entreprise peut porter plusieurs missions. Et le modèle lui-même devient un objet d'apprentissage systémique : stocks, flux, délais, boucles.</dd>
+<dt>Conséquences</dt><dd>Effort initial élevé sur le moteur ; calibrage nécessaire pour que les ordres de grandeur soient crédibles ; risque que le joueur apprenne les simplifications du modèle (à expliciter dans chaque page « limites du modèle »).</dd>
+<dt>Révision si</dt><dd>Le coût de modélisation d'une nouvelle entreprise dépasse durablement la valeur des missions qu'elle porte (signal : plus de deux semaines de travail pour une entreprise qui ne porte qu'une mission) ; ou si les joueurs exploitent des artefacts du modèle plutôt que des raisonnements métier.</dd>
+</dl>
+</article>
+
+<article class="decision" id="dec-002">
+<h2 id="dec-002-duckdb-pour-les-donnees-du-joueur-sqlite-pour-la-progression-pas-de-postgresql-au-depart">DEC-002 · DuckDB pour les données du joueur, SQLite pour la progression, pas de PostgreSQL au départ</h2>
+<p class="decision-meta">2027-01-01 · Livraison 0 · Réversibilité : élevée</p>
+<dl>
+<dt>Contexte</dt><dd>Le mandat propose PostgreSQL, DuckDB, Parquet, Polars. L'application est mono-utilisateur, locale, et son cœur est l'analyse.</dd>
+<dt>Options</dt><dd>(a) PostgreSQL pour tout ; (b) PostgreSQL pour l'état, DuckDB pour l'analyse ; (c) <strong>DuckDB (lecture seule) pour l'analyse, SQLite pour l'état</strong>.</dd>
+<dt>Critères</dt><dd>Simplicité de démarrage (aucun service à administrer), performance analytique, sécurité de l'espace SQL du joueur, transférabilité de la compétence SQL, robustesse de la progression.</dd>
+<dt>Décision</dt><dd>Option (c). Une base <a class="term" data-term="DuckDB">DuckDB</a> par profil de données, ouverte en lecture seule pour les requêtes du joueur ; un fichier SQLite pour la progression, sauvegardé à chaque démarrage.</dd>
+<dt>Raisons</dt><dd>DuckDB est un moteur <a class="term" data-term="OLAP">analytique</a> en processus : agrégations sur des millions de lignes en quelques dizaines de millisecondes, sans serveur. Son SQL est très proche de PostgreSQL, ce qui préserve le transfert de compétence. SQLite est le choix standard pour un état applicatif local. Pas de service à lancer, rien à exposer.</dd>
+<dt>Conséquences</dt><dd>Pas de concurrence d'écriture multi-utilisateur (inutile ici). Les missions qui porteront sur l'administration d'une base transactionnelle, l'indexation ou les verrous auront besoin d'un PostgreSQL dédié, lancé à la demande par la mission.</dd>
+<dt>Révision si</dt><dd>Une mission exige des fonctionnalités transactionnelles (verrous, réplication, rôles) ; ou si Data Arena devient multi-utilisateur.</dd>
+</dl>
+</article>
+
+<article class="decision" id="dec-003">
+<h2 id="dec-003-interface-en-preact-htm-vendorises-sans-etape-de-construction">DEC-003 · Interface en Preact + htm vendorisés, sans étape de construction</h2>
+<p class="decision-meta">2027-01-01 · Livraison 0 · Réversibilité : moyenne</p>
+<dl>
+<dt>Contexte</dt><dd>Le mandat propose React et TypeScript. La machine n'a pas Node.js pour le compte de travail, et le produit doit rester relançable « dans plusieurs années ».</dd>
+<dt>Options</dt><dd>(a) React + TypeScript + Vite ; (b) JavaScript sans bibliothèque ; (c) <strong>Preact 11 + htm</strong>, fichiers copiés dans le dépôt, modules ES natifs du navigateur.</dd>
+<dt>Critères</dt><dd>Durabilité (le projet doit démarrer dans cinq ans sans réinstaller une chaîne d'outils), lisibilité du code par un apprenant, productivité pour une interface riche, poids, absence de dépendance réseau.</dd>
+<dt>Décision</dt><dd>Option (c) : le modèle de composants de React (état, effets, composition) avec 17 Ko de bibliothèque, sans compilation. Le code source est exactement ce que le navigateur exécute.</dd>
+<dt>Raisons</dt><dd>Une chaîne de construction JavaScript vieillit vite : ce qui compile aujourd'hui échoue souvent dans trois ans. Ici, ouvrir un fichier suffit pour comprendre et modifier un écran. Les compétences restent transférables vers React (même API).</dd>
+<dt>Compromis accepté</dt><dd>Pas de vérification de types statique. Atténuation : composants petits, contrats d'API documentés, tests de parcours dans un vrai navigateur.</dd>
+<dt>Révision si</dt><dd>L'interface dépasse ≈ 15 000 lignes ou plusieurs contributeurs y travaillent en même temps : TypeScript et une construction deviennent alors rentables.</dd>
+</dl>
+</article>
+
+<article class="decision" id="dec-004">
+<h2 id="dec-004-evaluer-sans-ia-livrable-structure-contrefactuel-auto-evaluation-guidee">DEC-004 · Évaluer sans IA : livrable structuré, contrefactuel, auto-évaluation guidée</h2>
+<p class="decision-meta">2027-01-01 · Livraison 0 · Réversibilité : moyenne</p>
+<dl>
+<dt>Contexte</dt><dd>Le produit doit fonctionner sans API payante et sans modèle local. Or juger un raisonnement en texte libre est précisément ce que l'informatique classique fait mal.</dd>
+<dt>Options</dt><dd>(a) Questionnaire à choix multiples ; (b) texte libre analysé par mots-clés ; (c) <strong>livrable structuré</strong> (causes localisées et datées, impacts chiffrés, définition de KPI, décisions), complété d'un mémo en texte libre auto-évalué sur des critères observables.</dd>
+<dt>Décision</dt><dd>Option (c). Ce qui est vérifiable est vérifié automatiquement (nature <em>auto</em>) ; ce qui relève du jugement est présenté comme tel (nature <em>self</em>), avec des exemples de bon et de mauvais travail. Les décisions sont évaluées par simulation de leurs effets.</dd>
+<dt>Raisons</dt><dd>Un QCM révèle l'espace des réponses ; les mots-clés récompensent le vocabulaire plutôt que le raisonnement. Un diagnostic structuré oblige à faire le vrai travail — <em>où</em>, <em>quand</em>, <em>combien</em> — et se compare objectivement à la vérité de simulation, avec des tolérances qui acceptent plusieurs méthodes.</dd>
+<dt>Risque</dt><dd>« Jouer la grille » : tout déclarer pour tout attraper. Parade : les affirmations fausses coûtent des points, et les pistes écartées à raison en rapportent.</dd>
+<dt>Révision si</dt><dd>Les tests montrent que des livrables médiocres obtiennent de bons scores (ou l'inverse) ; un modèle local évaluateur pourrait alors compléter la grille, en option.</dd>
+</dl>
+</article>
+
+<article class="decision" id="dec-005">
+<h2 id="dec-005-une-verite-scellee-pour-proteger-le-plaisir-de-la-decouverte">DEC-005 · Une vérité scellée pour protéger le plaisir de la découverte</h2>
+<p class="decision-meta">2027-01-01 · Livraison 0 · Réversibilité : élevée</p>
+<dl>
+<dt>Problème</dt><dd>Le premier joueur est aussi le directeur du projet (il doit pouvoir tout comprendre) mais il joue (il ne doit pas connaître les solutions).</dd>
+<dt>Décision</dt><dd>Tout ce qui révèle une cause vit dans <code>sealed/</code>. L'API ne le sert qu'après soumission ; le code générique du moteur décrit des mécanismes possibles sans dire lesquels sont actifs ; un contrôle automatique (<code>tools/check_no_spoilers.py</code>) vérifie que le portail et l'interface ne contiennent aucun terme révélateur ; les comptes rendus de l'équipe n'en parlent pas ; le testeur indépendant ne lit pas ce dossier.</dd>
+<dt>Limite assumée</dt><dd>Ce n'est pas un coffre-fort : les fichiers sont lisibles sur le disque. La protection vise la découverte accidentelle, pas la tricherie volontaire — on ne triche pas contre soi-même par erreur.</dd>
+</dl>
+</article>
+
+<article class="decision" id="dec-006">
+<h2 id="dec-006-organisation-de-l-equipe-sous-agents-isoles-propriete-des-fichiers-contrats-ecrits">DEC-006 · Organisation de l'équipe : sous-agents isolés, propriété des fichiers, contrats écrits</h2>
+<p class="decision-meta">2027-01-01 · Livraison 0 · Réversibilité : élevée</p>
+<dl>
+<dt>Contexte</dt><dd>Le mandat demande d'utiliser Claude Code Agent Teams. La fonctionnalité n'est pas disponible dans cette installation (aucun outil de création d'équipe).</dd>
+<dt>Décision</dt><dd>Utiliser la délégation native : cinq sous-agents spécialisés lancés en parallèle, chacun dans son propre <a class="term" data-term="worktree">worktree Git</a>, avec un propriétaire unique par fichier et un document de contrats (<code>CONTRACTS.md</code>) qui fixe identifiants, formats et API avant toute écriture de code. Le Team Lead intègre.</dd>
+<dt>Raisons</dt><dd>Le parallélisme ne paie que si les interfaces sont fixées avant ; sinon on paie en intégration ce qu'on a gagné en vitesse. Fixer les identifiants (entrepôts, transporteurs, statuts) permet au moteur et au contenu d'être écrits simultanément sans se contredire.</dd>
+<dt>Révision si</dt><dd>Agent Teams devient disponible (messagerie directe entre agents) ; ou si l'intégration coûte plus que le travail parallèle n'a rapporté.</dd>
+</dl>
+</article>
+
+<article class="decision" id="dec-007">
+<h2 id="dec-007-outils-installes-au-niveau-utilisateur-rien-au-niveau-systeme">DEC-007 · Outils installés au niveau utilisateur, rien au niveau système</h2>
+<p class="decision-meta">2027-01-01 · Livraison 0 · Réversibilité : élevée</p>
+<dl>
+<dt>Contexte</dt><dd>Le module Python de création d'environnements virtuels n'est pas installé sur la machine et ne figure pas dans la liste des paquets installables sans mot de passe.</dd>
+<dt>Décision</dt><dd>Installer <code>uv</code> (gestionnaire Python d'Astral) dans <code>~/.local/bin</code> et créer l'environnement du projet avec lui ; installer Chromium pour Playwright dans le cache utilisateur. Aucun service système, aucun changement de permission.</dd>
+<dt>Conséquence</dt><dd>Le projet se réinstalle avec <code>bin/arena setup</code> ; la version exacte des dépendances est figée par <code>uv.lock</code>.</dd>
+</dl>
+</article>
+  </div>
+  <p class="level-missing" hidden></p>
+  <section class="related"><h2 class="related__title">Pages liées</h2><ul><li><a href="../02-carte/carte-du-produit.html"><span class="related__space">02 · La grande carte du système</span><span class="related__name">La grande carte du produit</span><span class="related__sum">Data Arena vu comme un système : ses composants, ce qui circule entre eux, où se trouvent les stocks, et ce qui se passerait si l&#x27;on modifiait chacun d&#x27;eux.</span></a></li><li><a href="../09-musee-erreurs/livraison-0.html"><span class="related__space">09 · Musée des erreurs</span><span class="related__name">Salle 1 — Les erreurs de la fondation et de la première intégration</span><span class="related__sum">Les erreurs réellement commises pendant la mise en place de l&#x27;équipe et des fondations : comment elles sont arrivées, comment on les a vues, ce qu&#x27;elles enseignent ailleurs.</span></a></li><li><a href="../06-architecture/moteur-du-produit.html"><span class="related__space">06 · Architecture et ingénierie logicielle</span><span class="related__name">Le moteur du produit : API, bac à sable SQL, progression, évaluation</span><span class="related__sum">Comment l&#x27;application reçoit une requête SQL, la protège, garde votre progression et note un livrable sans jamais prétendre juger ce qu&#x27;elle ne peut pas vérifier.</span></a></li><li><a href="../06-architecture/design-system.html"><span class="related__space">06 · Architecture et ingénierie logicielle</span><span class="related__name">Le design system « Atlas »</span><span class="related__sum">Pourquoi l&#x27;interface et le portail ressemblent à un carnet de terrain : trois directions explorées, la décision, les jetons, la typographie, les couleurs vérifiées par calcul, les composants, les graphiques et l&#x27;accessibilité.</span></a></li></ul></section>
+  <nav class="prevnext" aria-label="Pages voisines"></nav>
+</article></main>
+  <aside class="layout__aside"><nav class="toc" aria-label="Sur cette page"><div class="toc__title">Sur cette page</div><ol><li class="toc-h2"><a href="#dec-001-un-moteur-causal-trois-usages">DEC-001 · Un moteur causal, trois usages</a></li><li class="toc-h2"><a href="#dec-002-duckdb-pour-les-donnees-du-joueur-sqlite-pour-la-progression-pas-de-postgresql-au-depart">DEC-002 · DuckDB pour les données du joueur, SQLite pour la progression, pas de PostgreSQL au départ</a></li><li class="toc-h2"><a href="#dec-003-interface-en-preact-htm-vendorises-sans-etape-de-construction">DEC-003 · Interface en Preact + htm vendorisés, sans étape de construction</a></li><li class="toc-h2"><a href="#dec-004-evaluer-sans-ia-livrable-structure-contrefactuel-auto-evaluation-guidee">DEC-004 · Évaluer sans IA : livrable structuré, contrefactuel, auto-évaluation guidée</a></li><li class="toc-h2"><a href="#dec-005-une-verite-scellee-pour-proteger-le-plaisir-de-la-decouverte">DEC-005 · Une vérité scellée pour protéger le plaisir de la découverte</a></li><li class="toc-h2"><a href="#dec-006-organisation-de-l-equipe-sous-agents-isoles-propriete-des-fichiers-contrats-ecrits">DEC-006 · Organisation de l&#x27;équipe : sous-agents isolés, propriété des fichiers, contrats écrits</a></li><li class="toc-h2"><a href="#dec-007-outils-installes-au-niveau-utilisateur-rien-au-niveau-systeme">DEC-007 · Outils installés au niveau utilisateur, rien au niveau système</a></li></ol></nav></aside>
+</div>
+<footer class="colophon"><p>Data Arena · portail local, hors ligne · construit le 1er janvier 2027 · données entièrement fictives</p></footer>
+<script src="../assets/glossary-data.js"></script>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/portal.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le moteur de simulation · Data Arena</title>
+<meta name="description" content="Pourquoi les données de Data Arena sont produites par un moteur causal, comment il fonctionne (stocks, flux, files d&#x27;attente, nombres aléatoires communs) et ce qu&#x27;il ne sait pas faire.">
+<meta name="color-scheme" content="light dark">
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem("da.theme") || "auto";
+      var dark = t === "dark" || (t === "auto" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+      document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+      document.documentElement.setAttribute("data-level", localStorage.getItem("da.level") || "apprenant");
+    } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+  })();
+</script>
+<link rel="stylesheet" href="../assets/shared/tokens.css">
+<link rel="stylesheet" href="../assets/shared/base.css">
+<link rel="stylesheet" href="../assets/shared/components.css">
+<link rel="stylesheet" href="../assets/portal.css">
+</head>
+<body class="page-doc" data-root="../">
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<header class="masthead">
+  <a class="masthead__brand" href="../index.html"><span class="brand__mark" aria-hidden="true"></span>Data Arena <span class="masthead__sub">portail</span></a>
+  <div class="masthead__search" role="search">
+    <label class="visually-hidden" for="q">Rechercher dans le portail</label>
+    <input id="q" class="input" type="search" placeholder="Rechercher…  ( / )" autocomplete="off" aria-controls="search-results" aria-expanded="false">
+    <div id="search-results" class="search-results" role="listbox" hidden></div>
+  </div>
+  <nav class="masthead__links" aria-label="Outils">
+    <a href="../glossaire.html">Glossaire</a>
+    <a href="../../index.html#application">Application</a>
+    <button class="theme-toggle" type="button" aria-label="Basculer le thème clair / sombre"><span class="theme-toggle__l">Clair</span><span class="theme-toggle__d">Sombre</span></button>
+  </nav>
+  <button class="masthead__menu btn btn--ghost" type="button" aria-expanded="false" aria-controls="spaces-nav">Espaces</button>
+</header>
+<div class="layout">
+  <nav class="spaces-nav" id="spaces-nav" aria-label="Espaces du portail"><ol><li><a href="../01-commencer/index.html"><span class="num">01</span> Commencer ici</a></li>
+<li><a href="../02-carte/index.html"><span class="num">02</span> La grande carte du système</a></li>
+<li><a href="../03-entreprises/index.html"><span class="num">03</span> Comprendre les entreprises</a></li>
+<li><a href="../04-data-engineering/index.html" aria-current="true"><span class="num">04</span> Data engineering</a></li>
+<li><a href="../05-data-analysis/index.html"><span class="num">05</span> Data analysis et data science</a></li>
+<li><a href="../06-architecture/index.html"><span class="num">06</span> Architecture et ingénierie logicielle</a></li>
+<li><a href="../07-systemique/index.html"><span class="num">07</span> Pensée systémique</a></li>
+<li><a href="../08-decisions/index.html"><span class="num">08</span> Journal des décisions</a></li>
+<li><a href="../09-musee-erreurs/index.html"><span class="num">09</span> Musée des erreurs</a></li>
+<li><a href="../10-laboratoire/index.html"><span class="num">10</span> Laboratoire</a></li></ol></nav>
+  <main id="contenu" tabindex="-1">
+<article class="doc" data-minutes='{"directeur": 1, "apprenant": 3, "architecte": 3, "tout": 8}' data-levels-on="true">
+  <header class="doc__head">
+    <nav class="crumbs" aria-label="Fil d'Ariane"><a href="../index.html">Accueil</a> › <a href="index.html">04 · Data engineering</a></nav>
+    <h1>Le moteur de simulation</h1>
+    <p class="doc__summary">Pourquoi les données de Data Arena sont produites par un moteur causal, comment il fonctionne (stocks, flux, files d&#x27;attente, nombres aléatoires communs) et ce qu&#x27;il ne sait pas faire.</p>
+    <div class="doc__meta"><span class="reading-time" aria-live="polite">Lecture : 3 min</span><span>Mis à jour le 1er janvier 2027</span><a class="tag" href="../tags.html#simulation">simulation</a> <a class="tag" href="../tags.html#causalite">causalité</a> <a class="tag" href="../tags.html#files-d-attente">files d&#x27;attente</a> <a class="tag" href="../tags.html#contrefactuel">contrefactuel</a> <a class="tag" href="../tags.html#reproductibilite">reproductibilité</a> <a class="tag" href="../tags.html#duckdb">DuckDB</a> </div>
+    <fieldset class="level-switch" data-levels="directeur apprenant architecte"><legend>Niveau de lecture</legend><label title="2 minutes : utilité, valeur, conséquences"><input type="radio" name="level" value="directeur"> Directeur</label><label title="exemples, analogies, schémas, exercices"><input type="radio" name="level" value="apprenant"> Apprenant</label><label title="mécanismes, décisions, limites, alternatives"><input type="radio" name="level" value="architecte"> Architecte</label><label><input type="radio" name="level" value="tout"> Tout</label></fieldset>
+  </header>
+  
+  <div class="doc__body prose-doc">
+<section data-level="directeur">
+  <h2 id="en-une-minute">En une minute</h2>
+  <p>Les chiffres que vous analysez dans Data Arena ne sont pas tirés au hasard ligne par ligne : ils sont
+  <strong>fabriqués par une petite entreprise simulée</strong>. Des clients passent des commandes, des équipes les
+  préparent, des transporteurs les livrent, des logiciels enregistrent ce qu'ils voient. Les tableaux de bord
+  sont le reflet de ce fonctionnement, avec ses imperfections.</p>
+
+  <h3 id="le-probleme">Le problème</h3>
+  <p>Pour apprendre à expliquer un indicateur qui se dégrade, il faut des données où <em>il existe une vraie
+  explication</em>, connue de quelqu'un, et où les décisions ont des conséquences mesurables. Des données
+  réelles posent des problèmes de confidentialité et n'offrent jamais la réponse ; des données aléatoires
+  n'ont pas de causes.</p>
+
+  <h3 id="a-quoi-sert-le-moteur">À quoi sert le moteur</h3>
+  <ul>
+    <li>Produire des systèmes sources crédibles (ventes, entrepôt, transport, ressources humaines).</li>
+    <li>Savoir, pour chaque écart, <strong>ce qui l'a réellement causé</strong> et dans quelle proportion.</li>
+    <li>Répondre à « et si ? » : rejouer le même monde avec une décision différente et comparer.</li>
+  </ul>
+
+  <h3 id="ce-qu-il-faut-retenir">Ce qu'il faut retenir</h3>
+  <ul>
+    <li>Un monde simulé est un <strong>modèle</strong>, pas la réalité : il est utile parce qu'il est cohérent
+    et vérifiable, pas parce qu'il est exhaustif.</li>
+    <li>La même graine redonne exactement les mêmes données : un résultat peut être rejoué et contrôlé.</li>
+    <li>Près de la saturation, un petit surcroît de charge fait exploser les délais. C'est une propriété des
+    files d'attente, pas une bizarrerie des données.</li>
+  </ul>
+
+  <h3 id="ailleurs">Ailleurs</h3>
+  <p>La même démarche sert à dimensionner un centre d'appels, un service d'urgences ou un guichet : on simule
+  avant d'embaucher, d'investir ou de changer une règle.</p>
+</section>
+
+<section data-level="apprenant">
+  <h2 id="comment-le-moteur-fabrique-vos-donnees">Comment le moteur fabrique vos données</h2>
+
+  <h3 id="pourquoi-ce-probleme-existe">Pourquoi ce problème existe</h3>
+  <p>Une analyse de données n'a de valeur que si l'on peut <strong>vérifier</strong> qu'elle a trouvé la bonne
+  cause. Dans une vraie entreprise, personne ne connaît la vérité avec certitude. Le moteur inverse la
+  situation : la vérité est connue (et scellée), vos conclusions peuvent donc être comparées à elle.</p>
+
+  <h3 id="un-moteur-causal-plutot-qu-un-generateur-de-lignes">Un moteur causal plutôt qu'un générateur de lignes</h3>
+  <p>Un générateur classique tire chaque colonne d'une distribution : « 93 % de livraisons à l'heure ». Le
+  taux est alors une <em>entrée</em>. Dans un moteur causal, le taux est une <em>sortie</em> : il résulte de
+  l'arrivée des commandes, du nombre de préparateurs présents, des horaires d'enlèvement et du transit.
+  Changer une de ces causes change l'indicateur, et seulement à travers ces mécanismes.</p>
+
+  <h3 id="stocks-et-flux">Stocks et flux</h3>
+  <p>Tout le monde simulé se décrit avec deux notions de <dfn data-term="dynamique des systèmes">dynamique des
+  systèmes</dfn> :</p>
+  <ul>
+    <li>un <dfn data-term="stock (système)">stock</dfn> est une quantité qui s'accumule : articles en rayon,
+    lignes en attente de préparation, colis en transit ;</li>
+    <li>un <dfn data-term="flux">flux</dfn> remplit ou vide un stock : commandes qui arrivent, lignes préparées
+    par heure, colis remis au transporteur.</li>
+  </ul>
+  <p>Un stock ne change que par ses flux : l'en-cours de préparation de ce soir est celui de ce matin, plus les
+  lignes arrivées, moins les lignes préparées. Cette comptabilité est vérifiée par les tests du moteur.</p>
+
+  <h3 id="l-entrepot-ecole">L'entrepôt école</h3>
+  <p>Le scénario <code>ecole</code>, utilisé par le laboratoire, ne contient <strong>aucune cause cachée</strong> :
+  deux entrepôts (A et B), deux équipes (matin 6 h–14 h, soir 14 h–22 h), deux transporteurs, deux zones de
+  livraison. On y fait varier un seul curseur, le volume de commandes, et on mesure l'attente moyenne avant
+  préparation à l'entrepôt A (six mois simulés, graine de référence) :</p>
+  <table>
+    <thead><tr><th>Volume</th><th>Utilisation des préparateurs</th><th>Attente moyenne d'une ligne</th></tr></thead>
+    <tbody>
+      <tr><td>× 0,8</td><td>56 %</td><td>2,4 h</td></tr>
+      <tr><td>× 1,0</td><td>69 %</td><td>3,2 h</td></tr>
+      <tr><td>× 1,2</td><td>86 %</td><td>6,7 h</td></tr>
+      <tr><td>× 1,3</td><td>94 %</td><td>11,9 h</td></tr>
+      <tr><td>× 1,4</td><td>98 %</td><td>51,7 h</td></tr>
+    </tbody>
+  </table>
+  <p>Entre × 0,8 et × 1,0, un quart de charge en plus ajoute moins d'une heure d'attente. Entre × 1,3 et × 1,4,
+  8 % de charge en plus multiplie l'attente par quatre : c'est la <dfn data-term="non-linéarité près de la saturation">non-linéarité près de la saturation</dfn>.</p>
+
+  <h3 id="files-d-attente-pourquoi-l-attente-explose">Files d'attente : pourquoi l'attente explose</h3>
+  <p>Quand l'utilisation ρ approche 1, la moindre irrégularité (un pic d'arrivées, une absence) crée un retard
+  que la capacité restante met très longtemps à résorber. Dans les modèles simples, l'attente moyenne croît comme
+  ρ / (1 − ρ) : elle double entre 80 % et 89 %, puis double encore entre 89 % et 94 %. Le moteur n'impose pas
+  cette formule ; elle émerge de la simulation heure par heure.</p>
+  <p>La <dfn data-term="loi de Little">loi de Little</dfn> relie trois grandeurs mesurables : en-cours moyen =
+  débit × délai moyen. Sur l'entrepôt école, l'en-cours mesuré et le produit débit × délai concordent à 1 à 7 %
+  près tant que le système n'est pas saturé. C'est un test de plausibilité du moteur, et un outil de tous les
+  jours : si deux des trois grandeurs sont connues, la troisième l'est aussi.</p>
+
+  <h3 id="et-si-les-contrefactuels">« Et si ? » : les contrefactuels</h3>
+  <p>Un <dfn data-term="contrefactuel">contrefactuel</dfn> répond à la question « que se serait-il passé si… ».
+  Le moteur rejoue le monde en changeant un levier (une équipe plus nombreuse, une règle de priorité) et compare.
+  Pour que la comparaison soit juste, il utilise des <dfn data-term="nombres aléatoires communs">nombres aléatoires
+  communs</dfn> : le même client passe la même commande à la même heure dans les deux versions, seul le levier
+  diffère. Sans cela, l'écart mesuré mélangerait l'effet de la décision et le hasard.</p>
+
+  <h3 id="reproductibilite">Reproductibilité</h3>
+  <p>Même profil, même scénario, même graine, mêmes leviers : mêmes données, à l'octet logique près. Une
+  <dfn data-term="empreinte">empreinte</dfn> (hachage des tableaux triés) le vérifie automatiquement.</p>
+
+  <h3 id="que-se-passerait-il-sans-moteur">Que se passerait-il sans moteur ?</h3>
+  <p>Sans moteur causal, il n'y aurait ni vraie cause à découvrir, ni décision évaluable : les missions se
+  réduiraient à des devinettes sur des chiffres arbitraires.</p>
+
+  <h3 id="a-retenir">À retenir</h3>
+  <ul>
+    <li>Un indicateur est la sortie d'un système de stocks et de flux.</li>
+    <li>Près de la saturation, les délais réagissent de façon très non linéaire à la charge.</li>
+    <li>Comparer deux scénarios exige les mêmes tirages aléatoires.</li>
+  </ul>
+</section>
+
+<section data-level="architecte">
+  <h2 id="architecture-du-moteur">Architecture du moteur</h2>
+
+  <h3 id="place-dans-le-systeme">Place dans le système</h3>
+  <p>Le module Python <code>arena.sim</code> est en amont de tout le reste. Il écrit une base DuckDB par profil
+  (schémas <code>erp</code>, <code>wms</code>, <code>tms</code>, <code>hr</code>, <code>ref</code>, <code>bi</code>,
+  chaque table et chaque colonne commentée), un <code>manifest.json</code> (version du moteur, empreinte, temps,
+  volumes) et une vérité scellée que seule la correction lit. Le laboratoire appelle le mode <code>series</code>,
+  qui renvoie des agrégats journaliers et mensuels sans écrire de tables.</p>
+
+  <h3 id="chaine-d-execution">Chaîne d'exécution</h3>
+  <ol>
+    <li><strong>Tirages en amont</strong> : un générateur <code>numpy</code> par (graine, famille, jour) —
+    arrivées, attributs de commande, lignes, transport, retours, défauts, RH. Les commandes sont tirées au volume
+    maximal puis amincies (processus de Poisson non homogène par amincissement).</li>
+    <li><strong>Commandes</strong> : profils horaires, hebdomadaires et saisonniers, jours fériés fictifs, pas de
+    livraison le dimanche ; date promise en jours ouvrés.</li>
+    <li><strong>Stocks</strong> : politique (s, S) adaptative par article et entrepôt ; une rupture retarde la
+    libération de la commande (courbes cumulées offre/demande).</li>
+    <li><strong>Effectifs</strong> : planifiés, intérimaires, présents ; absences tirées par poste.</li>
+    <li><strong>File de préparation</strong> : modèle fluide par classes (date promise × rang), capacité horaire =
+    présents × productivité, heures supplémentaires bornées ; l'heure de fin de chaque commande est retrouvée par
+    <code>searchsorted</code> sur les courbes cumulées servies.</li>
+    <li><strong>Transport</strong> : enlèvements à heures fixes, transit lognormal paramétré par (p50, p90),
+    exceptions, échecs et nouvelles tentatives.</li>
+    <li><strong>Mesure</strong> : événements de suivi tels que les systèmes les enregistrent (horodatages UTC),
+    défauts modérés (valeurs manquantes, casse hétérogène, fuseaux mélangés), censure à la date d'observation.</li>
+  </ol>
+  <p>La boucle jour × heure de la file reste en Python (environ 1 s pour 17 mois au profil demo) ; tout le reste
+  est vectorisé. L'écriture DuckDB passe par des tableaux <code>numpy</code> enregistrés directement, sans
+  intermédiaire ligne à ligne.</p>
+
+  <h3 id="profils-et-mesures-reelles">Profils et mesures réelles</h3>
+  <p>Les profils changent l'échelle du volume, pas la structure : <code>demo</code> 0,15, <code>normal</code> 1,0,
+  <code>avance</code> 3,0. Les effectifs affichés restent réels ; la productivité est multipliée par l'échelle pour
+  que l'utilisation ne dépende pas du profil. Mesures au profil demo sur la station : simulation complète 1,3 s,
+  écriture DuckDB 4,9 s pour 43 Mio, mode <code>series</code> de six mois 0,16 s sur l'entrepôt école.</p>
+
+  <h3 id="attribution">Attribution</h3>
+  <p>Quand plusieurs mécanismes interagissent, « la part de chacun » n'a pas de sens unique. Le moteur utilise la
+  <dfn data-term="valeur de Shapley">valeur de Shapley</dfn> : moyenne de l'effet marginal d'un mécanisme sur tous
+  les ordres d'entrée possibles (2ⁿ simulations aux mêmes tirages). Propriété testée : la somme des contributions
+  est exactement l'écart entre le scénario et le monde sans ces mécanismes. Une décomposition séquentielle est
+  donnée à côté : elle attribue toute l'interaction au dernier entré, ce qui illustre pourquoi la convention doit
+  être annoncée.</p>
+
+  <h3 id="evaluation-des-decisions">Évaluation des décisions</h3>
+  <p>Chaque ensemble de décisions est rejoué sur 20 graines et comparé, <strong>graine par graine</strong>, à
+  « ne rien faire » (<dfn data-term="comparaison appariée">comparaison appariée</dfn>). On publie la médiane et
+  l'intervalle p10–p90 : une décision n'est pas « +2 points », elle est « entre +1,5 et +2,6 points dans 80 % des
+  mondes possibles ».</p>
+
+  <h3 id="pourquoi-cette-approche-et-les-alternatives">Pourquoi cette approche, et les alternatives</h3>
+  <ul>
+    <li><strong>Simulation à événements discrets</strong> (chaque colis, chaque préparateur) : plus fine, mais dix à
+    cent fois plus lente ; incompatible avec un laboratoire interactif et des centaines de contrefactuels.</li>
+    <li><strong>Générateur statistique</strong> (copules, modèles génératifs) : reproduit des distributions, pas des
+    causes ; impossible d'en tirer un contrefactuel crédible.</li>
+    <li><strong>Modèle fluide heure par heure</strong> (choix retenu) : assez fin pour les files d'attente, les heures
+    d'enlèvement et la saturation, assez rapide pour être rejoué des milliers de fois.</li>
+  </ul>
+
+  <h3 id="compromis">Compromis</h3>
+  <ul>
+    <li>Rapidité contre finesse : pas de tournées de préparation ni de compétences individuelles.</li>
+    <li>Réalisme contre lisibilité : des défauts de données modérés, jamais au point de masquer les mécanismes.</li>
+    <li>Évaluation au profil demo : bruit plus fort, compensé par plusieurs graines et des intervalles.</li>
+  </ul>
+
+  <h3 id="limites">Limites</h3>
+  <ul>
+    <li>Pas de réaction des clients au retard, pas de capacité finie des transporteurs.</li>
+    <li>Un entrepôt durablement saturé accumule un arriéré sans rejet de commandes.</li>
+    <li>Les paramètres sont calibrés sur des ordres de grandeur plausibles, pas sur une entreprise réelle.</li>
+  </ul>
+
+  <h3 id="ameliorations-possibles">Améliorations possibles</h3>
+  <ul>
+    <li>Réécrire la boucle de la file en code compilé pour les gros profils.</li>
+    <li>Attrition endogène des clients et capacité des transporteurs.</li>
+    <li>Évaluation des décisions au profil normal en tâche de fond.</li>
+  </ul>
+
+  <h3 id="application-ailleurs">Application ailleurs</h3>
+  <p>Même architecture pour un centre d'appels (appels, agents, temps de traitement), un hôpital (patients, lits,
+  durée de séjour) ou une usine (ordres de fabrication, machines, pannes) : tirages communs en amont, stocks et flux,
+  mesure séparée de la physique, vérité calculée par contrefactuel.</p>
+</section>
+  </div>
+  <p class="level-missing" hidden></p>
+  <section class="related"><h2 class="related__title">Pages liées</h2><ul><li><a href="../10-laboratoire/accueil-du-laboratoire.html"><span class="related__space">10 · Laboratoire</span><span class="related__name">Le laboratoire : prédire, puis simuler</span><span class="related__sum">Six expériences courtes sur un entrepôt simulé pour éprouver les grandes intuitions de la pensée systémique : saturation, goulots, optimisation locale, indicateurs, délais, points de levier. On prédit d&#x27;abord, on regarde ensuite.</span></a></li><li><a href="../10-laboratoire/saturation.html"><span class="related__space">10 · Laboratoire</span><span class="related__name">Expérience 1 · Dix pour cent de trop</span><span class="related__sum">On ajoute 10 %, 20 %, puis 30 % de commandes à un entrepôt. Son service va-t-il se dégrader en proportion ? Prédisez, puis comparez sur vingt saisons simulées.</span></a></li><li><a href="../07-systemique/goulots-et-saturation.html"><span class="related__space">07 · Pensée systémique</span><span class="related__name">Goulots, loi de Little et saturation</span><span class="related__sum">Pourquoi le débit d&#x27;un système est fixé par son étape la plus contrainte, pourquoi l&#x27;attente explose quand l&#x27;utilisation approche 100 %, et comment la loi de Little relie ce qu&#x27;on voit (l&#x27;en-cours) à ce que subit le client (le délai).</span></a></li><li><a href="../06-architecture/moteur-du-produit.html"><span class="related__space">06 · Architecture et ingénierie logicielle</span><span class="related__name">Le moteur du produit : API, bac à sable SQL, progression, évaluation</span><span class="related__sum">Comment l&#x27;application reçoit une requête SQL, la protège, garde votre progression et note un livrable sans jamais prétendre juger ce qu&#x27;elle ne peut pas vérifier.</span></a></li></ul></section>
+  <nav class="prevnext" aria-label="Pages voisines"></nav>
+</article></main>
+  <aside class="layout__aside"><nav class="toc" aria-label="Sur cette page"><div class="toc__title">Sur cette page</div><ol><li class="toc-h2" data-level="directeur"><a href="#en-une-minute">En une minute</a></li><li class="toc-h3" data-level="directeur"><a href="#le-probleme">Le problème</a></li><li class="toc-h3" data-level="directeur"><a href="#a-quoi-sert-le-moteur">À quoi sert le moteur</a></li><li class="toc-h3" data-level="directeur"><a href="#ce-qu-il-faut-retenir">Ce qu&#x27;il faut retenir</a></li><li class="toc-h3" data-level="directeur"><a href="#ailleurs">Ailleurs</a></li><li class="toc-h2" data-level="directeur"><a href="#comment-le-moteur-fabrique-vos-donnees">Comment le moteur fabrique vos données</a></li><li class="toc-h3" data-level="directeur"><a href="#pourquoi-ce-probleme-existe">Pourquoi ce problème existe</a></li><li class="toc-h3" data-level="apprenant"><a href="#un-moteur-causal-plutot-qu-un-generateur-de-lignes">Un moteur causal plutôt qu&#x27;un générateur de lignes</a></li><li class="toc-h3" data-level="apprenant"><a href="#stocks-et-flux">Stocks et flux</a></li><li class="toc-h3" data-level="apprenant"><a href="#l-entrepot-ecole">L&#x27;entrepôt école</a></li><li class="toc-h3" data-level="apprenant"><a href="#files-d-attente-pourquoi-l-attente-explose">Files d&#x27;attente : pourquoi l&#x27;attente explose</a></li><li class="toc-h3" data-level="apprenant"><a href="#et-si-les-contrefactuels">« Et si ? » : les contrefactuels</a></li><li class="toc-h3" data-level="apprenant"><a href="#reproductibilite">Reproductibilité</a></li><li class="toc-h3" data-level="apprenant"><a href="#que-se-passerait-il-sans-moteur">Que se passerait-il sans moteur ?</a></li><li class="toc-h3" data-level="apprenant"><a href="#a-retenir">À retenir</a></li><li class="toc-h2" data-level="apprenant"><a href="#architecture-du-moteur">Architecture du moteur</a></li><li class="toc-h3" data-level="apprenant"><a href="#place-dans-le-systeme">Place dans le système</a></li><li class="toc-h3" data-level="architecte"><a href="#chaine-d-execution">Chaîne d&#x27;exécution</a></li><li class="toc-h3" data-level="architecte"><a href="#profils-et-mesures-reelles">Profils et mesures réelles</a></li><li class="toc-h3" data-level="architecte"><a href="#attribution">Attribution</a></li><li class="toc-h3" data-level="architecte"><a href="#evaluation-des-decisions">Évaluation des décisions</a></li><li class="toc-h3" data-level="architecte"><a href="#pourquoi-cette-approche-et-les-alternatives">Pourquoi cette approche, et les alternatives</a></li><li class="toc-h3" data-level="architecte"><a href="#compromis">Compromis</a></li><li class="toc-h3" data-level="architecte"><a href="#limites">Limites</a></li><li class="toc-h3" data-level="architecte"><a href="#ameliorations-possibles">Améliorations possibles</a></li><li class="toc-h3" data-level="architecte"><a href="#application-ailleurs">Application ailleurs</a></li></ol></nav></aside>
+</div>
+<footer class="colophon"><p>Data Arena · portail local, hors ligne · construit le 1er janvier 2027 · données entièrement fictives</p></footer>
+<script src="../assets/glossary-data.js"></script>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/portal.js"></script>
+
+</body>
+</html>

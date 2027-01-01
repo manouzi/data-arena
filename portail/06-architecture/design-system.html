@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le design system « Atlas » · Data Arena</title>
+<meta name="description" content="Pourquoi l&#x27;interface et le portail ressemblent à un carnet de terrain : trois directions explorées, la décision, les jetons, la typographie, les couleurs vérifiées par calcul, les composants, les graphiques et l&#x27;accessibilité.">
+<meta name="color-scheme" content="light dark">
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem("da.theme") || "auto";
+      var dark = t === "dark" || (t === "auto" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+      document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+      document.documentElement.setAttribute("data-level", localStorage.getItem("da.level") || "apprenant");
+    } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+  })();
+</script>
+<link rel="stylesheet" href="../assets/shared/tokens.css">
+<link rel="stylesheet" href="../assets/shared/base.css">
+<link rel="stylesheet" href="../assets/shared/components.css">
+<link rel="stylesheet" href="../assets/portal.css">
+</head>
+<body class="page-doc" data-root="../">
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<header class="masthead">
+  <a class="masthead__brand" href="../index.html"><span class="brand__mark" aria-hidden="true"></span>Data Arena <span class="masthead__sub">portail</span></a>
+  <div class="masthead__search" role="search">
+    <label class="visually-hidden" for="q">Rechercher dans le portail</label>
+    <input id="q" class="input" type="search" placeholder="Rechercher…  ( / )" autocomplete="off" aria-controls="search-results" aria-expanded="false">
+    <div id="search-results" class="search-results" role="listbox" hidden></div>
+  </div>
+  <nav class="masthead__links" aria-label="Outils">
+    <a href="../glossaire.html">Glossaire</a>
+    <a href="../../index.html#application">Application</a>
+    <button class="theme-toggle" type="button" aria-label="Basculer le thème clair / sombre"><span class="theme-toggle__l">Clair</span><span class="theme-toggle__d">Sombre</span></button>
+  </nav>
+  <button class="masthead__menu btn btn--ghost" type="button" aria-expanded="false" aria-controls="spaces-nav">Espaces</button>
+</header>
+<div class="layout">
+  <nav class="spaces-nav" id="spaces-nav" aria-label="Espaces du portail"><ol><li><a href="../01-commencer/index.html"><span class="num">01</span> Commencer ici</a></li>
+<li><a href="../02-carte/index.html"><span class="num">02</span> La grande carte du système</a></li>
+<li><a href="../03-entreprises/index.html"><span class="num">03</span> Comprendre les entreprises</a></li>
+<li><a href="../04-data-engineering/index.html"><span class="num">04</span> Data engineering</a></li>
+<li><a href="../05-data-analysis/index.html"><span class="num">05</span> Data analysis et data science</a></li>
+<li><a href="../06-architecture/index.html" aria-current="true"><span class="num">06</span> Architecture et ingénierie logicielle</a></li>
+<li><a href="../07-systemique/index.html"><span class="num">07</span> Pensée systémique</a></li>
+<li><a href="../08-decisions/index.html"><span class="num">08</span> Journal des décisions</a></li>
+<li><a href="../09-musee-erreurs/index.html"><span class="num">09</span> Musée des erreurs</a></li>
+<li><a href="../10-laboratoire/index.html"><span class="num">10</span> Laboratoire</a></li></ol></nav>
+  <main id="contenu" tabindex="-1">
+<article class="doc" data-minutes='{"directeur": 1, "apprenant": 3, "architecte": 4, "tout": 8}' data-levels-on="true">
+  <header class="doc__head">
+    <nav class="crumbs" aria-label="Fil d'Ariane"><a href="../index.html">Accueil</a> › <a href="index.html">06 · Architecture et ingénierie logicielle</a></nav>
+    <h1>Le design system « Atlas »</h1>
+    <p class="doc__summary">Pourquoi l&#x27;interface et le portail ressemblent à un carnet de terrain : trois directions explorées, la décision, les jetons, la typographie, les couleurs vérifiées par calcul, les composants, les graphiques et l&#x27;accessibilité.</p>
+    <div class="doc__meta"><span class="reading-time" aria-live="polite">Lecture : 3 min</span><span>Mis à jour le 1er janvier 2027</span><a class="tag" href="../tags.html#design-system">design system</a> <a class="tag" href="../tags.html#interface">interface</a> <a class="tag" href="../tags.html#accessibilite">accessibilité</a> <a class="tag" href="../tags.html#dataviz">dataviz</a> <a class="tag" href="../tags.html#decision">décision</a> </div>
+    <fieldset class="level-switch" data-levels="directeur apprenant architecte"><legend>Niveau de lecture</legend><label title="2 minutes : utilité, valeur, conséquences"><input type="radio" name="level" value="directeur"> Directeur</label><label title="exemples, analogies, schémas, exercices"><input type="radio" name="level" value="apprenant"> Apprenant</label><label title="mécanismes, décisions, limites, alternatives"><input type="radio" name="level" value="architecte"> Architecte</label><label><input type="radio" name="level" value="tout"> Tout</label></fieldset>
+  </header>
+  
+  <div class="doc__body prose-doc">
+<section data-level="directeur">
+  <p class="lead">Data Arena est à la fois un outil de travail dense (enquêter en SQL pendant des heures) et un objet éditorial (une documentation qu'on a envie de lire). Nous avons exploré trois identités visuelles et retenu <strong>Atlas</strong> : l'entreprise simulée se lit comme un territoire que l'on cartographie.</p>
+  <h2 id="ce-qui-a-ete-decide">Ce qui a été décidé</h2>
+  <ul>
+    <li><strong>Une seule identité pour l'application et le portail</strong>, fondée sur des <dfn data-term="jeton de design">jetons</dfn> partagés : un changement se répercute partout, sans divergence.</li>
+    <li><strong>Lisibilité d'abord</strong> : papier chaud, encre foncée, texte jamais sous 12 px, tous les contrastes au-dessus du seuil AA, vérifiés par un script et non à l'œil.</li>
+    <li><strong>Aucune dépendance réseau ni étape de construction</strong> : polices libres embarquées, CSS pur. Le produit fonctionne hors ligne et reste simple à maintenir.</li>
+  </ul>
+  <h2 id="ce-que-cela-change">Ce que cela change</h2>
+  <p>Chaque écran répond aux mêmes questions dans le même ordre : où suis-je, que regarde-je, pourquoi c'est important, que faire ensuite. Ce qui est vérifié par la plateforme (bleu) et ce qui relève du jugement humain (prune) ne se confondent jamais.</p>
+  <figure class="figure"><img src="img/apres-evaluation.png" alt="Écran d'évaluation en thème sombre : score vérifié, sections étiquetées vérifié ou auto-évaluation, décisions rejouées avec intervalles" loading="lazy"><figcaption><b>L'évaluation</b> : la nature de chaque note (vérifiée ou auto-évaluée) est lisible d'un coup d'œil.</figcaption></figure>
+</section>
+
+<section data-level="apprenant">
+  <p class="lead">Un <dfn data-term="design system">design system</dfn> n'est pas une palette de couleurs : c'est un ensemble de décisions qui permet à une interface de grandir sans se désordonner. Voici comment celui de Data Arena a été choisi, et comment il fonctionne.</p>
+
+  <h2 id="trois-directions-reellement-differentes">Trois directions, réellement différentes</h2>
+  <p>Avant de choisir, trois planches complètes ont été construites. Chacune montre la typographie, la palette claire et sombre, un écran d'espace de mission, un extrait de documentation et un graphique. Elles ont été capturées dans un vrai navigateur, puis critiquées.</p>
+  <div class="figure-row" style="--n:3">
+    <figure class="figure"><img src="img/direction-atlas.png" alt="Planche de la direction Atlas : papier chaud, serif, bleu de Prusse" loading="lazy"><figcaption><b>A · Atlas</b> — carnet de terrain : papier chaud, serif de lecture, bleu de Prusse, notes en marge.</figcaption></figure>
+    <figure class="figure"><img src="img/direction-console.png" alt="Planche de la direction Console : fond sombre, chasse fixe, ambre" loading="lazy"><figcaption><b>B · Console</b> — instrument de précision : sombre par défaut, chasse fixe, une seule couleur de signal.</figcaption></figure>
+    <figure class="figure"><img src="img/direction-revue.png" alt="Planche de la direction Revue : très grands titres, aplats vermillon" loading="lazy"><figcaption><b>C · Revue</b> — magazine d'enquête : titres immenses, aplats vermillon, chiffres héros.</figcaption></figure>
+  </div>
+  <table>
+    <thead><tr><th>Critère</th><th>Atlas</th><th>Console</th><th>Revue</th></tr></thead>
+    <tbody>
+      <tr><td>Travail dense (SQL, tableaux)</td><td>bon</td><td>excellent</td><td>faible : lignes de 70 px, peu d'information par écran</td></tr>
+      <tr><td>Lecture longue (portail)</td><td>excellent</td><td>faible : titres en chasse fixe fatigants</td><td>excellent</td></tr>
+      <tr><td>Usage quotidien pendant des mois</td><td>calme, durable</td><td>froid, impersonnel</td><td>les aplats deviennent du bruit</td></tr>
+      <tr><td>Identité mémorable</td><td>oui (repère cartographique)</td><td>générique (« terminal »)</td><td>forte</td></tr>
+      <tr><td>Cohérence avec le propos</td><td>l'entreprise comme territoire à relever</td><td>l'outil avant tout</td><td>le récit avant tout</td></tr>
+    </tbody>
+  </table>
+  <p>Atlas est retenue parce qu'elle tient les deux usages sans compromis majeur. Deux emprunts assumés : la <strong>densité de Console</strong> pour l'explorateur SQL (chasse fixe, colonnes serrées, barre d'état) et le <strong>chiffre héros de Revue</strong>, réservé à un ou deux chiffres décisifs par écran.</p>
+
+  <h2 id="les-principes">Les principes</h2>
+  <ol>
+    <li><strong>Chaque écran répond à cinq questions</strong> : où suis-je (fil d'Ariane), que regarde-je (titre), pourquoi c'est important (chapeau), que puis-je faire, quelle est la prochaine action (bouton principal unique).</li>
+    <li><strong>Des filets plutôt que des cartes.</strong> Un trait fin sépare ; une boîte ombrée répétée dix fois ne hiérarchise rien.</li>
+    <li><strong>La couleur porte un sens, jamais la décoration.</strong> Bleu : action et vérifié. Prune : jugement humain. Vert, ocre, brique : états, toujours accompagnés d'un mot.</li>
+    <li><strong>L'honnêteté est visuelle.</strong> Une compétence sans preuve reste une case en pointillés, pas une barre à 10 %. Une simulation affiche son avertissement.</li>
+    <li><strong>Rien ne ralentit.</strong> Transitions de 90 à 240 ms, désactivées si le système le demande.</li>
+  </ol>
+
+  <h2 id="typographie">Typographie</h2>
+  <div class="diagram" style="font-family:var(--font-sans)">
+    <p style="font-family:var(--font-serif);font-size:var(--text-4xl);font-weight:600;line-height:1.1;margin:0">Source Serif 4 — titres et lecture</p>
+    <p style="font-size:var(--text-lg);margin:12px 0 0">Inter — interface, formulaires, tableaux. 16 px pour l'interface, 14 px pour les tableaux denses.</p>
+    <p style="font-family:var(--font-mono);font-size:var(--text-md);margin:12px 0 0">JetBrains Mono — SQL, identifiants, repères : <span class="eyebrow">01 · repère</span></p>
+  </div>
+  <p>L'échelle suit un rapport d'environ 1,25 au-dessus de 16 px (12, 14, 16, 18, 20, 24, 30, 38, 48, 60). La mesure de lecture est limitée à 68 caractères par ligne : au-delà, l'œil perd la ligne suivante.</p>
+
+  <h2 id="couleurs">Couleurs</h2>
+  <p>Les pastilles ci-dessous sont dessinées avec les jetons eux-mêmes : basculez le thème en haut de page pour voir la version sombre.</p>
+  <div class="swatches">
+    <div class="swatch"><i style="background:var(--bg)"></i><span><b>--bg</b><br>papier</span></div>
+    <div class="swatch"><i style="background:var(--surface)"></i><span><b>--surface</b><br>panneaux</span></div>
+    <div class="swatch"><i style="background:var(--surface-2)"></i><span><b>--surface-2</b><br>zones calmes</span></div>
+    <div class="swatch"><i style="background:var(--fg)"></i><span><b>--fg</b><br>encre</span></div>
+    <div class="swatch"><i style="background:var(--fg-3)"></i><span><b>--fg-3</b><br>métadonnées</span></div>
+    <div class="swatch"><i style="background:var(--accent)"></i><span><b>--accent</b><br>action, vérifié</span></div>
+    <div class="swatch"><i style="background:var(--self)"></i><span><b>--self</b><br>jugement humain</span></div>
+    <div class="swatch"><i style="background:var(--good)"></i><span><b>--good</b><br>trouvé, conforme</span></div>
+    <div class="swatch"><i style="background:var(--warn)"></i><span><b>--warn</b><br>partiel, ouvert</span></div>
+    <div class="swatch"><i style="background:var(--bad)"></i><span><b>--bad</b><br>manqué, erreur</span></div>
+  </div>
+
+  <h2 id="composants">Composants</h2>
+  <p>Les composants sont des classes CSS partagées (<code>web/shared/components.css</code>). Exemples vivants :</p>
+  <div class="diagram" style="display:grid;gap:16px;font-family:var(--font-sans)">
+    <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center"><button class="btn btn--primary" type="button">Action principale</button><button class="btn" type="button">Secondaire</button><button class="btn btn--ghost" type="button">Discrète</button><span class="tag tag--auto">vérifié</span><span class="tag tag--self">auto-évaluation</span><span class="tag tag--good">trouvé</span><span class="tag tag--bad">manqué</span><span class="tag tag--warn">partiel</span></div>
+    <div class="callout callout-hypothese"><p>Encadré « hypothèse » : une relation causale non démontrée est toujours signalée comme telle.</p></div>
+  </div>
+  <p>Les encadrés pédagogiques du portail existent en quatre variantes : <code>.callout-retenir</code>, <code>.callout-attention</code>, <code>.callout-exercice</code>, <code>.callout-hypothese</code>.</p>
+
+  <h2 id="graphiques">Graphiques</h2>
+  <p>La bibliothèque de graphiques est écrite à la main en SVG (lignes, barres, <dfn data-term="petits multiples">petits multiples</dfn>, intervalles, annotations d'événements). Ses règles : un seul axe vertical par graphique, une grille discrète, des traits de 2 px, une légende dès deux séries, des libellés directs en bout de courbe, un réticule et une infobulle au survol et au clavier, et toujours un bouton « Voir les données » qui affiche le tableau.</p>
+  <figure class="diagram" aria-label="Exemple : deux séries, libellés directs, événement annoté">
+    <svg viewBox="0 0 640 220" role="img" aria-label="Deux séries de démonstration, la seconde en tirets, avec un événement annoté">
+      <line x1="48" x2="560" y1="40" y2="40" stroke="var(--chart-grid)"/><line x1="48" x2="560" y1="110" y2="110" stroke="var(--chart-grid)"/><line x1="48" x2="560" y1="180" y2="180" stroke="var(--chart-axis)"/>
+      <text x="40" y="44" text-anchor="end" class="dg-sub">100</text><text x="40" y="114" text-anchor="end" class="dg-sub">50</text><text x="40" y="184" text-anchor="end" class="dg-sub">0</text>
+      <line x1="330" x2="330" y1="30" y2="180" stroke="var(--chart-event)" stroke-dasharray="3 4"/><text x="336" y="40" fill="var(--chart-event)" font-size="12" font-weight="500">événement</text>
+      <polyline fill="none" stroke="var(--series-1)" stroke-width="2" points="48,80 112,76 176,82 240,74 304,78 368,96 432,118 496,126 560,130"/>
+      <polyline fill="none" stroke="var(--series-2)" stroke-width="2" stroke-dasharray="6 4" points="48,140 112,136 176,138 240,132 304,134 368,120 432,104 496,98 560,92"/>
+      <text x="568" y="134" class="dg-text" font-size="12">série A</text><text x="568" y="96" class="dg-text" font-size="12">série B</text>
+    </svg>
+    <figcaption>La seconde série est en tirets : l'identité ne repose jamais sur la couleur seule.</figcaption>
+  </figure>
+  <div class="callout callout-exercice"><p>Ouvrez le laboratoire, écrivez votre prédiction, lancez une comparaison. Sur les petits multiples, repérez l'indicateur dont l'effet apparaît <em>avec retard</em> : c'est l'alignement des axes du temps qui le rend visible.</p></div>
+</section>
+
+<section data-level="architecte">
+  <p class="lead">Le design system tient en trois feuilles de style et un dossier de polices, partagés par l'application (servie par l'API) et le portail (copié dans <code>site/assets/shared</code> par le constructeur). Aucun outil de construction.</p>
+
+  <h2 id="architecture-des-jetons">Architecture des jetons</h2>
+  <ul>
+    <li><code>web/shared/tokens.css</code> : variables CSS <em>sémantiques</em> (<code>--fg-2</code>, <code>--accent</code>, <code>--self</code>), jamais consommées sous forme de valeur brute. Le thème sombre n'est pas une inversion automatique : ce sont des valeurs <em>choisies</em> et vérifiées contre la surface sombre, sous <code>[data-theme="dark"]</code>.</li>
+    <li><code>web/shared/base.css</code> : remise à zéro, typographie, focus visible au clavier uniquement (<code>:focus-visible</code>), prose.</li>
+    <li><code>web/shared/components.css</code> : boutons, champs, étiquettes, panneaux, tableaux, onglets, encadrés, états (chargement, vide, erreur), infobulles, styles de graphiques.</li>
+  </ul>
+  <p>Le thème est appliqué par un petit script synchrone dans l'en-tête (pas de flash au chargement) et partagé entre l'application et le portail par la même clé de stockage local.</p>
+
+  <h2 id="contrastes-verifies-par-calcul">Contrastes vérifiés par calcul</h2>
+  <p>Le script <code>web/design/check_contrast.py</code> lit les valeurs directement dans <code>tokens.css</code> et calcule le rapport de <dfn data-term="contraste WCAG">contraste</dfn> de chaque encre sur chaque surface. Il renvoie un code d'erreur si un seuil n'est pas atteint : on peut l'intégrer au contrôle déterministe du projet.</p>
+  <table>
+    <thead><tr><th>Encre sur fond de page</th><th>Clair</th><th>Sombre</th></tr></thead>
+    <tbody>
+      <tr><td>texte principal (<code>--fg</code>)</td><td>13,99</td><td>14,46</td></tr>
+      <tr><td>texte secondaire (<code>--fg-2</code>)</td><td>7,66</td><td>9,63</td></tr>
+      <tr><td>métadonnées (<code>--fg-3</code>)</td><td>5,52</td><td>6,91</td></tr>
+      <tr><td>accent (<code>--accent</code>)</td><td>7,74</td><td>8,55</td></tr>
+      <tr><td>jugement humain (<code>--self</code>)</td><td>6,55</td><td>8,79</td></tr>
+      <tr><td>états (<code>--good</code> / <code>--warn</code> / <code>--bad</code>)</td><td>5,83 / 5,71 / 6,18</td><td>8,51 / 8,25 / 7,42</td></tr>
+    </tbody>
+  </table>
+  <p>Seuils : 4,5 pour le texte, 3 pour les contours de contrôles et les marques de graphiques. Toutes les encres passent aussi sur <code>--surface</code> et <code>--surface-2</code>.</p>
+
+  <h2 id="une-palette-de-series-cherchee-pas-choisie-a-l-il">Une palette de séries cherchée, pas choisie à l'œil</h2>
+  <p>Les quatre couleurs de séries (jusqu'à quatre scénarios comparés au laboratoire) doivent rester distinguables pour les personnes atteintes de <dfn data-term="daltonisme">daltonisme</dfn>. Une première palette « naturelle » (prusse, ocre, mousse, prune) échouait : l'ocre et la mousse se confondaient sous simulation de protanopie (écart perceptuel de 3,9 seulement). La palette finale a été obtenue par une recherche aléatoire dans l'espace OKLCH, contrainte par le contraste (au moins 3:1 sur le fond), qui maximise l'écart minimal entre toutes les paires en vision normale, deutéranopie et protanopie (matrices de Machado, 2009).</p>
+  <table>
+    <thead><tr><th>Écart minimal (OKLab × 100)</th><th>Normal</th><th>Deutéranopie</th><th>Protanopie</th></tr></thead>
+    <tbody><tr><td>Thème clair</td><td>17,0</td><td>14,0</td><td>14,9</td></tr><tr><td>Thème sombre</td><td>18,0</td><td>16,7</td><td>17,6</td></tr></tbody>
+  </table>
+  <p>Cible : 15 en vision normale, 8 sous simulation. Les séries portent en plus un codage secondaire (trait plein, tirets, pointillés, tiret-point) et des libellés directs.</p>
+  <div class="callout callout-hypothese"><p>La simulation du daltonisme par matrices linéaires est une approximation reconnue, pas une mesure sur des personnes. Elle réduit le risque sans le supprimer : d'où le codage secondaire systématique.</p></div>
+
+  <h2 id="polices-embarquees">Polices embarquées</h2>
+  <p>Source Serif 4, Inter et JetBrains Mono, sous SIL Open Font License, proviennent des paquets <code>@fontsource-variable</code>. Seul le sous-ensemble latin (accents français, guillemets, tirets, euro) de l'axe de graisse variable est conservé : un fichier par style, environ 50 Ko chacun. Les licences sont copiées à côté (<code>web/shared/fonts/licenses</code>).</p>
+
+  <h2 id="le-widget-de-vue-systeme">Le widget de vue système</h2>
+  <p>La vue système (portail et écran Entreprise de l'application) est un script classique, et non un module, pour fonctionner en <code>file://</code>. Les nœuds sont de vrais boutons HTML disposés en colonnes par nature (acteurs, départements, processus, stocks, systèmes), ordonnés par l'heuristique du barycentre pour réduire les croisements ; un calque SVG trace les liens par-dessous et se redessine au redimensionnement. Ce choix privilégie l'accessibilité (focus, lecteur d'écran, texte qui se replie) sur la liberté de placement d'un graphe à forces.</p>
+
+  <h2 id="alternatives-ecartees">Alternatives écartées</h2>
+  <table>
+    <thead><tr><th>Option</th><th>Pourquoi non</th></tr></thead>
+    <tbody>
+      <tr><td>Framework CSS utilitaire</td><td>Exige une étape de construction pour rester léger ; les classes décrivent l'apparence, pas le rôle.</td></tr>
+      <tr><td>Bibliothèque de graphiques (Chart.js, D3)</td><td>Dépendance lourde pour cinq formes de graphiques ; styles difficiles à aligner sur les jetons.</td></tr>
+      <tr><td>Polices système seules</td><td>Rendu très variable selon les machines, pas de serif de lecture de qualité sous Linux.</td></tr>
+      <tr><td>Sombre par défaut (direction Console)</td><td>Moins confortable pour la lecture longue ; le thème suit désormais le système, au choix de l'utilisateur.</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="avant-apres-ce-que-les-captures-ont-corrige">Avant / après : ce que les captures ont corrigé</h2>
+  <p>Chaque écran a été parcouru dans Chromium (clair, sombre, 1440 et 390 px), capturé, regardé, corrigé, puis recapturé. Deux exemples :</p>
+  <div class="figure-row" style="--n:2">
+    <figure class="figure"><img src="img/avant-sql.png" alt="Avant : éditeur SQL coincé entre trois colonnes" loading="lazy"><figcaption><b>Avant</b> — l'éditeur SQL était coincé entre la navigation, un panneau latéral et la marge : 300 px utiles.</figcaption></figure>
+    <figure class="figure"><img src="img/apres-sql.png" alt="Après : éditeur SQL large, la marge passe sous le contenu" loading="lazy"><figcaption><b>Après</b> — sur les onglets de travail (SQL, données, livrable), la marge passe sous le contenu : l'éditeur double de largeur.</figcaption></figure>
+    <figure class="figure"><img src="img/avant-labo.png" alt="Avant : petits multiples étroits, dates qui se chevauchent" loading="lazy"><figcaption><b>Avant</b> — trois graphiques de 230 px, dates superposées, séries journalières illisibles.</figcaption></figure>
+    <figure class="figure"><img src="img/apres-labo.png" alt="Après : graphiques empilés sur le même axe du temps, moyennes hebdomadaires, bandes p10–p90" loading="lazy"><figcaption><b>Après</b> — graphiques empilés sur un axe du temps commun, moyennes hebdomadaires, bandes p10–p90, prédiction confrontée au résultat.</figcaption></figure>
+  </div>
+  <h2 id="limites-connues">Limites connues</h2>
+  <ul>
+    <li>L'accessibilité a été vérifiée par construction (contrastes calculés, focus, rôles ARIA, navigation clavier testée) mais <strong>pas auprès d'utilisateurs de lecteurs d'écran</strong>.</li>
+    <li>Le tableau de résultats SQL est paginé (100 lignes) plutôt que virtualisé : suffisant jusqu'à 10 000 lignes, pas au-delà.</li>
+    <li>La coloration SQL est lexicale : elle ne détecte pas les erreurs de syntaxe, que DuckDB signale à l'exécution.</li>
+  </ul>
+</section>
+  </div>
+  <p class="level-missing" hidden></p>
+  <section class="related"><h2 class="related__title">Pages liées</h2><ul><li><a href="../01-commencer/bienvenue.html"><span class="related__space">01 · Commencer ici</span><span class="related__name">Bienvenue dans Data Arena</span><span class="related__sum">Ce que vous trouverez ici, comment lire ce portail, et par où commencer selon le temps dont vous disposez.</span></a></li><li><a href="../08-decisions/journal.html"><span class="related__space">08 · Journal des décisions</span><span class="related__name">Journal des décisions</span><span class="related__sum">Les décisions qui engagent Data Arena : leur contexte, les options pesées, les raisons du choix, leurs conséquences et ce qui justifierait d&#x27;y revenir.</span></a></li></ul></section>
+  <nav class="prevnext" aria-label="Pages voisines"><a class="prev" href="moteur-du-produit.html"><span>Précédent</span>Le moteur du produit : API, bac à sable SQL, progression, évaluation</a></nav>
+</article></main>
+  <aside class="layout__aside"><nav class="toc" aria-label="Sur cette page"><div class="toc__title">Sur cette page</div><ol><li class="toc-h2" data-level="directeur"><a href="#ce-qui-a-ete-decide">Ce qui a été décidé</a></li><li class="toc-h2" data-level="directeur"><a href="#ce-que-cela-change">Ce que cela change</a></li><li class="toc-h2" data-level="apprenant"><a href="#trois-directions-reellement-differentes">Trois directions, réellement différentes</a></li><li class="toc-h2" data-level="apprenant"><a href="#les-principes">Les principes</a></li><li class="toc-h2" data-level="apprenant"><a href="#typographie">Typographie</a></li><li class="toc-h2" data-level="apprenant"><a href="#couleurs">Couleurs</a></li><li class="toc-h2" data-level="apprenant"><a href="#composants">Composants</a></li><li class="toc-h2" data-level="apprenant"><a href="#graphiques">Graphiques</a></li><li class="toc-h2" data-level="architecte"><a href="#architecture-des-jetons">Architecture des jetons</a></li><li class="toc-h2" data-level="architecte"><a href="#contrastes-verifies-par-calcul">Contrastes vérifiés par calcul</a></li><li class="toc-h2" data-level="architecte"><a href="#une-palette-de-series-cherchee-pas-choisie-a-l-il">Une palette de séries cherchée, pas choisie à l&#x27;œil</a></li><li class="toc-h2" data-level="architecte"><a href="#polices-embarquees">Polices embarquées</a></li><li class="toc-h2" data-level="architecte"><a href="#le-widget-de-vue-systeme">Le widget de vue système</a></li><li class="toc-h2" data-level="architecte"><a href="#alternatives-ecartees">Alternatives écartées</a></li><li class="toc-h2" data-level="architecte"><a href="#avant-apres-ce-que-les-captures-ont-corrige">Avant / après : ce que les captures ont corrigé</a></li><li class="toc-h2" data-level="architecte"><a href="#limites-connues">Limites connues</a></li></ol></nav></aside>
+</div>
+<footer class="colophon"><p>Data Arena · portail local, hors ligne · construit le 1er janvier 2027 · données entièrement fictives</p></footer>
+<script src="../assets/glossary-data.js"></script>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/portal.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Expérience 6 · Où pousser ? · Data Arena</title>
+<meta name="description" content="Cinq interventions de taille comparable, à cinq endroits du système : un paramètre, le même paramètre réparti, la structure des flux, une règle, le gain d&#x27;une boucle. Lesquelles protègent vraiment ? Mesuré sur vingt saisons, lu avec la hiérarchie de Meadows.">
+<meta name="color-scheme" content="light dark">
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem("da.theme") || "auto";
+      var dark = t === "dark" || (t === "auto" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+      document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+      document.documentElement.setAttribute("data-level", localStorage.getItem("da.level") || "apprenant");
+    } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+  })();
+</script>
+<link rel="stylesheet" href="../assets/shared/tokens.css">
+<link rel="stylesheet" href="../assets/shared/base.css">
+<link rel="stylesheet" href="../assets/shared/components.css">
+<link rel="stylesheet" href="../assets/portal.css">
+</head>
+<body class="page-doc" data-root="../">
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<header class="masthead">
+  <a class="masthead__brand" href="../index.html"><span class="brand__mark" aria-hidden="true"></span>Data Arena <span class="masthead__sub">portail</span></a>
+  <div class="masthead__search" role="search">
+    <label class="visually-hidden" for="q">Rechercher dans le portail</label>
+    <input id="q" class="input" type="search" placeholder="Rechercher…  ( / )" autocomplete="off" aria-controls="search-results" aria-expanded="false">
+    <div id="search-results" class="search-results" role="listbox" hidden></div>
+  </div>
+  <nav class="masthead__links" aria-label="Outils">
+    <a href="../glossaire.html">Glossaire</a>
+    <a href="../../index.html#application">Application</a>
+    <button class="theme-toggle" type="button" aria-label="Basculer le thème clair / sombre"><span class="theme-toggle__l">Clair</span><span class="theme-toggle__d">Sombre</span></button>
+  </nav>
+  <button class="masthead__menu btn btn--ghost" type="button" aria-expanded="false" aria-controls="spaces-nav">Espaces</button>
+</header>
+<div class="layout">
+  <nav class="spaces-nav" id="spaces-nav" aria-label="Espaces du portail"><ol><li><a href="../01-commencer/index.html"><span class="num">01</span> Commencer ici</a></li>
+<li><a href="../02-carte/index.html"><span class="num">02</span> La grande carte du système</a></li>
+<li><a href="../03-entreprises/index.html"><span class="num">03</span> Comprendre les entreprises</a></li>
+<li><a href="../04-data-engineering/index.html"><span class="num">04</span> Data engineering</a></li>
+<li><a href="../05-data-analysis/index.html"><span class="num">05</span> Data analysis et data science</a></li>
+<li><a href="../06-architecture/index.html"><span class="num">06</span> Architecture et ingénierie logicielle</a></li>
+<li><a href="../07-systemique/index.html"><span class="num">07</span> Pensée systémique</a></li>
+<li><a href="../08-decisions/index.html"><span class="num">08</span> Journal des décisions</a></li>
+<li><a href="../09-musee-erreurs/index.html"><span class="num">09</span> Musée des erreurs</a></li>
+<li><a href="../10-laboratoire/index.html" aria-current="true"><span class="num">10</span> Laboratoire</a></li></ol></nav>
+  <main id="contenu" tabindex="-1">
+<article class="doc" data-minutes='{"directeur": 1, "apprenant": 1, "architecte": 1, "tout": 4}' data-levels-on="true">
+  <header class="doc__head">
+    <nav class="crumbs" aria-label="Fil d'Ariane"><a href="../index.html">Accueil</a> › <a href="index.html">10 · Laboratoire</a></nav>
+    <h1>Expérience 6 · Où pousser ?</h1>
+    <p class="doc__summary">Cinq interventions de taille comparable, à cinq endroits du système : un paramètre, le même paramètre réparti, la structure des flux, une règle, le gain d&#x27;une boucle. Lesquelles protègent vraiment ? Mesuré sur vingt saisons, lu avec la hiérarchie de Meadows.</p>
+    <div class="doc__meta"><span class="reading-time" aria-live="polite">Lecture : 1 min</span><span>Mis à jour le 1er janvier 2027</span><a class="tag" href="../tags.html#laboratoire">laboratoire</a> <a class="tag" href="../tags.html#point-de-levier">point de levier</a> <a class="tag" href="../tags.html#meadows">Meadows</a> <a class="tag" href="../tags.html#robustesse">robustesse</a> <a class="tag" href="../tags.html#regles">règles</a> </div>
+    <fieldset class="level-switch" data-levels="directeur apprenant architecte"><legend>Niveau de lecture</legend><label title="2 minutes : utilité, valeur, conséquences"><input type="radio" name="level" value="directeur"> Directeur</label><label title="exemples, analogies, schémas, exercices"><input type="radio" name="level" value="apprenant"> Apprenant</label><label title="mécanismes, décisions, limites, alternatives"><input type="radio" name="level" value="architecte"> Architecte</label><label><input type="radio" name="level" value="tout"> Tout</label></fieldset>
+  </header>
+  
+  <div class="doc__body prose-doc">
+<section data-level="directeur">
+<p class="lede">Toutes les interventions ne se valent pas, et la meilleure dépend de ce qu'on cherche : améliorer la saison moyenne, ou <strong>éviter la mauvaise saison</strong>. Les deux classements diffèrent.</p>
+<ul>
+<li><strong>Mesuré</strong> (volume + 20 %, vingt saisons) : en médiane, toutes les interventions sauf une gagnent entre 0,5 et 0,75 point d'OTD. Sur la saison difficile (p10), l'écart est net : couper le lien entre fatigue et absences relève le plancher de 88,6 % à 90,7 % ; répartir deux renforts entre les deux sites, à 90,4 % ; mettre les deux au même site, à 89,1 % seulement.</li>
+<li><strong>Une règle peut ne rien changer :</strong> interdire les heures supplémentaires laisse l'OTD inchangé (− 0,02 point), parce que la capacité perdue est compensée par une fatigue moindre.</li>
+<li><strong>Un levier peu coûteux existe :</strong> ajouter un enlèvement à 21 h rapporte autant en médiane que deux personnes de plus, pour un coût presque nul dans le modèle.</li>
+</ul>
+</section>
+
+<section data-level="apprenant">
+<div data-lab="point-de-levier"></div>
+
+<figure class="diagram" data-lab-reveal>
+<svg viewBox="0 0 720 420" role="img" aria-labelledby="pl-dg-t">
+<title id="pl-dg-t">Les douze types de leviers de Donella Meadows, du moins puissant (12, les paramètres) au plus puissant (1, transcender les paradigmes), avec la place proposée pour chaque intervention du laboratoire.</title>
+<g style="font-family:var(--font-sans)">
+<line x1="60" y1="20" x2="60" y2="400" style="stroke:var(--border-strong);stroke-width:2"/>
+<text class="dg-sub" x="20" y="16">plus puissant ↑</text>
+<text class="dg-sub" x="20" y="414">moins puissant ↓</text>
+</g>
+<g class="dg-label">
+<text x="80" y="42">1 · Transcender les paradigmes</text>
+<text x="80" y="72">2 · État d'esprit, paradigme</text>
+<text x="80" y="102" style="font-weight:600;fill:var(--fg)">3 · Objectifs du système</text>
+<text x="80" y="132">4 · Pouvoir de faire évoluer la structure</text>
+<text x="80" y="162" style="font-weight:600;fill:var(--fg)">5 · Règles (incitations, contraintes)</text>
+<text x="80" y="192">6 · Structure des flux d'information</text>
+<text x="80" y="222" style="font-weight:600;fill:var(--fg)">7 · Gain des boucles de renforcement</text>
+<text x="80" y="252">8 · Force des boucles d'équilibrage</text>
+<text x="80" y="282" style="font-weight:600;fill:var(--fg)">9 · Longueur des délais</text>
+<text x="80" y="312" style="font-weight:600;fill:var(--fg)">10 · Structure des stocks et des flux</text>
+<text x="80" y="342">11 · Taille des tampons</text>
+<text x="80" y="372" style="font-weight:600;fill:var(--fg)">12 · Paramètres, nombres</text>
+</g>
+<g>
+<rect x="400" y="86" width="300" height="24" rx="4" class="dg-box dg-box--muted"/><text class="dg-sub" x="410" y="103">objectif d'utilisation (expérience 4)</text>
+<rect x="400" y="146" width="300" height="24" rx="4" class="dg-box"/><text class="dg-sub" x="410" y="163">interdire les heures sup.</text>
+<rect x="400" y="206" width="300" height="24" rx="4" class="dg-box dg-box--accent"/><text class="dg-sub" x="410" y="223">fatigue sans effet sur les absences</text>
+<rect x="400" y="266" width="300" height="54" rx="4" class="dg-box"/><text class="dg-sub" x="410" y="284">enlèvement à 21 h</text><text class="dg-sub" x="410" y="302">(délai et structure des flux)</text>
+<rect x="400" y="356" width="300" height="24" rx="4" class="dg-box"/><text class="dg-sub" x="410" y="373">+ 2 personnes, à A ou réparties</text>
+</g>
+</svg>
+<figcaption><b>La hiérarchie de Meadows (1999) et les leviers du laboratoire.</b> La liste est celle de l'article ; la place de chaque intervention est une proposition, discutable. Les niveaux en gris clair ne sont pas testables dans le moteur actuel (flux d'information, auto-organisation, paradigmes).</figcaption>
+</figure>
+
+<div class="callout-retenir" data-lab-reveal>
+<p>Un point de levier se reconnaît à ce qu'il change le <strong>comportement</strong> du système, pas seulement son niveau : ici, ce qui protège contre la mauvaise saison, ce sont les interventions qui empêchent l'emballement (boucle de fatigue) ou qui soulagent le site fragile. Un nombre ajouté au mauvais endroit, ou une règle qui ne touche aucune boucle, change peu.</p>
+</div>
+
+<div class="callout-attention" data-lab-reveal>
+<p>Les écarts médians sont petits (moins d'un point) et la hiérarchie de Meadows n'est pas une loi : c'est une grille de lecture tirée de l'expérience de modélisation de son autrice. Cette expérience en illustre un aspect ; elle ne la démontre pas.</p>
+</div>
+
+<p>À lire : <a href="../07-systemique/local-global-et-leviers.html">Optimisation locale, indicateurs et points de levier</a>.</p>
+</section>
+
+<section data-level="architecte">
+<h2 id="protocole">Protocole</h2>
+<table>
+<thead><tr><th>Intervention</th><th>Levier du moteur</th><th>Type (Meadows)</th></tr></thead>
+<tbody>
+<tr><td>+ 2 au soir de A</td><td><code>headcount.WH-A.SOIR</code> = 14</td><td>paramètre (12), ou taille de tampon (11)</td></tr>
+<tr><td>+ 1 / + 1 réparti</td><td><code>headcount.WH-A.SOIR</code> = 13, <code>headcount.WH-B.SOIR</code> = 9</td><td>idem, autre endroit</td></tr>
+<tr><td>Enlèvement à 21 h</td><td><code>pickup_hours.WH-A</code> = [12, 19, 21]</td><td>délai (9), structure des flux (10)</td></tr>
+<tr><td>Sans heures sup.</td><td><code>ot_max_hours</code> = 0</td><td>règle (5)</td></tr>
+<tr><td>Fatigue sans effet</td><td><code>fatigue_gain</code> = 0</td><td>gain de boucle de renforcement (7)</td></tr>
+</tbody>
+</table>
+<p>Référence : <code>volume_multiplier</code> = 1,2 ; graines 101 à 120. Critère de la prédiction : écart entre le p10 de l'OTD global avec et sans intervention. Reproduire : <code>uv run python tools/lab_precompute.py point-de-levier</code>.</p>
+<h2 id="robustesse-du-classement">Robustesse du classement</h2>
+<p>Un p10 sur vingt saisons repose sur les deux ou trois plus mauvaises : c'est une statistique bruitée. Le classement a été vérifié sur un second jeu de vingt-quatre graines (201 à 224) : couper la boucle (p10 90,9 %) et répartir les renforts (90,6 %) y restent nettement devant le renfort concentré sur A (88,4 %) et l'enlèvement à 21 h (87,6 %), pour une référence à 87,1 %.</p>
+<h2 id="couts">Coûts</h2>
+<p>Les deux renforts coûtent environ 6 300 € par mois à l'échelle de l'entreprise. L'enlèvement supplémentaire ne change le coût total que de quelques centaines d'euros dans le modèle, qui ne chiffre peut-être pas tout ce qu'un enlèvement tardif coûte en réalité. « Couper la boucle » apparaît à + 6 800 € par mois : les personnes qui ne sont plus absentes sont payées ; le coût de l'organisation du travail qui rendrait cela possible n'est pas modélisé.</p>
+<h2 id="leviers-manquants-pour-monter-dans-la-hierarchie">Leviers manquants pour monter dans la hiérarchie</h2>
+<ul>
+<li><strong>Boucle d'équilibrage</strong> (8) : le renfort intérimaire réactif existe dans le moteur mais n'est pas exposé.</li>
+<li><strong>Flux d'information</strong> (6) : par exemple, un site qui verrait l'en-cours de l'autre et pourrait lui prendre des commandes.</li>
+<li><strong>Objectifs</strong> (3) : on peut les simuler en traduisant un objectif en décision (expérience 4), mais le moteur n'a pas d'acteurs qui réagissent à un objectif.</li>
+</ul>
+</section>
+
+<script src="../assets/lab-data/point-de-levier.js"></script>
+<script src="../assets/widgets/sim-experience.js"></script>
+  </div>
+  <p class="level-missing" hidden></p>
+  <section class="related"><h2 class="related__title">Pages liées</h2><ul><li><a href="../07-systemique/local-global-et-leviers.html"><span class="related__space">07 · Pensée systémique</span><span class="related__name">Optimisation locale, indicateurs et points de levier</span><span class="related__sum">Pourquoi la somme des optimums locaux n&#x27;est pas l&#x27;optimum global, pourquoi un indicateur devenu objectif se dégrade (Goodhart), et comment chercher un vrai point de levier avec la hiérarchie de Donella Meadows.</span></a></li><li><a href="../10-laboratoire/accueil-du-laboratoire.html"><span class="related__space">10 · Laboratoire</span><span class="related__name">Le laboratoire : prédire, puis simuler</span><span class="related__sum">Six expériences courtes sur un entrepôt simulé pour éprouver les grandes intuitions de la pensée systémique : saturation, goulots, optimisation locale, indicateurs, délais, points de levier. On prédit d&#x27;abord, on regarde ensuite.</span></a></li><li><a href="../10-laboratoire/saturation.html"><span class="related__space">10 · Laboratoire</span><span class="related__name">Expérience 1 · Dix pour cent de trop</span><span class="related__sum">On ajoute 10 %, 20 %, puis 30 % de commandes à un entrepôt. Son service va-t-il se dégrader en proportion ? Prédisez, puis comparez sur vingt saisons simulées.</span></a></li><li><a href="../10-laboratoire/goulot-qui-se-deplace.html"><span class="related__space">10 · Laboratoire</span><span class="related__name">Expérience 2 · Le goulot qui se déplace</span><span class="related__sum">Une équipe bloque : on la renforce. De combien le résultat global s&#x27;améliore-t-il, et où se loge ensuite le retard ? Prédisez, puis comparez sur vingt saisons simulées.</span></a></li></ul></section>
+  <nav class="prevnext" aria-label="Pages voisines"><a class="prev" href="heures-sup-et-fatigue.html"><span>Précédent</span>Expérience 5 · Les heures supplémentaires, sur six mois</a></nav>
+</article></main>
+  <aside class="layout__aside"><nav class="toc" aria-label="Sur cette page"><div class="toc__title">Sur cette page</div><ol><li class="toc-h2" data-level="architecte"><a href="#protocole">Protocole</a></li><li class="toc-h2" data-level="architecte"><a href="#robustesse-du-classement">Robustesse du classement</a></li><li class="toc-h2" data-level="architecte"><a href="#couts">Coûts</a></li><li class="toc-h2" data-level="architecte"><a href="#leviers-manquants-pour-monter-dans-la-hierarchie">Leviers manquants pour monter dans la hiérarchie</a></li></ol></nav></aside>
+</div>
+<footer class="colophon"><p>Data Arena · portail local, hors ligne · construit le 1er janvier 2027 · données entièrement fictives</p></footer>
+<script src="../assets/glossary-data.js"></script>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/portal.js"></script>
+
+</body>
+</html>
